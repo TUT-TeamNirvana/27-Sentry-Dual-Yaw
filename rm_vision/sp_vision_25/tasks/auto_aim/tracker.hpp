@@ -2,6 +2,7 @@
 #define AUTO_AIM__TRACKER_HPP
 
 #include <Eigen/Dense>
+#include <yaml-cpp/yaml.h>
 #include <chrono>
 #include <list>
 #include <string>
@@ -17,6 +18,8 @@ namespace auto_aim
 class Tracker
 {
 public:
+  static tools::EkfAdaptiveConfig parse_ekf_adaptive_config(const YAML::Node & yaml);
+
   Tracker(const std::string & config_path, Solver & solver);
 
   std::string state() const;

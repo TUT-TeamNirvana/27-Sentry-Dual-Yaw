@@ -123,6 +123,7 @@ void MainAutoAimModule::validate_config(
       }
     }
   }
+  (void)auto_aim::Tracker::parse_ekf_adaptive_config(yaml);
 
   const auto det_cfg = rm_detector::load_config(config_path, "main_rm_detector");
   if (!fs::is_regular_file(det_cfg.model_path)) {

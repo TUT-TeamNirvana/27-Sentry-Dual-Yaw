@@ -245,17 +245,48 @@ int main(int argc, char * argv[])
         if ((++tick % static_cast<uint64_t>(log_div)) == 0) {
           const bool has_target = snap.target.has_value();
           double target_age_ms = 0.0;
+          double ekf_vx = 0.0;
+          double ekf_vy = 0.0;
+          double ekf_vz = 0.0;
           double ekf_w = 0.0;
           double ekf_speed = 0.0;
+          double ekf_inn_yaw = 0.0;
+          double ekf_inn_pitch = 0.0;
+          double ekf_inn_dist = 0.0;
+          double ekf_inn_angle = 0.0;
+          double ekf_prior_nis = 0.0;
+          double ekf_fading_factor = 1.0;
+          double ekf_q_scale = 1.0;
+          double ekf_angle_r_scale_dist = 1.0;
+          double ekf_angle_r_scale_yaw = 1.0;
+          int ekf_gate_rejected = 0;
+          int ekf_deadlock_released = 0;
           if (has_target) {
             if (snap.img_t.time_since_epoch().count() > 0) {
               target_age_ms = finite_or(tools::delta_time(loop_now, snap.img_t) * 1000.0);
             }
             const auto x = snap.target->ekf_x();
             if (x.size() >= 8) {
+              ekf_vx = finite_or(x[1]);
+              ekf_vy = finite_or(x[3]);
+              ekf_vz = finite_or(x[5]);
               ekf_w = finite_or(x[7]);
               ekf_speed = finite_or(std::hypot(x[1], x[3]));
             }
+            const auto & dbg = snap.target->ekf().debug_info();
+            if (dbg.innovation.size() >= 4) {
+              ekf_inn_yaw = finite_or(dbg.innovation[0]);
+              ekf_inn_pitch = finite_or(dbg.innovation[1]);
+              ekf_inn_dist = finite_or(dbg.innovation[2]);
+              ekf_inn_angle = finite_or(dbg.innovation[3]);
+            }
+            ekf_prior_nis = finite_or(dbg.nis);
+            ekf_fading_factor = finite_or(dbg.fading_factor, 1.0);
+            ekf_q_scale = finite_or(dbg.q_scale, 1.0);
+            ekf_angle_r_scale_dist = finite_or(dbg.angle_r_scale_dist, 1.0);
+            ekf_angle_r_scale_yaw = finite_or(dbg.angle_r_scale_yaw, 1.0);
+            ekf_gate_rejected = dbg.gate_rejected ? 1 : 0;
+            ekf_deadlock_released = dbg.deadlock_released ? 1 : 0;
           }
           const double t_sec = finite_or(tools::delta_time(std::chrono::steady_clock::now(), t0));
           const std::string line = fmt::format(
@@ -266,15 +297,22 @@ int main(int argc, char * argv[])
             "\"plan_yaw_vel\":{:.6f},\"plan_yaw_acc\":{:.6f},\"plan_pitch\":{:.6f},"
             "\"plan_pitch_vel\":{:.6f},\"plan_pitch_acc\":{:.6f},\"fire_dist\":{:.4f},"
             "\"fire_yaw_thresh\":{:.6f},\"fire_pitch_thresh\":{:.6f},\"has_target\":{},"
-            "\"target_age_ms\":{:.3f},\"ekf_w\":{:.4f},\"ekf_speed\":{:.4f}}}",
+            "\"target_age_ms\":{:.3f},\"ekf_vx\":{:.4f},\"ekf_vy\":{:.4f},\"ekf_vz\":{:.4f},"
+            "\"ekf_w\":{:.4f},\"ekf_speed\":{:.4f},\"ekf_inn_yaw\":{:.6f},"
+            "\"ekf_inn_pitch\":{:.6f},\"ekf_inn_dist\":{:.4f},\"ekf_inn_angle\":{:.6f},"
+            "\"ekf_prior_nis\":{:.4f},\"ekf_fading_factor\":{:.4f},\"ekf_q_scale\":{:.4f},"
+            "\"ekf_angle_r_scale_dist\":{:.4f},\"ekf_angle_r_scale_yaw\":{:.4f},"
+            "\"ekf_gate_rejected\":{},\"ekf_deadlock_released\":{}}}",
             t_sec, static_cast<int>(mode), control ? 1 : 0, plan.fire ? 1 : 0, cmd_fire ? 1 : 0,
             finite_or(gs.yaw), finite_or(gs.yaw_vel), finite_or(gs.pitch),
             finite_or(gs.pitch_vel), finite_or(gs.bullet_speed), finite_or(plan.target_yaw),
             finite_or(plan.target_pitch), finite_or(plan.yaw), finite_or(plan.yaw_vel),
             finite_or(plan.yaw_acc), finite_or(plan.pitch), finite_or(plan.pitch_vel),
             finite_or(plan.pitch_acc), finite_or(plan.fire_dist), finite_or(plan.fire_yaw_thresh),
-            finite_or(plan.fire_pitch_thresh), has_target ? 1 : 0, target_age_ms, ekf_w,
-            ekf_speed);
+            finite_or(plan.fire_pitch_thresh), has_target ? 1 : 0, target_age_ms, ekf_vx, ekf_vy,
+            ekf_vz, ekf_w, ekf_speed, ekf_inn_yaw, ekf_inn_pitch, ekf_inn_dist, ekf_inn_angle,
+            ekf_prior_nis, ekf_fading_factor, ekf_q_scale, ekf_angle_r_scale_dist,
+            ekf_angle_r_scale_yaw, ekf_gate_rejected, ekf_deadlock_released);
           plotter.send(line);
           write_jsonl(line);
         }
@@ -365,6 +403,10 @@ int main(int argc, char * argv[])
     int has_target = 0;
     double ekf_x = 0.0, ekf_vx = 0.0, ekf_y = 0.0, ekf_vy = 0.0;
     double ekf_z = 0.0, ekf_vz = 0.0, ekf_w = 0.0, ekf_r = 0.0, ekf_l = 0.0, ekf_h = 0.0;
+    double ekf_inn_yaw = 0.0, ekf_inn_pitch = 0.0, ekf_inn_dist = 0.0, ekf_inn_angle = 0.0;
+    double ekf_prior_nis = 0.0, ekf_nis = 0.0, ekf_fading_factor = 1.0, ekf_q_scale = 1.0;
+    double ekf_angle_r_scale_dist = 1.0, ekf_angle_r_scale_yaw = 1.0;
+    int ekf_gate_rejected = 0, ekf_deadlock_released = 0, ekf_consecutive_rejects = 0;
     if (!targets.empty()) {
       const auto x = targets.front().ekf_x();
       if (x.size() >= 11) {
@@ -380,6 +422,23 @@ int main(int argc, char * argv[])
         ekf_l = finite_or(x[9]);
         ekf_h = finite_or(x[10]);
       }
+      const auto & ekf = targets.front().ekf();
+      const auto & dbg = ekf.debug_info();
+      if (dbg.innovation.size() >= 4) {
+        ekf_inn_yaw = finite_or(dbg.innovation[0]);
+        ekf_inn_pitch = finite_or(dbg.innovation[1]);
+        ekf_inn_dist = finite_or(dbg.innovation[2]);
+        ekf_inn_angle = finite_or(dbg.innovation[3]);
+      }
+      ekf_prior_nis = finite_or(dbg.nis);
+      ekf_nis = finite_or(ekf.last_nis);
+      ekf_fading_factor = finite_or(dbg.fading_factor, 1.0);
+      ekf_q_scale = finite_or(dbg.q_scale, 1.0);
+      ekf_angle_r_scale_dist = finite_or(dbg.angle_r_scale_dist, 1.0);
+      ekf_angle_r_scale_yaw = finite_or(dbg.angle_r_scale_yaw, 1.0);
+      ekf_gate_rejected = dbg.gate_rejected ? 1 : 0;
+      ekf_deadlock_released = dbg.deadlock_released ? 1 : 0;
+      ekf_consecutive_rejects = dbg.consecutive_rejects;
     }
 
     const double t_sec = finite_or(tools::delta_time(std::chrono::steady_clock::now(), t0));
@@ -390,10 +449,17 @@ int main(int argc, char * argv[])
       "\"obs_gimbal_yaw\":{:.6f},\"obs_gimbal_pitch\":{:.6f},\"has_target\":{},"
       "\"ekf_x\":{:.4f},\"ekf_vx\":{:.4f},\"ekf_y\":{:.4f},\"ekf_vy\":{:.4f},"
       "\"ekf_z\":{:.4f},\"ekf_vz\":{:.4f},\"ekf_w\":{:.4f},\"ekf_r\":{:.4f},"
-      "\"ekf_l\":{:.4f},\"ekf_h\":{:.4f}}}",
+      "\"ekf_l\":{:.4f},\"ekf_h\":{:.4f},\"ekf_inn_yaw\":{:.6f},\"ekf_inn_pitch\":{:.6f},"
+      "\"ekf_inn_dist\":{:.4f},\"ekf_inn_angle\":{:.6f},\"ekf_prior_nis\":{:.4f},"
+      "\"ekf_nis\":{:.4f},\"ekf_fading_factor\":{:.4f},\"ekf_q_scale\":{:.4f},"
+      "\"ekf_angle_r_scale_dist\":{:.4f},\"ekf_angle_r_scale_yaw\":{:.4f},"
+      "\"ekf_gate_rejected\":{},\"ekf_deadlock_released\":{},\"ekf_consecutive_rejects\":{}}}",
       t_sec, frame_dt_ms, detect_ms, track_ms, img_age_ms, armors.size(), state, obs_valid,
       obs_yaw, obs_pitch, obs_dist, obs_gimbal_yaw, obs_gimbal_pitch, has_target, ekf_x, ekf_vx,
-      ekf_y, ekf_vy, ekf_z, ekf_vz, ekf_w, ekf_r, ekf_l, ekf_h);
+      ekf_y, ekf_vy, ekf_z, ekf_vz, ekf_w, ekf_r, ekf_l, ekf_h, ekf_inn_yaw, ekf_inn_pitch,
+      ekf_inn_dist, ekf_inn_angle, ekf_prior_nis, ekf_nis, ekf_fading_factor, ekf_q_scale,
+      ekf_angle_r_scale_dist, ekf_angle_r_scale_yaw, ekf_gate_rejected, ekf_deadlock_released,
+      ekf_consecutive_rejects);
     write_jsonl(line);
   }
 

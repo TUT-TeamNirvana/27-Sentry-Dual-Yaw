@@ -88,12 +88,25 @@ int main(int argc, char * argv[])
       data["fired"] = fired ? 1 : 0;
 
       if (target.has_value()) {
-        data["target_z"] = target->ekf_x()[4];   //z
-        data["target_vz"] = target->ekf_x()[5];  //vz
-      }
-
-      if (target.has_value()) {
-        data["w"] = target->ekf_x()[7];
+        const auto x = target->ekf_x();
+        data["target_vx"] = x[1];
+        data["target_vy"] = x[3];
+        data["target_z"] = x[4];   //z
+        data["target_vz"] = x[5];  //vz
+        data["w"] = x[7];
+        data["v_est_norm"] = target->ekf().data.at("v_est_norm");
+        data["innovation_yaw"] = target->ekf().data.at("innovation_yaw");
+        data["innovation_pitch"] = target->ekf().data.at("innovation_pitch");
+        data["innovation_distance"] = target->ekf().data.at("innovation_distance");
+        data["innovation_angle"] = target->ekf().data.at("innovation_angle");
+        data["prior_nis"] = target->ekf().data.at("prior_nis");
+        data["nis"] = target->ekf().data.at("nis");
+        data["fading_factor"] = target->ekf().data.at("fading_factor");
+        data["q_scale"] = target->ekf().data.at("q_scale");
+        data["angle_r_scale_dist"] = target->ekf().data.at("angle_r_scale_dist");
+        data["angle_r_scale_yaw"] = target->ekf().data.at("angle_r_scale_yaw");
+        data["gate_rejected"] = target->ekf().data.at("gate_rejected");
+        data["deadlock_released"] = target->ekf().data.at("deadlock_released");
       } else {
         data["w"] = 0.0;
       }

@@ -1,5 +1,6 @@
 #include "target.hpp"
 
+#include <algorithm>
 #include <cmath>
 #include <numeric>
 #include <stdexcept>
@@ -30,6 +31,9 @@ Target::Target(
       !std::isfinite(ekf_params_.v2) || ekf_params_.v2 <= 0.0) {
     throw std::invalid_argument("TargetEkfParams values must be finite and > 0");
   }
+  ekf_params_.adaptive.validate();
+  // Kinematics indices {x, vx, y, vy, z, vz, a, w}; strictly lock geometry {8:r, 9:l, 10:h}.
+  ekf_params_.adaptive.fading_state_indices = {0, 1, 2, 3, 4, 5, 6, 7};
   auto r = radius;
   priority = armor.priority;
   const Eigen::VectorXd & xyz = armor.xyz_in_world;
@@ -55,7 +59,7 @@ Target::Target(
     return c;
   };
 
-  ekf_ = tools::ExtendedKalmanFilter(x0, P0, x_add);  //初始化滤波器（预测量、预测量协方差）
+  ekf_ = tools::ExtendedKalmanFilter(x0, P0, x_add, ekf_params_.adaptive);  //初始化滤波器（预测量、预测量协方差）
 }
 
 Target::Target(double x, double vyaw, double radius, double h) : armor_num_(4)
@@ -71,7 +75,7 @@ Target::Target(double x, double vyaw, double radius, double h) : armor_num_(4)
     return c;
   };
 
-  ekf_ = tools::ExtendedKalmanFilter(x0, P0, x_add);  //初始化滤波器（预测量、预测量协方差）
+  ekf_ = tools::ExtendedKalmanFilter(x0, P0, x_add, ekf_params_.adaptive);  //初始化滤波器（预测量、预测量协方差）
 }
 
 void Target::predict(std::chrono::steady_clock::time_point t)
@@ -110,6 +114,10 @@ void Target::predict(double dt)
     v1 = ekf_params_.v1;  // 加速度方差
     v2 = ekf_params_.v2;  // 角加速度方差
   }
+  // Cross-frame adaptive Q only scales linear & angular velocity noise (rows 8..10 stay 0).
+  const double q_scale = ekf_.q_scale();
+  v1 *= q_scale;
+  v2 *= q_scale;
   auto a = dt * dt * dt * dt / 4;
   auto b = dt * dt * dt / 2;
   auto c = dt * dt;
@@ -165,8 +173,14 @@ void Target::predict_state_only(double dt)
 
 void Target::update(const Armor & armor)
 {
+  if (!armor.xyz_in_world.allFinite() || !armor.ypd_in_world.allFinite() ||
+      !armor.ypr_in_world.allFinite()) {
+    update_ypda(armor, last_id);
+    return;
+  }
+
   // 装甲板匹配
-  int id;
+  int id = 0;
   auto min_angle_error = 1e10;
   const std::vector<Eigen::Vector4d> & xyza_list = armor_xyza_list();
 
@@ -183,8 +197,13 @@ void Target::update(const Armor & armor)
       return ypd1[2] < ypd2[2];
     });
 
+  if (!xyza_i_list.empty()) {
+    id = xyza_i_list[0].second;
+  }
+
   // 取前3个distance最小的装甲板
-  for (int i = 0; i < 3; i++) {
+  const int candidate_count = std::min<int>(3, static_cast<int>(xyza_i_list.size()));
+  for (int i = 0; i < candidate_count; i++) {
     const auto & xyza = xyza_i_list[i].first;
     Eigen::Vector3d ypd = tools::xyz2ypd(xyza.head(3));
     auto angle_error = std::abs(tools::limit_rad(armor.ypr_in_world[0] - xyza[3])) +
@@ -219,9 +238,29 @@ void Target::update_ypda(const Armor & armor, int id)
   // Eigen::VectorXd R_dig{{4e-3, 4e-3, 1, 9e-2}};
   auto center_yaw = std::atan2(armor.xyz_in_world[1], armor.xyz_in_world[0]);
   auto delta_angle = tools::limit_rad(armor.ypr_in_world[0] - center_yaw);
-  Eigen::VectorXd R_dig{
-    {ekf_params_.r_yaw, ekf_params_.r_pitch, log(std::abs(delta_angle) + 1) + 1,
-     log(std::abs(armor.ypd_in_world[2]) + 1) / 200 + 9e-2}};
+  double r_dist = log(std::abs(delta_angle) + 1) + 1;
+  double r_angle = log(std::abs(armor.ypd_in_world[2]) + 1) / 200 + 9e-2;
+
+  double angle_r_scale_dist = 1.0;
+  double angle_r_scale_yaw = 1.0;
+  const auto & adaptive = ekf_.adaptive_config();
+  if (adaptive.enable_angle_dynamic_r) {
+    constexpr double kDegToRad = CV_PI / 180.0;
+    const double abs_theta = std::isfinite(delta_angle) ? std::abs(delta_angle) : 0.0;
+    const double theta_clamped = std::min(abs_theta, adaptive.angle_clamp_deg * kDegToRad);
+    const double theta_eff = std::max(0.0, theta_clamped - adaptive.angle_deadzone_deg * kDegToRad);
+    const double tan_theta = std::tan(theta_eff);
+    const double tan2 = tan_theta * tan_theta;
+    angle_r_scale_dist =
+      std::clamp(1.0 + adaptive.angle_k_dist * tan2, 1.0, adaptive.max_angle_r_scale);
+    angle_r_scale_yaw =
+      std::clamp(1.0 + adaptive.angle_k_yaw * tan2, 1.0, adaptive.max_angle_r_scale);
+    r_dist *= angle_r_scale_dist;
+    r_angle *= angle_r_scale_yaw;
+  }
+  ekf_.record_angle_r_scales(angle_r_scale_dist, angle_r_scale_yaw);
+
+  Eigen::VectorXd R_dig{{ekf_params_.r_yaw, ekf_params_.r_pitch, r_dist, r_angle}};
 
   //测量过程噪声偏差的方差
   Eigen::MatrixXd R = R_dig.asDiagonal();

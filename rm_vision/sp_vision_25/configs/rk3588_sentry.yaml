@@ -57,6 +57,33 @@ ekf_r_pitch: 4e-3               # rad^2; EKF pitch 观测噪声方差 (同济默
 ekf_v1: 100.0                     # m^2/s^4; EKF 线性加速度过程噪声方差 (同济默认 100，实测平移加减速峰值 5.08 m/s^2)
 ekf_p0_r: 1.0                    # m^2; 初始半径方差 (同济默认 1.0，防止纯平移未观测半径漂移触发 r<0.05 假发散)
 
+#####-----整车 EKF 自适应优化参数-----#####
+ekf_adaptive:
+  # 三开关全设为 false 时，与原版 EKF 行为 100% 一致
+  enable_stf_fading: true
+  enable_adaptive_q: true
+  enable_angle_dynamic_r: true
+
+  # 1. 当帧强跟踪 (STF) + 三级马氏距离门控 (基于 140Hz 实测 feedback.jsonl 离线寻优)
+  nis_adapt_thresh: 0.35          # 先验 d^2 > 此值触发当帧渐消 (仅在大幅突变时启用，避免放大普通切板抖动)
+  gate_reject_thresh: 25.0        # 先验 d^2 > 此值触发野点硬跳过 (实测 2228 帧 0 误拒，1m~2m 野点 27~90+)
+  max_fading_factor: 2.0          # 渐消因子 lambda 上限 (实测大值易放大高频转速噪声，1.5~2.2 最稳)
+  max_consecutive_rejects: 3      # 连续硬跳过满 N 帧自动放行，防极端急刹死锁
+
+  # 2. 跨帧迟滞自适应过程噪声 Q (仅缩放 vx, vy, vz, w；锁定几何量 r, l, h)
+  nis_enter_thresh: 0.10          # 进入机动态阈值 (须 > nis_exit_thresh；静止含噪 <0.04)
+  nis_exit_thresh: 0.04           # 退出机动态阈值 (迟滞死区防反复横跳)
+  nis_enter_frames: 2             # 连续超限帧数达到该值后拉升 alpha (过滤单帧抖动)
+  max_q_scale: 35.0               # 过程噪声缩放因子 alpha 上限 (140Hz 急刹收敛 721ms -> 264ms)
+  q_decay_gamma: 0.90             # 退出机动态的指数衰减系数，范围 (0, 1)
+
+  # 3. 大偏角动态观测噪声 R (1 + k * tan^2(theta_eff))
+  angle_deadzone_deg: 30.0        # 小偏角死区 (度)，30° 内保持满置信度不增滞后
+  angle_clamp_deg: 75.0           # 偏角上限钳位 (度)，防止 tan(90°) 溢出
+  angle_k_dist: 3.9               # 偏角对距离噪声 R[2] 的放大系数 (压制侧身切板噪声)
+  angle_k_yaw: 6.0                # 偏角对装甲板朝向噪声 R[3] 的放大系数 (配合自适应 Q 防误触发)
+  max_angle_r_scale: 25.0         # 动态 R 倍率上限钳位
+
 #####-----Aimer / Planner / Shooter 参数-----#####
 yaw_offset: 0.6                   # degree
 pitch_offset: 0.0                 # degree

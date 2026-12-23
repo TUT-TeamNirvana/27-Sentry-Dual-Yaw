@@ -7,6 +7,7 @@ namespace tools
 {
 double limit_rad(double angle)
 {
+  if (!std::isfinite(angle)) return angle;
   while (angle > CV_PI) angle -= 2 * CV_PI;
   while (angle <= -CV_PI) angle += 2 * CV_PI;
   return angle;

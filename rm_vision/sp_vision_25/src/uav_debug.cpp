@@ -140,16 +140,29 @@ int main(int argc, char * argv[])
       data["h"] = x[10];
       data["last_id"] = target.last_id;
 
-      // 卡方检验数据
+      // 卡方检验与自适应 EKF 调试数据
       data["residual_yaw"] = target.ekf().data.at("residual_yaw");
       data["residual_pitch"] = target.ekf().data.at("residual_pitch");
       data["residual_distance"] = target.ekf().data.at("residual_distance");
       data["residual_angle"] = target.ekf().data.at("residual_angle");
+      data["innovation_yaw"] = target.ekf().data.at("innovation_yaw");
+      data["innovation_pitch"] = target.ekf().data.at("innovation_pitch");
+      data["innovation_distance"] = target.ekf().data.at("innovation_distance");
+      data["innovation_angle"] = target.ekf().data.at("innovation_angle");
       data["nis"] = target.ekf().data.at("nis");
+      data["prior_nis"] = target.ekf().data.at("prior_nis");
       data["nees"] = target.ekf().data.at("nees");
       data["nis_fail"] = target.ekf().data.at("nis_fail");
       data["nees_fail"] = target.ekf().data.at("nees_fail");
       data["recent_nis_failures"] = target.ekf().data.at("recent_nis_failures");
+      data["fading_factor"] = target.ekf().data.at("fading_factor");
+      data["q_scale"] = target.ekf().data.at("q_scale");
+      data["angle_r_scale_dist"] = target.ekf().data.at("angle_r_scale_dist");
+      data["angle_r_scale_yaw"] = target.ekf().data.at("angle_r_scale_yaw");
+      data["gate_rejected"] = target.ekf().data.at("gate_rejected");
+      data["deadlock_released"] = target.ekf().data.at("deadlock_released");
+      data["consecutive_rejects"] = target.ekf().data.at("consecutive_rejects");
+      data["v_est_norm"] = target.ekf().data.at("v_est_norm");
     }
 
     // 云台响应情况

@@ -20,6 +20,7 @@ struct TargetEkfParams
   double r_pitch = 4e-3;
   double v1 = 100.0;
   double v2 = 400.0;
+  tools::EkfAdaptiveConfig adaptive{};
 };
 
 class Target

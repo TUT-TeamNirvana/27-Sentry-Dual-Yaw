@@ -31,7 +31,58 @@ double read_optional_positive_double(
   }
   return val;
 }
+
+template <typename T>
+T require_ekf_adaptive_field(const YAML::Node & node, const std::string & key)
+{
+  const auto child = node[key];
+  if (!child || !child.IsDefined() || child.IsNull()) {
+    throw std::invalid_argument("Missing required config key 'ekf_adaptive." + key + "'");
+  }
+  try {
+    return child.as<T>();
+  } catch (const std::exception & e) {
+    throw std::invalid_argument(
+      "Invalid config value for 'ekf_adaptive." + key + "': " + e.what());
+  }
+}
 }  // namespace
+
+tools::EkfAdaptiveConfig Tracker::parse_ekf_adaptive_config(const YAML::Node & yaml)
+{
+  tools::EkfAdaptiveConfig cfg{};
+  const auto node = yaml["ekf_adaptive"];
+  if (!node || !node.IsDefined() || node.IsNull()) {
+    return cfg;
+  }
+  if (!node.IsMap()) {
+    throw std::invalid_argument("Config key 'ekf_adaptive' must be a YAML map");
+  }
+
+  cfg.enable_stf_fading = require_ekf_adaptive_field<bool>(node, "enable_stf_fading");
+  cfg.enable_adaptive_q = require_ekf_adaptive_field<bool>(node, "enable_adaptive_q");
+  cfg.enable_angle_dynamic_r = require_ekf_adaptive_field<bool>(node, "enable_angle_dynamic_r");
+
+  cfg.nis_adapt_thresh = require_ekf_adaptive_field<double>(node, "nis_adapt_thresh");
+  cfg.gate_reject_thresh = require_ekf_adaptive_field<double>(node, "gate_reject_thresh");
+  cfg.max_fading_factor = require_ekf_adaptive_field<double>(node, "max_fading_factor");
+  cfg.max_consecutive_rejects = require_ekf_adaptive_field<int>(node, "max_consecutive_rejects");
+
+  cfg.nis_enter_thresh = require_ekf_adaptive_field<double>(node, "nis_enter_thresh");
+  cfg.nis_exit_thresh = require_ekf_adaptive_field<double>(node, "nis_exit_thresh");
+  cfg.nis_enter_frames = require_ekf_adaptive_field<int>(node, "nis_enter_frames");
+  cfg.max_q_scale = require_ekf_adaptive_field<double>(node, "max_q_scale");
+  cfg.q_decay_gamma = require_ekf_adaptive_field<double>(node, "q_decay_gamma");
+
+  cfg.angle_deadzone_deg = require_ekf_adaptive_field<double>(node, "angle_deadzone_deg");
+  cfg.angle_clamp_deg = require_ekf_adaptive_field<double>(node, "angle_clamp_deg");
+  cfg.angle_k_dist = require_ekf_adaptive_field<double>(node, "angle_k_dist");
+  cfg.angle_k_yaw = require_ekf_adaptive_field<double>(node, "angle_k_yaw");
+  cfg.max_angle_r_scale = require_ekf_adaptive_field<double>(node, "max_angle_r_scale");
+
+  cfg.validate();
+  return cfg;
+}
 
 Tracker::Tracker(const std::string & config_path, Solver & solver)
 : solver_{solver},
@@ -54,9 +105,12 @@ Tracker::Tracker(const std::string & config_path, Solver & solver)
   ekf_params_.v1 = read_optional_positive_double(yaml, "ekf_v1", ekf_params_.v1);
   ekf_params_.v2 = read_optional_positive_double(yaml, "ekf_v2", ekf_params_.v2);
   ekf_p0_r_ = read_optional_positive_double(yaml, "ekf_p0_r", ekf_p0_r_);
+  ekf_params_.adaptive = parse_ekf_adaptive_config(yaml);
   tools::logger()->info(
-    "[Tracker] EKF params: r_yaw={}, r_pitch={}, v1={}, v2={}, p0_r={}",
-    ekf_params_.r_yaw, ekf_params_.r_pitch, ekf_params_.v1, ekf_params_.v2, ekf_p0_r_);
+    "[Tracker] EKF params: r_yaw={}, r_pitch={}, v1={}, v2={}, p0_r={}, adaptive(stf={}, q={}, angle_r={})",
+    ekf_params_.r_yaw, ekf_params_.r_pitch, ekf_params_.v1, ekf_params_.v2, ekf_p0_r_,
+    ekf_params_.adaptive.enable_stf_fading, ekf_params_.adaptive.enable_adaptive_q,
+    ekf_params_.adaptive.enable_angle_dynamic_r);
 
   if (yaml["camera_matrix"] && yaml["camera_matrix"].IsSequence() && yaml["camera_matrix"].size() == 9) {
     auto cm = yaml["camera_matrix"].as<std::vector<double>>();

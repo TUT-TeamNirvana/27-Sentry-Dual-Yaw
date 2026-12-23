@@ -36,6 +36,24 @@ min_confidence: 0.8
 min_detect_count: 5
 max_temp_lost_count: 15
 outpost_max_temp_lost_count: 75
+ekf_adaptive:
+  enable_stf_fading: true
+  enable_adaptive_q: true
+  enable_angle_dynamic_r: true
+  nis_adapt_thresh: 0.35
+  gate_reject_thresh: 25.0
+  max_fading_factor: 2.0
+  max_consecutive_rejects: 3
+  nis_enter_thresh: 0.10
+  nis_exit_thresh: 0.04
+  nis_enter_frames: 2
+  max_q_scale: 35.0
+  q_decay_gamma: 0.90
+  angle_deadzone_deg: 30.0
+  angle_clamp_deg: 75.0
+  angle_k_dist: 3.9
+  angle_k_yaw: 6.0
+  max_angle_r_scale: 25.0
 
 #####-----aimer参数-----#####
 yaw_offset: -1 # degree -2.5
