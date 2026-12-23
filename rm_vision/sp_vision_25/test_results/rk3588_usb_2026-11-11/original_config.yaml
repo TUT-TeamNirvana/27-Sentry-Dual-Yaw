@@ -1,0 +1,45 @@
+# Camera-only example, not a complete sentry configuration.
+# Copy usb_cameras into the selected sentry YAML to use the existing video0/2/4/6 keys.
+# These geometry/fps values are placeholders: replace with negotiated V4L2 modes.
+# Replace stable paths with the actual devices. No camera tests have been run.
+usb_cameras:
+  video0:
+    device: /dev/v4l/by-id/REPLACE_FRONT
+    role: front
+    backend: mpp # software uses the same V4L2 MJPEG input; opencv is the legacy backend
+    width: 1600
+    height: 1300
+    fps: 10
+    exposure: -1 # -1 leaves the device control unchanged; otherwise V4L2 native units
+    gamma: -1
+    gain: -1
+    pool_size: 3
+    input_capacity: 8388608
+    decode_timeout_ms: 100
+    frame_max_age: 0.2
+  video2:
+    device: /dev/v4l/by-id/REPLACE_LEFT
+    role: left
+    backend: mpp
+    width: 1600
+    height: 1300
+    fps: 10
+    frame_max_age: 0.2
+  video4:
+    device: /dev/v4l/by-id/REPLACE_REAR
+    role: rear
+    backend: mpp
+    width: 1600
+    height: 1300
+    fps: 10
+    frame_max_age: 0.2
+  video6:
+    device: /dev/v4l/by-id/REPLACE_RIGHT
+    role: right
+    backend: mpp
+    width: 1600
+    height: 1300
+    fps: 10
+    frame_max_age: 0.2
+# Roles identify frames only. Tongji Decider still uses its existing left/right/else
+# angle mapping; four distinct role names do not constitute calibrated coverage.

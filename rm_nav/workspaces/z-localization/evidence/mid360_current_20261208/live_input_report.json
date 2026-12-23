@@ -1,0 +1,63 @@
+{
+  "measurement_duration_s": 15.119879603000072,
+  "lidar": {
+    "messages": 96,
+    "arrival_hz": 6.365872010675472,
+    "stamp_hz": 6.551927059697357,
+    "nonincreasing_stamps": 0,
+    "interval_ms": {
+      "min": 99.756427,
+      "median": 199.735103,
+      "max": 200.210812
+    }
+  },
+  "imu": {
+    "messages": 102,
+    "arrival_hz": 6.749648864002814,
+    "stamp_hz": 6.7605193530192675,
+    "nonincreasing_stamps": 0,
+    "interval_ms": {
+      "min": 4.228875,
+      "median": 154.329307,
+      "max": 309.906948
+    }
+  },
+  "point_num": {
+    "min": 19968,
+    "median": 19968.0,
+    "max": 20064
+  },
+  "point_num_mismatches": 0,
+  "nonfinite_cloud_points": 0,
+  "scan_span_ms": {
+    "min": 99.312308,
+    "median": 100.22493349999999,
+    "max": 100.555975
+  },
+  "header_minus_timebase_ns": {
+    "min": 0,
+    "median": 0.0,
+    "max": 0
+  },
+  "imu_acceleration_norm_raw": {
+    "min": 0.3510280625704035,
+    "median": 1.0006260798419877,
+    "max": 2.1560618165301397
+  },
+  "angular_velocity_norm_raw": {
+    "min": 0.0037879131318806097,
+    "median": 0.010399027080599449,
+    "max": 2.6178658581520464
+  },
+  "frame_ids": [
+    [
+      "cloud",
+      "livox_frame"
+    ],
+    [
+      "imu",
+      "livox_frame"
+    ]
+  ],
+  "scope": "live Livox driver only; no frontend, backend or chassis control"
+}

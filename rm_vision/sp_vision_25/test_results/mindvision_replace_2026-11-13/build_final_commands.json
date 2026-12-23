@@ -1,0 +1,26 @@
+[
+  {
+    "stage": "configure_final",
+    "command": [
+      "cmake",
+      "-S",
+      "test_results/mindvision_replace_2026-11-13",
+      "-B",
+      "build/mindvision-replacement",
+      "-DCMAKE_BUILD_TYPE=Release"
+    ],
+    "exit_code": 0
+  },
+  {
+    "stage": "build_final",
+    "command": [
+      "cmake",
+      "--build",
+      "build/mindvision-replacement",
+      "--target",
+      "mindvision_default_check",
+      "-j4"
+    ],
+    "exit_code": 2
+  }
+]

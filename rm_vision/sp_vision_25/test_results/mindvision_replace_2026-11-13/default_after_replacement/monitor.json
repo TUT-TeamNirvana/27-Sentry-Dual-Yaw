@@ -1,0 +1,1881 @@
+{
+  "clock_ticks_per_second": 100,
+  "samples": [
+    {
+      "elapsed_s": 1.011454476999461,
+      "cpu_ticks": 11,
+      "rss_kib": 58192,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 31461,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 31461,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 30538
+      }
+    },
+    {
+      "elapsed_s": 2.02773695399992,
+      "cpu_ticks": 13,
+      "rss_kib": 58192,
+      "temperature_millic": {
+        "thermal_zone2": 30538,
+        "thermal_zone0": 31461,
+        "thermal_zone5": 30538,
+        "thermal_zone3": 31461,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 30538,
+        "thermal_zone4": 30538
+      }
+    },
+    {
+      "elapsed_s": 3.0373987639995903,
+      "cpu_ticks": 18,
+      "rss_kib": 58192,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 30538,
+        "thermal_zone5": 30538,
+        "thermal_zone3": 30538,
+        "thermal_zone1": 30538,
+        "thermal_zone6": 30538,
+        "thermal_zone4": 30538
+      }
+    },
+    {
+      "elapsed_s": 4.046735864999391,
+      "cpu_ticks": 18,
+      "rss_kib": 58192,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 31461,
+        "thermal_zone5": 30538,
+        "thermal_zone3": 30538,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 30538,
+        "thermal_zone4": 30538
+      }
+    },
+    {
+      "elapsed_s": 5.056921424999928,
+      "cpu_ticks": 21,
+      "rss_kib": 58352,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 30538,
+        "thermal_zone5": 30538,
+        "thermal_zone3": 30538,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 30538,
+        "thermal_zone4": 30538
+      }
+    },
+    {
+      "elapsed_s": 6.067580359999738,
+      "cpu_ticks": 37,
+      "rss_kib": 75320,
+      "temperature_millic": {
+        "thermal_zone2": 32384,
+        "thermal_zone0": 31461,
+        "thermal_zone5": 30538,
+        "thermal_zone3": 31461,
+        "thermal_zone1": 32384,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 30538
+      }
+    },
+    {
+      "elapsed_s": 7.077261587000066,
+      "cpu_ticks": 131,
+      "rss_kib": 74448,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 31461,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 31461,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 8.097972188999847,
+      "cpu_ticks": 223,
+      "rss_kib": 74448,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 31461,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 31461,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 9.099475997999434,
+      "cpu_ticks": 315,
+      "rss_kib": 74448,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 31461,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 31461,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 30538
+      }
+    },
+    {
+      "elapsed_s": 10.111584557999777,
+      "cpu_ticks": 408,
+      "rss_kib": 74448,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 31461,
+        "thermal_zone5": 30538,
+        "thermal_zone3": 31461,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 30538
+      }
+    },
+    {
+      "elapsed_s": 11.125478701999782,
+      "cpu_ticks": 500,
+      "rss_kib": 74448,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 31461,
+        "thermal_zone5": 30538,
+        "thermal_zone3": 31461,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 12.130282760999762,
+      "cpu_ticks": 592,
+      "rss_kib": 74448,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 31461,
+        "thermal_zone5": 30538,
+        "thermal_zone3": 31461,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 13.139950695999687,
+      "cpu_ticks": 693,
+      "rss_kib": 74448,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 31461,
+        "thermal_zone5": 30538,
+        "thermal_zone3": 31461,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 30538
+      }
+    },
+    {
+      "elapsed_s": 14.142264754999815,
+      "cpu_ticks": 795,
+      "rss_kib": 74448,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 31461,
+        "thermal_zone5": 30538,
+        "thermal_zone3": 31461,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 15.144351938999534,
+      "cpu_ticks": 894,
+      "rss_kib": 74448,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 31461,
+        "thermal_zone5": 30538,
+        "thermal_zone3": 31461,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 30538
+      }
+    },
+    {
+      "elapsed_s": 16.164972290999685,
+      "cpu_ticks": 991,
+      "rss_kib": 74448,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 31461,
+        "thermal_zone5": 30538,
+        "thermal_zone3": 31461,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 17.178581559999657,
+      "cpu_ticks": 1091,
+      "rss_kib": 74448,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 31461,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 31461,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 18.192390037000223,
+      "cpu_ticks": 1194,
+      "rss_kib": 74448,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 31461,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 31461,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 19.195494345999577,
+      "cpu_ticks": 1297,
+      "rss_kib": 74448,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 31461,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 31461,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 20.21351907299959,
+      "cpu_ticks": 1388,
+      "rss_kib": 74448,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 31461,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 31461,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 30538
+      }
+    },
+    {
+      "elapsed_s": 21.231520508999893,
+      "cpu_ticks": 1478,
+      "rss_kib": 74448,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 31461,
+        "thermal_zone5": 30538,
+        "thermal_zone3": 31461,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 30538
+      }
+    },
+    {
+      "elapsed_s": 22.243955984999957,
+      "cpu_ticks": 1571,
+      "rss_kib": 74448,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 31461,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 31461,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 23.24650929499967,
+      "cpu_ticks": 1670,
+      "rss_kib": 74448,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 31461,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 31461,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 30538
+      }
+    },
+    {
+      "elapsed_s": 24.261108355000033,
+      "cpu_ticks": 1766,
+      "rss_kib": 74448,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 31461,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 31461,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 25.261988204999398,
+      "cpu_ticks": 1863,
+      "rss_kib": 74448,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 31461,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 31461,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 26.263436430999718,
+      "cpu_ticks": 1963,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 31461,
+        "thermal_zone5": 30538,
+        "thermal_zone3": 31461,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 30538
+      }
+    },
+    {
+      "elapsed_s": 27.265876489999755,
+      "cpu_ticks": 2059,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 33307,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 33307,
+        "thermal_zone1": 33307,
+        "thermal_zone6": 32384,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 28.285187591999602,
+      "cpu_ticks": 2157,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 31461,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 31461,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 29.30577444499977,
+      "cpu_ticks": 2256,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 31461,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 31461,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 30.325042671999654,
+      "cpu_ticks": 2354,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 31461,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 32384,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 31.32565673099998,
+      "cpu_ticks": 2446,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 31461,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 31461,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 32.3395373329995,
+      "cpu_ticks": 2537,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 31461,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 32384,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 33.357067893999556,
+      "cpu_ticks": 2632,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 31461,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 31461,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 34.3587252440002,
+      "cpu_ticks": 2730,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 31461,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 31461,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 35.35976071999994,
+      "cpu_ticks": 2821,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 31461,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 32384,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 36.37056452999968,
+      "cpu_ticks": 2908,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 32384,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 32384,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 37.39043234099972,
+      "cpu_ticks": 3009,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 32384,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 32384,
+        "thermal_zone1": 32384,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 38.399280609000016,
+      "cpu_ticks": 3106,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 32384,
+        "thermal_zone0": 31461,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 31461,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 39.402711251000255,
+      "cpu_ticks": 3198,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 31461,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 31461,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 40.40734160200009,
+      "cpu_ticks": 3295,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 31461,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 31461,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 41.41572774499946,
+      "cpu_ticks": 3390,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 31461,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 31461,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 42.417630054000256,
+      "cpu_ticks": 3486,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 31461,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 31461,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 43.43412703099966,
+      "cpu_ticks": 3583,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 31461,
+        "thermal_zone5": 30538,
+        "thermal_zone3": 31461,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 44.45290513399959,
+      "cpu_ticks": 3672,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 31461,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 31461,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 45.47030556899972,
+      "cpu_ticks": 3770,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 32384,
+        "thermal_zone0": 31461,
+        "thermal_zone5": 30538,
+        "thermal_zone3": 31461,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 46.4875750049996,
+      "cpu_ticks": 3863,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 31461,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 31461,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 47.489530605000255,
+      "cpu_ticks": 3957,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 31461,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 48.51024512499953,
+      "cpu_ticks": 4041,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 35153,
+        "thermal_zone0": 34230,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 34230,
+        "thermal_zone1": 35153,
+        "thermal_zone6": 33307,
+        "thermal_zone4": 32384
+      }
+    },
+    {
+      "elapsed_s": 49.51869289299975,
+      "cpu_ticks": 4122,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 32384,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 33307,
+        "thermal_zone1": 32384,
+        "thermal_zone6": 32384,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 50.53241611900012,
+      "cpu_ticks": 4203,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 33307,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 33307,
+        "thermal_zone1": 32384,
+        "thermal_zone6": 32384,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 51.54988522199983,
+      "cpu_ticks": 4301,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 32384,
+        "thermal_zone0": 31461,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 32384,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 52.5517298220002,
+      "cpu_ticks": 4386,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 32384,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 32384,
+        "thermal_zone1": 32384,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 53.57166650799991,
+      "cpu_ticks": 4473,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 31461,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 31461,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 54.575918276000266,
+      "cpu_ticks": 4549,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 34230,
+        "thermal_zone0": 33307,
+        "thermal_zone5": 32384,
+        "thermal_zone3": 34230,
+        "thermal_zone1": 34230,
+        "thermal_zone6": 32384,
+        "thermal_zone4": 32384
+      }
+    },
+    {
+      "elapsed_s": 55.58203120999951,
+      "cpu_ticks": 4620,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 34230,
+        "thermal_zone0": 34230,
+        "thermal_zone5": 32384,
+        "thermal_zone3": 34230,
+        "thermal_zone1": 34230,
+        "thermal_zone6": 33307,
+        "thermal_zone4": 33307
+      }
+    },
+    {
+      "elapsed_s": 56.59071310299987,
+      "cpu_ticks": 4692,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 36076,
+        "thermal_zone0": 35153,
+        "thermal_zone5": 32384,
+        "thermal_zone3": 35153,
+        "thermal_zone1": 35153,
+        "thermal_zone6": 33307,
+        "thermal_zone4": 33307
+      }
+    },
+    {
+      "elapsed_s": 57.60182853799961,
+      "cpu_ticks": 4755,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 34230,
+        "thermal_zone0": 34230,
+        "thermal_zone5": 32384,
+        "thermal_zone3": 35153,
+        "thermal_zone1": 34230,
+        "thermal_zone6": 33307,
+        "thermal_zone4": 33307
+      }
+    },
+    {
+      "elapsed_s": 58.62081838999984,
+      "cpu_ticks": 4834,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 33307,
+        "thermal_zone0": 33307,
+        "thermal_zone5": 32384,
+        "thermal_zone3": 34230,
+        "thermal_zone1": 33307,
+        "thermal_zone6": 33307,
+        "thermal_zone4": 33307
+      }
+    },
+    {
+      "elapsed_s": 59.62648553300005,
+      "cpu_ticks": 4926,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 33307,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 32384,
+        "thermal_zone3": 33307,
+        "thermal_zone1": 32384,
+        "thermal_zone6": 32384,
+        "thermal_zone4": 32384
+      }
+    },
+    {
+      "elapsed_s": 60.63429634299973,
+      "cpu_ticks": 5017,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 32384,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 32384,
+        "thermal_zone1": 32384,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 61.65279223699963,
+      "cpu_ticks": 5117,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 32384,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 32384,
+        "thermal_zone1": 32384,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 62.66905454700009,
+      "cpu_ticks": 5207,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 32384,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 32384,
+        "thermal_zone1": 32384,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 63.67335339799956,
+      "cpu_ticks": 5306,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 31461,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 32384,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 64.68013349899957,
+      "cpu_ticks": 5408,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 32384,
+        "thermal_zone0": 31461,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 32384,
+        "thermal_zone1": 32384,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 65.69017018399973,
+      "cpu_ticks": 5507,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 31461,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 31461,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 66.70777382799952,
+      "cpu_ticks": 5598,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 31461,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 31461,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 67.71455226299986,
+      "cpu_ticks": 5687,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 32384,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 32384,
+        "thermal_zone1": 32384,
+        "thermal_zone6": 32384,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 68.71957944699989,
+      "cpu_ticks": 5760,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 35153,
+        "thermal_zone0": 34230,
+        "thermal_zone5": 32384,
+        "thermal_zone3": 35153,
+        "thermal_zone1": 34230,
+        "thermal_zone6": 33307,
+        "thermal_zone4": 32384
+      }
+    },
+    {
+      "elapsed_s": 69.73300504899998,
+      "cpu_ticks": 5831,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 35153,
+        "thermal_zone0": 34230,
+        "thermal_zone5": 32384,
+        "thermal_zone3": 35153,
+        "thermal_zone1": 35153,
+        "thermal_zone6": 33307,
+        "thermal_zone4": 32384
+      }
+    },
+    {
+      "elapsed_s": 70.74512694199984,
+      "cpu_ticks": 5907,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 34230,
+        "thermal_zone0": 34230,
+        "thermal_zone5": 32384,
+        "thermal_zone3": 34230,
+        "thermal_zone1": 34230,
+        "thermal_zone6": 33307,
+        "thermal_zone4": 33307
+      }
+    },
+    {
+      "elapsed_s": 71.76238921099957,
+      "cpu_ticks": 5996,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 32384,
+        "thermal_zone0": 33307,
+        "thermal_zone5": 32384,
+        "thermal_zone3": 33307,
+        "thermal_zone1": 33307,
+        "thermal_zone6": 32384,
+        "thermal_zone4": 32384
+      }
+    },
+    {
+      "elapsed_s": 72.77052181199997,
+      "cpu_ticks": 6084,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 33307,
+        "thermal_zone0": 33307,
+        "thermal_zone5": 32384,
+        "thermal_zone3": 33307,
+        "thermal_zone1": 33307,
+        "thermal_zone6": 32384,
+        "thermal_zone4": 32384
+      }
+    },
+    {
+      "elapsed_s": 73.7899242479998,
+      "cpu_ticks": 6160,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 34230,
+        "thermal_zone0": 33307,
+        "thermal_zone5": 32384,
+        "thermal_zone3": 33307,
+        "thermal_zone1": 33307,
+        "thermal_zone6": 32384,
+        "thermal_zone4": 32384
+      }
+    },
+    {
+      "elapsed_s": 74.79821501599963,
+      "cpu_ticks": 6244,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 33307,
+        "thermal_zone0": 33307,
+        "thermal_zone5": 32384,
+        "thermal_zone3": 33307,
+        "thermal_zone1": 33307,
+        "thermal_zone6": 32384,
+        "thermal_zone4": 32384
+      }
+    },
+    {
+      "elapsed_s": 75.80617899200024,
+      "cpu_ticks": 6313,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 34230,
+        "thermal_zone0": 33307,
+        "thermal_zone5": 32384,
+        "thermal_zone3": 34230,
+        "thermal_zone1": 33307,
+        "thermal_zone6": 32384,
+        "thermal_zone4": 32384
+      }
+    },
+    {
+      "elapsed_s": 76.8142006349999,
+      "cpu_ticks": 6401,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 33307,
+        "thermal_zone0": 33307,
+        "thermal_zone5": 32384,
+        "thermal_zone3": 32384,
+        "thermal_zone1": 32384,
+        "thermal_zone6": 32384,
+        "thermal_zone4": 32384
+      }
+    },
+    {
+      "elapsed_s": 77.82961861199965,
+      "cpu_ticks": 6484,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 34230,
+        "thermal_zone0": 34230,
+        "thermal_zone5": 32384,
+        "thermal_zone3": 34230,
+        "thermal_zone1": 34230,
+        "thermal_zone6": 33307,
+        "thermal_zone4": 32384
+      }
+    },
+    {
+      "elapsed_s": 78.84629283899994,
+      "cpu_ticks": 6566,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 32384,
+        "thermal_zone0": 33307,
+        "thermal_zone5": 32384,
+        "thermal_zone3": 33307,
+        "thermal_zone1": 32384,
+        "thermal_zone6": 32384,
+        "thermal_zone4": 32384
+      }
+    },
+    {
+      "elapsed_s": 79.85190093999972,
+      "cpu_ticks": 6657,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 32384,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 32384,
+        "thermal_zone3": 32384,
+        "thermal_zone1": 32384,
+        "thermal_zone6": 32384,
+        "thermal_zone4": 32384
+      }
+    },
+    {
+      "elapsed_s": 80.85676808300013,
+      "cpu_ticks": 6751,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 32384,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 32384,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 81.86985826799992,
+      "cpu_ticks": 6797,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 34230,
+        "thermal_zone0": 34230,
+        "thermal_zone5": 32384,
+        "thermal_zone3": 34230,
+        "thermal_zone1": 34230,
+        "thermal_zone6": 32384,
+        "thermal_zone4": 32384
+      }
+    },
+    {
+      "elapsed_s": 82.88752782899974,
+      "cpu_ticks": 6848,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 32384,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 32384,
+        "thermal_zone3": 32384,
+        "thermal_zone1": 32384,
+        "thermal_zone6": 32384,
+        "thermal_zone4": 32384
+      }
+    },
+    {
+      "elapsed_s": 83.89457497199965,
+      "cpu_ticks": 6940,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 32384,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 32384,
+        "thermal_zone1": 32384,
+        "thermal_zone6": 32384,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 84.9118168240002,
+      "cpu_ticks": 7020,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 34230,
+        "thermal_zone0": 34230,
+        "thermal_zone5": 32384,
+        "thermal_zone3": 34230,
+        "thermal_zone1": 34230,
+        "thermal_zone6": 33307,
+        "thermal_zone4": 33307
+      }
+    },
+    {
+      "elapsed_s": 85.926797051,
+      "cpu_ticks": 7095,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 35153,
+        "thermal_zone0": 34230,
+        "thermal_zone5": 32384,
+        "thermal_zone3": 34230,
+        "thermal_zone1": 34230,
+        "thermal_zone6": 33307,
+        "thermal_zone4": 33307
+      }
+    },
+    {
+      "elapsed_s": 86.93688977700003,
+      "cpu_ticks": 7167,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 35153,
+        "thermal_zone0": 34230,
+        "thermal_zone5": 32384,
+        "thermal_zone3": 35153,
+        "thermal_zone1": 35153,
+        "thermal_zone6": 33307,
+        "thermal_zone4": 32384
+      }
+    },
+    {
+      "elapsed_s": 87.95353837899984,
+      "cpu_ticks": 7235,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 35153,
+        "thermal_zone0": 34230,
+        "thermal_zone5": 33307,
+        "thermal_zone3": 35153,
+        "thermal_zone1": 35153,
+        "thermal_zone6": 33307,
+        "thermal_zone4": 33307
+      }
+    },
+    {
+      "elapsed_s": 88.96997364799972,
+      "cpu_ticks": 7306,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 35153,
+        "thermal_zone0": 34230,
+        "thermal_zone5": 33307,
+        "thermal_zone3": 35153,
+        "thermal_zone1": 35153,
+        "thermal_zone6": 33307,
+        "thermal_zone4": 33307
+      }
+    },
+    {
+      "elapsed_s": 89.97774066599959,
+      "cpu_ticks": 7382,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 33307,
+        "thermal_zone0": 34230,
+        "thermal_zone5": 32384,
+        "thermal_zone3": 34230,
+        "thermal_zone1": 33307,
+        "thermal_zone6": 33307,
+        "thermal_zone4": 33307
+      }
+    },
+    {
+      "elapsed_s": 90.98181980899972,
+      "cpu_ticks": 7477,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 32384,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 32384,
+        "thermal_zone3": 33307,
+        "thermal_zone1": 32384,
+        "thermal_zone6": 32384,
+        "thermal_zone4": 32384
+      }
+    },
+    {
+      "elapsed_s": 91.98383440899943,
+      "cpu_ticks": 7579,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 32384,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 32384,
+        "thermal_zone1": 32384,
+        "thermal_zone6": 32384,
+        "thermal_zone4": 32384
+      }
+    },
+    {
+      "elapsed_s": 93.0045315540001,
+      "cpu_ticks": 7677,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 32384,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 32384,
+        "thermal_zone1": 32384,
+        "thermal_zone6": 32384,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 94.00550186199962,
+      "cpu_ticks": 7775,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 32384,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 32384,
+        "thermal_zone1": 32384,
+        "thermal_zone6": 32384,
+        "thermal_zone4": 32384
+      }
+    },
+    {
+      "elapsed_s": 95.00662783799999,
+      "cpu_ticks": 7874,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 32384,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 32384,
+        "thermal_zone3": 32384,
+        "thermal_zone1": 32384,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 96.00667960499959,
+      "cpu_ticks": 7965,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 32384,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 32384,
+        "thermal_zone1": 32384,
+        "thermal_zone6": 32384,
+        "thermal_zone4": 32384
+      }
+    },
+    {
+      "elapsed_s": 97.02644012400015,
+      "cpu_ticks": 8064,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 32384,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 98.03165884999999,
+      "cpu_ticks": 8169,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 32384,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 32384,
+        "thermal_zone1": 32384,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 99.03274703399984,
+      "cpu_ticks": 8256,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 31461,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 32384,
+        "thermal_zone1": 32384,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 100.03442834299949,
+      "cpu_ticks": 8358,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 32384,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 101.03578698599995,
+      "cpu_ticks": 8452,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 32384,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 32384,
+        "thermal_zone1": 32384,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 102.0377748359997,
+      "cpu_ticks": 8550,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 31461,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 31461,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 103.03848622799978,
+      "cpu_ticks": 8644,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 32384,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 32384,
+        "thermal_zone1": 32384,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 104.05841620599949,
+      "cpu_ticks": 8737,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 32384,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 31461,
+        "thermal_zone1": 32384,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 105.07898372499949,
+      "cpu_ticks": 8834,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 32384,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 106.07917965900015,
+      "cpu_ticks": 8932,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 31461,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 107.09307734399954,
+      "cpu_ticks": 9029,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 31461,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 32384,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 108.09683573700022,
+      "cpu_ticks": 9127,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 32384,
+        "thermal_zone1": 32384,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 109.10048250399996,
+      "cpu_ticks": 9224,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 31461,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 31461,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 110.11790069000017,
+      "cpu_ticks": 9321,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 33307,
+        "thermal_zone0": 33307,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 33307,
+        "thermal_zone1": 33307,
+        "thermal_zone6": 32384,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 111.13661670900001,
+      "cpu_ticks": 9425,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 32384,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 32384,
+        "thermal_zone1": 32384,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 112.1560882699996,
+      "cpu_ticks": 9523,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 32384,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 31461,
+        "thermal_zone1": 31461,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 113.1705554959999,
+      "cpu_ticks": 9605,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 34230,
+        "thermal_zone0": 33307,
+        "thermal_zone5": 32384,
+        "thermal_zone3": 33307,
+        "thermal_zone1": 33307,
+        "thermal_zone6": 32384,
+        "thermal_zone4": 32384
+      }
+    },
+    {
+      "elapsed_s": 114.18908388999989,
+      "cpu_ticks": 9676,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 34230,
+        "thermal_zone0": 34230,
+        "thermal_zone5": 32384,
+        "thermal_zone3": 34230,
+        "thermal_zone1": 34230,
+        "thermal_zone6": 33307,
+        "thermal_zone4": 32384
+      }
+    },
+    {
+      "elapsed_s": 115.19135361600001,
+      "cpu_ticks": 9742,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 35153,
+        "thermal_zone0": 34230,
+        "thermal_zone5": 32384,
+        "thermal_zone3": 34230,
+        "thermal_zone1": 34230,
+        "thermal_zone6": 33307,
+        "thermal_zone4": 33307
+      }
+    },
+    {
+      "elapsed_s": 116.20443105100003,
+      "cpu_ticks": 9820,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 32384,
+        "thermal_zone0": 33307,
+        "thermal_zone5": 32384,
+        "thermal_zone3": 33307,
+        "thermal_zone1": 33307,
+        "thermal_zone6": 32384,
+        "thermal_zone4": 32384
+      }
+    },
+    {
+      "elapsed_s": 117.20945840199965,
+      "cpu_ticks": 9919,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 32384,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 32384,
+        "thermal_zone3": 32384,
+        "thermal_zone1": 32384,
+        "thermal_zone6": 32384,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 118.2111782109996,
+      "cpu_ticks": 10014,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 32384,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 32384,
+        "thermal_zone1": 32384,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 119.22387027100012,
+      "cpu_ticks": 10116,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 32384,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 32384,
+        "thermal_zone1": 32384,
+        "thermal_zone6": 32384,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 120.23287903900018,
+      "cpu_ticks": 10218,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 32384,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 32384,
+        "thermal_zone1": 32384,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 121.24072639099995,
+      "cpu_ticks": 10319,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 32384,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 32384,
+        "thermal_zone1": 32384,
+        "thermal_zone6": 32384,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 122.25999245099956,
+      "cpu_ticks": 10411,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 32384,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 32384,
+        "thermal_zone1": 32384,
+        "thermal_zone6": 32384,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 123.27281776099971,
+      "cpu_ticks": 10490,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 32384,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 32384,
+        "thermal_zone1": 32384,
+        "thermal_zone6": 32384,
+        "thermal_zone4": 32384
+      }
+    },
+    {
+      "elapsed_s": 124.28377511300005,
+      "cpu_ticks": 10582,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 32384,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 32384,
+        "thermal_zone1": 32384,
+        "thermal_zone6": 31461,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 125.29104358899986,
+      "cpu_ticks": 10667,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 32384,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 32384,
+        "thermal_zone1": 32384,
+        "thermal_zone6": 32384,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 126.2910505230002,
+      "cpu_ticks": 10761,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 32384,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 32384,
+        "thermal_zone1": 32384,
+        "thermal_zone6": 32384,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 127.29477295699962,
+      "cpu_ticks": 10847,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 33307,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 32384,
+        "thermal_zone3": 32384,
+        "thermal_zone1": 32384,
+        "thermal_zone6": 32384,
+        "thermal_zone4": 32384
+      }
+    },
+    {
+      "elapsed_s": 128.31132576799973,
+      "cpu_ticks": 10939,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 33307,
+        "thermal_zone0": 33307,
+        "thermal_zone5": 32384,
+        "thermal_zone3": 33307,
+        "thermal_zone1": 33307,
+        "thermal_zone6": 32384,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 129.31761636899955,
+      "cpu_ticks": 11033,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 32384,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 32384,
+        "thermal_zone3": 32384,
+        "thermal_zone1": 32384,
+        "thermal_zone6": 32384,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 130.32167726099942,
+      "cpu_ticks": 11124,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 32384,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 33307,
+        "thermal_zone1": 32384,
+        "thermal_zone6": 32384,
+        "thermal_zone4": 32384
+      }
+    },
+    {
+      "elapsed_s": 131.33714157199938,
+      "cpu_ticks": 11213,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 32384,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 32384,
+        "thermal_zone3": 33307,
+        "thermal_zone1": 32384,
+        "thermal_zone6": 32384,
+        "thermal_zone4": 32384
+      }
+    },
+    {
+      "elapsed_s": 132.3401606309999,
+      "cpu_ticks": 11307,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 32384,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 32384,
+        "thermal_zone1": 32384,
+        "thermal_zone6": 32384,
+        "thermal_zone4": 32384
+      }
+    },
+    {
+      "elapsed_s": 133.3603777749995,
+      "cpu_ticks": 11405,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 32384,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 32384,
+        "thermal_zone1": 32384,
+        "thermal_zone6": 32384,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 134.37057171000015,
+      "cpu_ticks": 11502,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 33307,
+        "thermal_zone0": 33307,
+        "thermal_zone5": 31461,
+        "thermal_zone3": 33307,
+        "thermal_zone1": 33307,
+        "thermal_zone6": 32384,
+        "thermal_zone4": 31461
+      }
+    },
+    {
+      "elapsed_s": 135.37472347699986,
+      "cpu_ticks": 11590,
+      "rss_kib": 74712,
+      "temperature_millic": {
+        "thermal_zone2": 33307,
+        "thermal_zone0": 33307,
+        "thermal_zone5": 32384,
+        "thermal_zone3": 33307,
+        "thermal_zone1": 33307,
+        "thermal_zone6": 32384,
+        "thermal_zone4": 32384
+      }
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "sha256": {
+    "feedback.jsonl": "8bfd4aea52cede36ad0a3978237ed673de9e69844b30a532d5fba72d2bf6e8aa",
+    "config_snapshot.yaml": "e1d8a5e7f0e77345ce7bdcde35d0b3d0ffb7e405e9e853b75c49873b50250543"
+  },
+  "feedback_dt_ms": {
+    "50": 9.998000000000395,
+    "95": 10.104000000000113,
+    "99": 10.201030000000326
+  },
+  "active_segments": [
+    [
+      1.006,
+      14.316,
+      1326
+    ],
+    [
+      14.706,
+      19.996,
+      530
+    ]
+  ],
+  "classification_segments": {
+    "slow": {
+      "count": 8,
+      "total_sample_span_s": 2.6499130000000033,
+      "longest_s": 0.9698910000000005,
+      "segments_ge_1s": 0,
+      "median_s": 0.25495050000000097
+    },
+    "moving": {
+      "count": 8,
+      "total_sample_span_s": 15.799869,
+      "longest_s": 4.149973999999999,
+      "segments_ge_1s": 7,
+      "median_s": 1.8599650000000008
+    }
+  },
+  "axis": {
+    "yaw": {
+      "acc_abs_max": 55.640358,
+      "acc_over_limit_pct": 12.338362068965516,
+      "over_105pct_limit_pct": 0.0,
+      "error_rmse_saturated": 6.615387603750214,
+      "error_rmse_unsaturated": 6.18487714780508,
+      "plan_velocity_p95": 2.7197552500000004,
+      "actual_velocity_p95": 2.8737397500000004,
+      "continuous_segment_lags": [
+        {
+          "start": 1.005531,
+          "end": 14.31562,
+          "n": 1326,
+          "lag_ms": 76.00000000000016,
+          "aligned_rmse_deg": 3.974042590813499
+        },
+        {
+          "start": 14.705639,
+          "end": 19.995643,
+          "n": 530,
+          "lag_ms": 86.00000000000016,
+          "aligned_rmse_deg": 3.9729706697560525
+        }
+      ]
+    },
+    "pitch": {
+      "acc_abs_max": 10.657718,
+      "acc_over_limit_pct": 0.0,
+      "over_105pct_limit_pct": 0.0,
+      "error_rmse_saturated": null,
+      "error_rmse_unsaturated": 0.9754605871463458,
+      "plan_velocity_p95": 0.5355982499999999,
+      "actual_velocity_p95": 0.54547825,
+      "continuous_segment_lags": [
+        {
+          "start": 1.005531,
+          "end": 14.31562,
+          "n": 1326,
+          "lag_ms": 34.000000000000114,
+          "aligned_rmse_deg": 0.8208615402063353
+        },
+        {
+          "start": 14.705639,
+          "end": 19.995643,
+          "n": 530,
+          "lag_ms": 44.00000000000012,
+          "aligned_rmse_deg": 0.885470187396372
+        }
+      ]
+    }
+  },
+  "vision_nonfinite_fields": 0,
+  "ctrl_nonfinite_fields": 0,
+  "decision_high_speed_fraction_pct": 16.05603448275862,
+  "fire_threshold_deg": {
+    "yaw": {
+      "5": 1.9773919425554973,
+      "50": 2.364109806379046,
+      "95": 2.864788975654116
+    },
+    "pitch": {
+      "5": 1.8643043977415508,
+      "50": 2.228920414617929,
+      "95": 2.7281671894051716
+    }
+  },
+  "record_counts": {
+    "vision": 2801,
+    "ctrl": 1999,
+    "active_post_1s": 1856
+  }
+}

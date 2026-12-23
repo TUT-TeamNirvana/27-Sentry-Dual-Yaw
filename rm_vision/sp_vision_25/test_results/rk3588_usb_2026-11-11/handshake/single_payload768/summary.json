@@ -1,0 +1,77 @@
+{
+  "run": "single_payload768",
+  "configuration": {
+    "capture_path": "experimental libuvc/libusb, not repository V4L2",
+    "requested_payload_bytes": 768,
+    "fps": 10,
+    "width": 1600,
+    "height": 1300,
+    "ports": [
+      "1"
+    ],
+    "validation": "software JPEG decoding of every delivered callback frame",
+    "timestamp_source": "host_callback CLOCK_MONOTONIC; excludes exposure and USB waiting",
+    "compression_controls": "unchanged",
+    "exposure": "unchanged",
+    "budget_enforcement": "endpoint alternate selection only; no B/4 JPEG byte-rate control"
+  },
+  "config_sha256": "ffd2c3e2f302ecbd6902f7da23d6f3b25de37b8d225b1b8046226417505a36fd",
+  "warmup_s_excluded": 0,
+  "formal_duration_s": 10.0,
+  "ports": {
+    "1": {
+      "received_frames": 99,
+      "complete_and_decoded_frames": 99,
+      "fps": 9.9,
+      "jpeg_bytes": 11139116,
+      "MB_s": 1.1139116,
+      "Mbit_s": 8.9112928,
+      "frame_bytes_mean": 112516.32323232324,
+      "frame_bytes_max": 113464,
+      "sequence_gap_events": 0,
+      "missing_callback_sequence_indices": 0,
+      "jpeg_validation_us": {
+        "count": 99,
+        "mean": 31557.171717171717,
+        "p50": 30834.0,
+        "p95": 34107.6,
+        "max": 134483,
+        "min": 14466
+      },
+      "decoded_dimensions": [
+        [
+          1600,
+          1300
+        ]
+      ],
+      "invalid_frames": 0,
+      "byte_share": 1.0
+    }
+  },
+  "total_MB_s": 1.1139116,
+  "total_Mbit_s": 8.9112928,
+  "frame_rate_fairness_Jain": 1.0,
+  "byte_rate_fairness_Jain": 1.0,
+  "resource_samples": 0,
+  "process_cpu_percent": null,
+  "rss_kib": null,
+  "per_core_load_percent": {},
+  "temperature_max_millic": null,
+  "frequency_khz": {},
+  "observed_alternates": {
+    "1": []
+  },
+  "exit": {
+    "status": "runner_failed_or_incomplete"
+  },
+  "counters": [
+    {
+      "port": "1",
+      "frames": "99",
+      "valid": "99",
+      "invalid": "0",
+      "start_result": "0",
+      "error": ""
+    }
+  ]
+}

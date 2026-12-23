@@ -1,0 +1,20 @@
+# launch site_file override > this site_file. Tuning comes only from tuning_file.
+site_file: site.yaml
+tuning_file: navigation.yaml
+output: preview  # nv1 requires approved live deployment and matching vision listener
+navigation_socket: ""
+correction_thresholds: {translation_m: 0.03, rotation_deg: 0.5}
+command_validity_s: 0.1
+plan_max_age_s: 1.0
+planning_latency_s: 0.1
+topics:
+  prediction: /frontend/odometry
+  frame: /frontend/frame
+  session: /frontend/session
+  state: /backend_node/localization_state
+  transforms: /tf
+  goal: /navigation/goal
+  command_preview: /navigation/command_preview
+  path: /navigation/path
+  status: /navigation/status
+  cancel: /navigation/cancel

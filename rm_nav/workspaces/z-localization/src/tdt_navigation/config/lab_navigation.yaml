@@ -1,0 +1,28 @@
+# 实验室低速闭环参数（不改动正式 navigation.yaml）。
+planner:
+  max_speed_mps: 1.0
+  max_acceleration_mps2: 1.0
+  budget_s: 0.5
+  corridor_range_m: 1.0
+  collision_iterations: 8
+  sample_dt_s: 0.05
+  simplify_m: 0.05
+  replan_period_s: 0.5
+tracker:
+  max_speed_mps: 2.3
+  max_acceleration_mps2: 3.0
+  control_period_s: 0.02
+  lookahead_m: 0.35
+  position_gain: 2.2
+  arrival_position_m: 0.03
+  arrival_translation_speed_mps: 0.05
+  arrival_settled_s: 0.5
+freshness:
+  pose_s: 0.05
+  corrected_cloud_s: 0.30
+  bridge_s: 0.10
+obstacles:
+  detection_range_m: 3.0
+  evidence_resolution_m: 0.05
+  evidence_ttl_s: 2.0
+  max_evidence_cells: 20000

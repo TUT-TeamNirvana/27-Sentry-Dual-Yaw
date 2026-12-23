@@ -1,0 +1,233 @@
+# Unified RK3588 deployment configuration for sp_vision_rk3588.
+# Single source of truth for main camera, detector, tracker, omniperception, planner and comms.
+
+enemy_color: "red"
+comm_type: "gimbal"               # "gimbal" (serial + TinyMPC) or "cboard" (SocketCAN + Aimer/Shooter)
+enable_main_auto_aim: true        # true: 启用独立主工业相机自瞄; false: 不初始化主相机与主自瞄链路
+enable_omniperception: true       # true: 启用4路USB全向感知自瞄; false: 不初始化USB相机与全向链路
+main_thread_cpu: [4, 5, 6, 7]     # -1: OS schedule; 0..7 or [4,5,6,7]: pin Daheng capture/decode/TBB, comms, main auto-aim & MPC to big cores
+
+#####-----主工业相机参数 (Daheng MER-230-168U3C)-----#####
+camera_name: "daheng"
+serial: "NE0190040015"
+exposure_ms: 2.0
+gain: 10.0
+max_fps: 140.0
+buffer_count: 8
+grab_timeout_ms: 500
+
+#####-----主相机内参与外参标定 (按实车标定替换)-----#####
+R_gimbal2imubody: [1, 0, 0, 0, 1, 0, 0, 0, 1]  # 电控 INS 已通过 __BOARD_INSTALL_SPIN_MATRIX(Rz+90) 输出机械 FLU (抬头为负)，视觉保持单位阵 I
+camera_matrix: [1374.16812, 0.0, 976.27481, 0.0, 1378.71218, 594.6074, 0.0, 0.0, 1.0]  # Daheng MER-230-168U3C 1920x1200
+distort_coeffs: [-0.072610, 0.063796, 0.001242, -0.000822, 0.0]
+R_camera2gimbal: [0.0, 0.0, 1.0, -1.0, 0.0, 0.0, 0.0, -1.0, 0.0]  # 零安装偏角：仅 OpenCV 光学系到云台 FLU 坐标轴对齐（无俯仰/偏航旋转）
+t_camera2gimbal: [0.13160669975045827, 0.060, 0.0326]  # m, [前, 左, 上]; 按炮管基准填写，x保留原值；镜头在炮管左60mm、上32.6mm
+
+#####-----主相机图像识别参数 (rm_detector)-----#####
+main_rm_detector:
+  binary_thres: 80
+  light:
+    min_ratio: 0.05
+    max_ratio: 0.5
+    max_angle: 40.0
+  armor:
+    min_light_ratio: 0.7
+    min_small_center_distance: 0.8
+    max_small_center_distance: 3.2
+    min_large_center_distance: 3.2
+    max_large_center_distance: 5.5
+    max_angle: 35.0
+  model_path: assets/rm_detector/mlp.onnx
+  label_path: assets/rm_detector/label.txt
+  classifier_threshold: 0.6
+  number_binary_thres: 0          # 0: Otsu 自动阈值; 1..254: 手动固定数字二值化阈值
+  ignore_classes:
+    - negative
+
+#####-----Tracker 参数-----#####
+min_detect_count: 3
+max_temp_lost_count: 26           # 连续丢目标容忍帧数 (约 0.80s @ 32.5fps)
+outpost_max_temp_lost_count: 75
+
+#####-----Aimer / Planner / Shooter 参数-----#####
+yaw_offset: 0.6                   # degree
+pitch_offset: 0.0                 # degree
+comming_angle: 55.0               # degree (cboard Aimer)
+leaving_angle: 20.0               # degree (cboard Aimer)
+decision_speed: 7.0               # rad/s
+high_speed_delay_time: 0.03       # s (对应实测云台闭环滞后 ~26-36ms)
+low_speed_delay_time: 0.03        # s
+default_bullet_speed: 24.0        # m/s (电控上传弹速不在有效范围时的默认回退弹速)
+
+first_tolerance: 3.0              # degree (cboard Shooter)
+second_tolerance: 2.0             # degree (cboard Shooter)
+judge_distance: 2.0               # m (cboard Shooter)
+auto_fire: true                   # cboard Shooter
+
+fire_thresh: 0.003               # rad (≈0.17°; 远距动态容差下限，同济原版基准 / 未配动态参数时的固定阈值)
+fire_width_ratio: 0.55           # 1m处水平允许半宽系数 (配合power=2: 1m≈0.037 / 1.5m≈0.017 / 2.5m≈0.006 / >=3.5m→0.003)
+fire_height_half: 0.035          # m (1m处俯仰允许半高, 约3.5cm)
+fire_thresh_max: 0.05            # rad (≈2.86°; 极近距离动态开火容差安全上限)
+fire_dist_power: 2.0             # 距离衰减幂次 (1.0=线性1/d; 2.0=1/d² 近距放宽且中远距快速收紧至0.003)
+max_yaw_acc: 55.0
+Q_yaw: [2e6, 0]
+R_yaw: [1]
+max_pitch_acc: 20.0
+Q_pitch: [1.0e6, 0]
+R_pitch: [1]
+
+#####-----电控通信参数-----#####
+com_port: "/dev/gimbal"           # comm_type=gimbal
+com_baudrate: 921600              # comm_type=gimbal (serial baudrate, e.g. 115200 / 921600)
+serial_reconnect_timeout_s: 0     # s; 0=持续按退避(封顶1s)等待C板重连直到进程退出, >0=超时后停止读线程并退出
+control_rate_hz: 200              # Hz; comm_type=gimbal MPC滤波外推控制下发频率 (10..500, 200Hz=5ms固定周期)
+can_interface: "can0"             # comm_type=cboard
+quaternion_canid: 0x100
+bullet_speed_canid: 0x101
+send_canid: 0xff
+
+#####-----全向感知 Decider 与并发参数-----#####
+mode: 1                           # Decider 打击优先级模式: 1=步兵优先, 2=工程优先
+
+omniperception:
+  opencv_num_threads: 4
+  cpu_cores: [0, 1, 2, 3]          # 实测优化后 1600x1300 在 A55 单帧 13.5~26.7ms (<100ms 周期)，放小核与主自瞄大核 [4..7] 物理隔离
+  camera_keys: ["video0", "video2", "video4", "video6"]
+  queue_size: 10
+  read_timeout_ms: 100
+  poll_interval_ms: 10
+  search_hold_time: 0.5           # s, 10 Hz 副相机帧间隙保持世界系目标角的时长
+  switch_hold_time: 1.5           # s, 高优先级抢切(switching)保持时长
+  search_max_age: 0.3             # s, 超过该帧龄的副相机结果丢弃
+  search_refresh_angle_deg: 60.0  # deg, 同级目标在该角度内才刷新保持角，防左右乒乓
+
+#####-----四路辅助相机图像识别参数 (rm_detector)-----#####
+omni_rm_detector:
+  binary_thres: 60
+  light:
+    min_ratio: 0.05
+    max_ratio: 0.5
+    max_angle: 40.0
+  armor:
+    min_light_ratio: 0.7
+    min_small_center_distance: 0.8
+    max_small_center_distance: 3.2
+    min_large_center_distance: 3.2
+    max_large_center_distance: 5.5
+    max_angle: 35.0
+  model_path: assets/rm_detector/mlp.onnx
+  label_path: assets/rm_detector/label.txt
+  classifier_threshold: 0.6
+  number_binary_thres: 0          # 0: Otsu 自动阈值; 1..254: 手动固定数字二值化阈值
+  ignore_classes:
+    - negative
+
+#####-----四路 USB 副相机 (libuvc 小端点 + MPP/RGA 硬解)-----#####
+# 标定内参源自 camera2 calibration_result/ost.yaml (1600x1300 同款4路模组)
+# 安装方向 (FLU: 前=0°, 左=+90°, 右=-90°, 后=±180°): 相机1=45°左前 / 相机2=45°右前 / 相机3=45°右后 / 相机4=45°左后
+# serial 为四路副相机唯一真值来源 (JR01..JR04 按左前顺时针排列，与USB端口无关)；修改后运行 ./deploy/udev/sync_camera_udev.py --install 同步 udev 规则
+usb_cameras:
+  video0:
+    capture_backend: libuvc
+    decoder_backend: mpp
+    serial: "JR01"
+    role: "front_left"
+    mount_yaw_deg: 45.0
+    mount_pitch_deg: 0.0
+    fov_h: 95.77
+    fov_v: 83.71
+    camera_matrix: [723.26538, 0.0, 813.57322, 0.0, 725.58578, 641.40202, 0.0, 0.0, 1.0]
+    distort_coeffs: [-0.013245, -0.013012, -0.000842, -0.000890, 0.0]
+    mirrored: false
+    width: 1600
+    height: 1300
+    fps: 30
+    max_decode_fps: 10            # JR01..JR04 固件最低 30Hz 出流，主机按最新帧限频到 10Hz 解码与检测
+    payload: 512
+    frame_max_age: 0.2
+    input_capacity: 8388608
+    pool_size: 3
+    decode_timeout_ms: 100
+    exposure: 30
+    gamma: 160
+    gain: 50
+    white_balance_temp: -1        # -1: 自动白平衡 (AWB); 2800..6500: 手动色温(K)
+    green_gain: 1.0
+  video2:
+    capture_backend: libuvc
+    decoder_backend: mpp
+    serial: "JR02"
+    role: "front_right"
+    mount_yaw_deg: -45.0
+    mount_pitch_deg: 0.0
+    fov_h: 95.77
+    fov_v: 83.71
+    camera_matrix: [723.26538, 0.0, 813.57322, 0.0, 725.58578, 641.40202, 0.0, 0.0, 1.0]
+    distort_coeffs: [-0.013245, -0.013012, -0.000842, -0.000890, 0.0]
+    mirrored: false
+    width: 1600
+    height: 1300
+    fps: 30
+    max_decode_fps: 10            # JR01..JR04 固件最低 30Hz 出流，主机按最新帧限频到 10Hz 解码与检测
+    payload: 512
+    frame_max_age: 0.2
+    input_capacity: 8388608
+    pool_size: 3
+    decode_timeout_ms: 100
+    exposure: 30
+    gamma: 160
+    gain: 50
+    white_balance_temp: -1        # -1: 自动白平衡 (AWB); 2800..6500: 手动色温(K)
+    green_gain: 1.0
+  video4:
+    capture_backend: libuvc
+    decoder_backend: mpp
+    serial: "JR03"
+    role: "back_right"
+    mount_yaw_deg: -135.0
+    mount_pitch_deg: 0.0
+    fov_h: 95.77
+    fov_v: 83.71
+    camera_matrix: [723.26538, 0.0, 813.57322, 0.0, 725.58578, 641.40202, 0.0, 0.0, 1.0]
+    distort_coeffs: [-0.013245, -0.013012, -0.000842, -0.000890, 0.0]
+    mirrored: false
+    width: 1600
+    height: 1300
+    fps: 30
+    max_decode_fps: 10            # JR01..JR04 固件最低 30Hz 出流，主机按最新帧限频到 10Hz 解码与检测
+    payload: 512
+    frame_max_age: 0.2
+    input_capacity: 8388608
+    pool_size: 3
+    decode_timeout_ms: 100
+    exposure: 30
+    gamma: 160
+    gain: 50
+    white_balance_temp: -1        # -1: 自动白平衡 (AWB); 2800..6500: 手动色温(K)
+    green_gain: 1.0
+  video6:
+    capture_backend: libuvc
+    decoder_backend: mpp
+    serial: "JR04"
+    role: "back_left"
+    mount_yaw_deg: 135.0
+    mount_pitch_deg: 0.0
+    fov_h: 95.77
+    fov_v: 83.71
+    camera_matrix: [723.26538, 0.0, 813.57322, 0.0, 725.58578, 641.40202, 0.0, 0.0, 1.0]
+    distort_coeffs: [-0.013245, -0.013012, -0.000842, -0.000890, 0.0]
+    mirrored: false
+    width: 1600
+    height: 1300
+    fps: 30
+    max_decode_fps: 10            # JR01..JR04 固件最低 30Hz 出流，主机按最新帧限频到 10Hz 解码与检测
+    payload: 512
+    frame_max_age: 0.2
+    input_capacity: 8388608
+    pool_size: 3
+    decode_timeout_ms: 100
+    exposure: 30
+    gamma: 160
+    gain: 50
+    white_balance_temp: -1        # -1: 自动白平衡 (AWB); 2800..6500: 手动色温(K)
+    green_gain: 1.0

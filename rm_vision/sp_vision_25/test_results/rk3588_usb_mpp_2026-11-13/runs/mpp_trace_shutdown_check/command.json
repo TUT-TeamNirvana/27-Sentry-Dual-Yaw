@@ -1,0 +1,30 @@
+{
+  "command": [
+    "timeout",
+    "40s",
+    "strace",
+    "-f",
+    "-yy",
+    "-e",
+    "trace=openat,ioctl",
+    "-o",
+    "/home/pi/Project/RoboMaster/rm_vision/projects/sp_vision_25/test_results/rk3588_usb_mpp_2026-11-13/runs/mpp_trace_shutdown_check/hardware_calls.trace",
+    "/home/pi/Project/RoboMaster/rm_vision/projects/sp_vision_25/build/camera-linux-test/uvc_decode",
+    "mpp",
+    "512",
+    "15",
+    "10",
+    "1600",
+    "1300",
+    "/home/pi/Project/RoboMaster/rm_vision/projects/sp_vision_25/test_results/rk3588_usb_mpp_2026-11-13/runs/mpp_trace_shutdown_check",
+    "1",
+    "2",
+    "3",
+    "4"
+  ],
+  "cwd": "/home/pi/Project/RoboMaster/rm_vision/projects/sp_vision_25",
+  "start_wall": "2026-11-11T22:50:13.849718+08:00",
+  "cpu_percent_definition": "100 percent equals one CPU core; total capacity is 800 percent",
+  "sample_period_seconds": 1,
+  "clock_ticks_per_second": 100
+}

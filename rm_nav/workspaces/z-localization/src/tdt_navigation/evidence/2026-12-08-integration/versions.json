@@ -1,0 +1,19 @@
+{
+  "system": "Ubuntu 22.04.5 aarch64",
+  "ros": "Humble",
+  "python": "3.10.12",
+  "cmake": "3.22.1",
+  "eigen": "3.4.0",
+  "pcl": "1.12.1",
+  "yaml-cpp": "0.7.0",
+  "nanoflann": "1.4.2",
+  "gtsam": "4.2.2",
+  "apr": "1.7.0",
+  "TBB": "2021.5.0",
+  "OSQP": "1.0.0 local",
+  "OsqpEigen": "0.11.0 local",
+  "Livox_driver": "1.2.6",
+  "Livox-SDK2_SHA": "c0796f04c143143899c87a773d9f6b7136453c0b",
+  "z_localization_SHA": "76e126328b670adc92981d9b4900cc059a6f2343",
+  "tdt_nav_kit_SHA": "b85e90df6dda5dba9345fde92122e0e5337b8b24"
+}

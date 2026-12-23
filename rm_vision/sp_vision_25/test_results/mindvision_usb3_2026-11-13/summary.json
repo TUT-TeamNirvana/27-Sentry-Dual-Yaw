@@ -1,0 +1,24 @@
+{
+  "negotiated_rate_mbps": 5000,
+  "serial": "041062620116",
+  "usb_path": "6-1",
+  "successful_frames_observed": 0,
+  "test_phase": "camera initialization / U3V control communication",
+  "sdk_error": -52,
+  "sdk_error_name": "CAMERA_STATUS_U3V_CONTROL_ERROR",
+  "failing_operation": "CameraSetTriggerMode",
+  "internal_log": "BulkIn error:-7",
+  "exit": {
+    "exit_code": 1,
+    "failure_reason": null,
+    "wall_seconds": 10.842400255999564,
+    "success": false
+  },
+  "actual_MVSDK_paths": [
+    "/home/pi/Project/RoboMaster/rm_vision/sp_vision_25/io/mindvision/lib/arm64/libMVSDK.so"
+  ],
+  "kernel_new_messages": "",
+  "comparison_reference_USB2_BGR_FPS": 31.741666666666667,
+  "scope": "5000 Mbps is negotiated signaling rate, not measured payload throughput. No 0-FPS capture claim. No inference, navigation or serial communication started.",
+  "actual_BGR_FPS": null
+}

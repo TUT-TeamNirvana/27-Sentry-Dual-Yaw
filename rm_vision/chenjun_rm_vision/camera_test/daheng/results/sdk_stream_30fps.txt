@@ -1,0 +1,14 @@
+device_count=1
+width_max=1920
+height_max=1200
+width=1920
+height=1200
+payload_bytes=2304000
+pixel_format=17301513
+fps_min=0.1 fps_max=10000
+exposure_min_us=20 exposure_max_us=1e+06
+current_allowed_acquisition_fps=30
+StreamTransferSize status=0 value=65536 min=8192 max=4194304
+StreamTransferNumberUrb status=0 value=200 min=1 max=1500
+link_throughput_limit_status=0 bytes_per_s=300000000
+sdk_good=0 sdk_bad=17 timeouts=7 frame_id_gaps=0

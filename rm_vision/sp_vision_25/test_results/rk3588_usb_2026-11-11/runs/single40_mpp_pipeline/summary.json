@@ -1,0 +1,102 @@
+{
+  "run": "single40_mpp_pipeline",
+  "parameters": {
+    "backend": "mpp",
+    "duration_s": 15.0,
+    "fps": 10.0,
+    "width": 1600,
+    "height": 1300,
+    "devices": [
+      "/dev/video40"
+    ]
+  },
+  "warmup_s_excluded": 10,
+  "formal_duration_s": 5.0,
+  "all_requested_cameras_received": true,
+  "cameras": {
+    "cam0": {
+      "frames": 50,
+      "capture_fps": 10.0,
+      "jpeg_bytes": 3469752,
+      "MB_s": 0.6939504000000001,
+      "Mbit_s": 5.551603200000001,
+      "frame_bytes_mean": 69395.04,
+      "frame_bytes_max": 69588,
+      "sequence_gap_events": 0,
+      "sequence_missing_indices": 0,
+      "decode_fps": 10.0,
+      "consumer_fps": 10.0,
+      "decode_us": {
+        "count": 50,
+        "mean": 4211.8,
+        "p50": 4260.0,
+        "p95": 4630.45,
+        "max": 4700.0
+      },
+      "mpp_us": {
+        "count": 50,
+        "mean": 2852.1,
+        "p50": 2886.5,
+        "p95": 3198.2,
+        "max": 3216.0
+      },
+      "rga_us": {
+        "count": 50,
+        "mean": 1351.36,
+        "p50": 1361.0,
+        "p95": 1455.95,
+        "max": 1504.0
+      },
+      "consumer_age_us": {
+        "count": 50,
+        "mean": 92913.28,
+        "p50": 92794.0,
+        "p95": 94918.99999999999,
+        "max": 96927.0
+      },
+      "v4l2_flags": [
+        "73729"
+      ],
+      "timestamp_sources": [
+        "v4l2_monotonic"
+      ],
+      "byte_share": 1.0
+    }
+  },
+  "total_MB_s": 0.6939504000000001,
+  "resources": {
+    "process_cpu_percent": null,
+    "rss_kib": null,
+    "temperature_max_millic": null
+  },
+  "timing": {
+    "start_monotonic_ns": 1281770999134,
+    "stop_requested_ns": 1296771438849,
+    "exit_ns": 1296920348614,
+    "shutdown_us": 148910
+  },
+  "counters": [
+    {
+      "camera": "cam0",
+      "device": "/dev/video40",
+      "captured": "149",
+      "decoded": "148",
+      "consumed": "148",
+      "pending_overwrites": "0",
+      "output_overwrites": "0",
+      "stale_before": "0",
+      "stale_after": "0",
+      "stale_consumer": "0",
+      "pool_empty": "0",
+      "invalid": "0",
+      "error_buffers": "0",
+      "empty_buffers": "0",
+      "error": ""
+    }
+  ],
+  "exit": {
+    "exit_code": 0,
+    "elapsed_s": 16.123901953000086,
+    "end_wall": "2026-11-11T21:44:47.107989+08:00"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "bag": "evidence/mid360_live_20261107",
+  "counts": {
+    "/livox/imu": 2069,
+    "/livox/lidar": 103
+  },
+  "point_count": {
+    "min": 19776,
+    "median": 19968,
+    "max": 20160
+  },
+  "point_num_mismatch": 0,
+  "tag_counts": {
+    "0": 1937327,
+    "64": 6701,
+    "16": 11362,
+    "1": 12434,
+    "2": 5607,
+    "4": 7890,
+    "128": 47421,
+    "192": 30956,
+    "8": 305,
+    "9": 7,
+    "5": 31,
+    "6": 10,
+    "65": 10,
+    "72": 2,
+    "18": 1
+  },
+  "scan_span_ns": {
+    "min": 99949558,
+    "median": 100251451,
+    "max": 100570554
+  },
+  "header_minus_timebase_ns": {
+    "min": 0,
+    "median": 0,
+    "max": 0
+  },
+  "imu_acceleration_norm_raw": {
+    "min": 0.9833333587512131,
+    "median": 0.9939463280712296,
+    "max": 1.0081547409349572
+  },
+  "imu_interval_ns": {
+    "min": 58046,
+    "median": 5003774.0,
+    "max": 19622493
+  },
+  "scan_interval_ns": {
+    "min": 99689897,
+    "median": 99997261.0,
+    "max": 100325478
+  },
+  "imu_nonincreasing": 0,
+  "scan_nonincreasing": 0,
+  "scans_with_imu_boundary_coverage": 102,
+  "scan_count": 103,
+  "max_imu_gap_inside_scans_ns": 19622493,
+  "scope": "offline decode only; no ROS publication, static-IMU assumption or motion validation"
+}

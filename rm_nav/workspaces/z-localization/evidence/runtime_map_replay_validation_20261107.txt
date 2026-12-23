@@ -1,0 +1,41 @@
+Map: pcd/runtime_zlio
+Bag: evidence/scene_20261107_164025
+Date: 2026-11-07
+
+Saved bundle inspection:
+- keyframes.txt: 444 keyframes
+- clouds/: 444 numbered PCD files (000000.pcd through 000443.pcd)
+- map.pcd: 54,552 finite XYZ points
+- sc_descriptors.bin: present
+- Keyframe time span: 241.60018 s
+- Keyframe trajectory XY span: 13.45366 m x 9.21227 m
+
+Bag metadata:
+- 67.161 s, 672 /livox/lidar CustomMsg messages, 13,434 /livox/imu messages
+- Bag overlaps 124 of 444 saved keyframes, so this bag cannot reconstruct the complete saved map.
+
+Replay test:
+- ROS_DOMAIN_ID=77; driver=false; mode=localization;
+  prior_map=$PWD/pcd/runtime_zlio; use_sim_time=true.
+- Source: ros2 bag play evidence/scene_20261107_164025 --clock --rate 1
+- Backend log: loaded validated map: keyframes=444
+- Backend log: loaded immutable prior: keyframes=444, descriptor=Scan Context
+- Backend log: tryRelocalization: matched KF 281 hypothesis=descriptor_yaw
+  descriptor_distance=0.0520388, rmse=0.0979278, corr_ratio=0.889217
+- Backend log: localization state -> NORMAL (recovered via Scan Context + scan-to-map)
+- Backend log: prior scan-to-map factor accepted, followed by global correction committed
+- /backend_node/localization_state: status=NORMAL;pose_trusted=true;
+  tf_frozen=false;tf_published=true
+- /backend_node/localization_pose: PoseWithCovarianceStamped in frame_id=map,
+  finite position/orientation and populated covariance (example x=4.78717,
+  y=-2.81059, z=0.04718).
+- ros2 bag play exited 0; frontend and backend exited cleanly after SIGINT.
+
+Limitations:
+- Replay uses sensor data from the same run that produced this map. It is a
+  functional load/relocalization smoke test, not an independent revisit or
+  ground-truth accuracy test.
+- Map coordinates use the mapping session's local origin; no surveyed global
+  alignment was established.
+- The overview map has sparse distant outliers. Geometry and revisiting
+  accuracy still need inspection with live data.

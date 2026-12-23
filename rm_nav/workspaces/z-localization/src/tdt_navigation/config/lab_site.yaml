@@ -1,0 +1,49 @@
+# 实验室预览专用配置（不改动正式赛场 site.yaml）。
+# 2D 地图直接切自 pcd/lab_20261208_02/map.pcd，与定位后端同处于 map 坐标系。
+# 仅用于 output: preview 网页点目标预览；视觉并载预算与实车制动验收尚未完成。
+schema_version: 1
+profile: deployment
+alignment:
+  translation_m: [0.0, 0.0, 0.0]
+  rpy_deg: [0.0, 0.0, 0.0]
+vision: sp_vision_25
+frames: {map: map, odom: odom, imu: imu, rigid_reference: gimbal_axis}
+calibration:
+  rpy_gimbal_from_imu_deg: [44.60, -0.29, -90.0]
+  imu_to_axis_imu_m: [-0.01140, 0.06218, -0.06126]
+  axis_to_base_chassis_m: [0.0, 0.0, 0.0]
+  swept_radius_m: 0.10
+  braking_lower_bound_mps2: 1.8
+  uncertainty_margin_m: 0.0
+  # 2026-12-21 实测地面相对当前 IMU 约 -0.369 m，对应重定位 z=+0.035 m -> map 地面约 -0.334 m
+  ground_z_map_m: -0.34
+  base_height_above_ground_m: 0.37
+  obstacle_min_height_m: 0.15
+  obstacle_max_height_m: 0.75
+  self_filter_radius_m: 0.35
+map:
+  metadata_file: ../maps/lab_20261208_02/map.yaml
+  # 三个非共线的实验室先验图参考点（map 系），仅用于实验室预览，非赛场锚点
+  anchors:
+    - {field_mark: lab_origin, map_xy_m: [0.0, 0.0]}
+    - {field_mark: lab_aisle_start, map_xy_m: [-4.79, 1.46]}
+    - {field_mark: lab_south_turn, map_xy_m: [-7.55, -4.53]}
+startup:
+  axis_position_map_m: [-4.79, 1.46, 0.035]
+  gimbal_yaw_map_deg: -42.85
+  initial_gimbal_angle_source: prior_map_scan_context_lab_20261208_02
+prior_map:
+  directory: ../../../pcd/lab_20261208_02
+timing:
+  host_lidar_time_verified: true
+  mcu_clock_mapping: mcu_rx_mono_us
+error_budget_m:
+  localization: 0.025
+  startup_anchor: 0.02
+  external_measurement: 0.02
+bridge:
+  protocol_approved: true
+  firmware_navigation_contract: NV1_RX_TTL
+vision_budget:
+  baseline_report: lab_preview_only_pending_coload
+  accepted_limits: lab_preview_only_no_chassis_output

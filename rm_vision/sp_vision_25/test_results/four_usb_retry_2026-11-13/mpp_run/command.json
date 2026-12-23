@@ -1,0 +1,14 @@
+{
+  "command": [
+    "timeout",
+    "155s",
+    "build/camera-libuvc-linux/four_usb_check",
+    "test_results/four_usb_retry_2026-11-13/camera.yaml",
+    "test_results/four_usb_retry_2026-11-13/mpp_run"
+  ],
+  "cwd": "/home/pi/Project/RoboMaster/rm_vision/sp_vision_25",
+  "start_wall": "2026-11-13T18:16:21.471439+08:00",
+  "cpu_percent_definition": "100 percent equals one CPU core; total capacity is 800 percent",
+  "sample_period_seconds": 1,
+  "clock_ticks_per_second": 100
+}

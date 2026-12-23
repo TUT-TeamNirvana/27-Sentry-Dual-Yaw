@@ -1,0 +1,69 @@
+# Four CUADC usb_cam instances read device/width/height/fps from these search sections.
+# Frames are published at capture resolution as raw JPEG; no video resize is applied.
+/rm_vision_manager:
+  ros__parameters:
+    priority_ids: ['1', '2', '3', '4', '5', 'outpost', 'guard', 'base']
+    priority_ranks: [0, 0, 0, 0, 0, 0, 0, 0] # smaller rank wins; default all equal
+    loss_timeout: 0.3
+    handoff_timeout: 2.0
+    candidate_timeout: 0.2
+    feedback_timeout: 0.2
+    observation_timeout: 0.2
+    stable_frames: 3
+    direction_tolerance: 0.35 # rad, provisional
+    search_pitch: 0.0
+/vision_serial_v2:
+  ros__parameters:
+    simulate: true
+    device: /dev/ttyACM0
+    baud_rate: 115200
+    command_timeout: 0.1
+    timestamp_offset: 0.0
+/armor_tracker:
+  ros__parameters:
+    managed_handoff: true
+    base_frame: base_link
+    tracker.lost_time_thres: 0.3
+/search_front:
+  ros__parameters:
+    camera: front
+    device: /dev/video0
+    width: 640
+    height: 480
+    fps: 30
+    horizontal_fov: 2.007128639793479 # assumes 115 degrees HORIZONTAL; verify lens
+    mount_yaw: 0.0
+    mirrored: false
+    detect_color: 0
+    binary_thres: 80
+    classifier_threshold: 0.8
+/search_left:
+  ros__parameters:
+    camera: left
+    device: /dev/video2
+    width: 640
+    height: 480
+    fps: 30
+    horizontal_fov: 2.007128639793479
+    mount_yaw: 1.5707963267948966
+    mirrored: false
+/search_rear:
+  ros__parameters:
+    camera: rear
+    device: /dev/video4
+    width: 640
+    height: 480
+    fps: 30
+    horizontal_fov: 2.007128639793479
+    mount_yaw: 3.141592653589793
+    mirrored: false
+/search_right:
+  ros__parameters:
+    camera: right
+    device: /dev/video6
+    width: 640
+    height: 480
+    fps: 30
+    horizontal_fov: 2.007128639793479
+    mount_yaw: -1.5707963267948966
+    mirrored: false

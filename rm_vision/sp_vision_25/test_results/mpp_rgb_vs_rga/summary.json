@@ -1,0 +1,549 @@
+{
+  "rga_A1": {
+    "process": {
+      "cpu_percent_one_core": 3.37729,
+      "opencv_threads": 4,
+      "formal_seconds": 120,
+      "warmup_seconds": 10,
+      "failed": false
+    },
+    "ports": {
+      "1": {
+        "frames": 1200,
+        "FPS_per_formal_duration": 10.0,
+        "total": {
+          "mean_ms": 8.948327558333334,
+          "p50_ms": 9.439645,
+          "p95_ms": 12.10153,
+          "max_ms": 15.0208
+        },
+        "mpp": {
+          "mean_ms": 6.449534166666666,
+          "p50_ms": 6.846,
+          "p95_ms": 9.995049999999999,
+          "max_ms": 11.793
+        },
+        "color": {
+          "mean_ms": 2.4907808333333334,
+          "p50_ms": 2.524,
+          "p95_ms": 2.7990999999999997,
+          "max_ms": 5.708
+        }
+      },
+      "2": {
+        "frames": 1200,
+        "FPS_per_formal_duration": 10.0,
+        "total": {
+          "mean_ms": 8.814361883333333,
+          "p50_ms": 8.305354999999999,
+          "p95_ms": 12.104345,
+          "max_ms": 16.5465
+        },
+        "mpp": {
+          "mean_ms": 6.3140175,
+          "p50_ms": 5.621,
+          "p95_ms": 9.98645,
+          "max_ms": 11.494
+        },
+        "color": {
+          "mean_ms": 2.4920225,
+          "p50_ms": 2.5295,
+          "p95_ms": 2.795,
+          "max_ms": 5.678
+        }
+      },
+      "3": {
+        "frames": 1200,
+        "FPS_per_formal_duration": 10.0,
+        "total": {
+          "mean_ms": 8.923598591666666,
+          "p50_ms": 9.486315,
+          "p95_ms": 12.104985,
+          "max_ms": 14.7503
+        },
+        "mpp": {
+          "mean_ms": 6.4389775,
+          "p50_ms": 6.901,
+          "p95_ms": 9.9732,
+          "max_ms": 10.403
+        },
+        "color": {
+          "mean_ms": 2.4768991666666667,
+          "p50_ms": 2.506,
+          "p95_ms": 2.78105,
+          "max_ms": 5.299
+        }
+      },
+      "4": {
+        "frames": 1200,
+        "FPS_per_formal_duration": 10.0,
+        "total": {
+          "mean_ms": 8.839924675,
+          "p50_ms": 8.310604999999999,
+          "p95_ms": 12.047414999999999,
+          "max_ms": 17.1844
+        },
+        "mpp": {
+          "mean_ms": 6.333638333333333,
+          "p50_ms": 5.6125,
+          "p95_ms": 9.9103,
+          "max_ms": 12.53
+        },
+        "color": {
+          "mean_ms": 2.499136666666667,
+          "p50_ms": 2.5295,
+          "p95_ms": 2.7872,
+          "max_ms": 6.951
+        }
+      }
+    },
+    "pooled_total": {
+      "mean_ms": 8.881553177083333,
+      "p50_ms": 8.967145,
+      "p95_ms": 12.100100000000001,
+      "max_ms": 17.1844
+    },
+    "pooled_mpp": {
+      "mean_ms": 6.384041875,
+      "p50_ms": 6.29,
+      "p95_ms": 9.9732,
+      "max_ms": 12.53
+    },
+    "pooled_color": {
+      "mean_ms": 2.489709791666667,
+      "p50_ms": 2.519,
+      "p95_ms": 2.793,
+      "max_ms": 6.951
+    },
+    "rss_mib": {
+      "min": 74.8359375,
+      "max": 74.8359375
+    },
+    "sensors": {
+      "temperature_millic": {
+        "gpu-thermal": {
+          "min": 29615,
+          "max": 31461
+        },
+        "littlecore-thermal": {
+          "min": 30538,
+          "max": 33307
+        },
+        "bigcore1-thermal": {
+          "min": 30538,
+          "max": 34230
+        },
+        "soc-thermal": {
+          "min": 30538,
+          "max": 33307
+        },
+        "npu-thermal": {
+          "min": 29615,
+          "max": 31461
+        },
+        "bigcore0-thermal": {
+          "min": 30538,
+          "max": 34230
+        },
+        "center-thermal": {
+          "min": 29615,
+          "max": 31461
+        }
+      },
+      "frequency_khz": {
+        "policy6": {
+          "min": 408000,
+          "max": 2352000
+        },
+        "policy4": {
+          "min": 408000,
+          "max": 2256000
+        },
+        "policy0": {
+          "min": 1008000,
+          "max": 1800000
+        }
+      }
+    },
+    "thread_affinity_verified": true
+  },
+  "rgb_B": {
+    "process": {
+      "cpu_percent_one_core": 100.502,
+      "opencv_threads": 4,
+      "formal_seconds": 120,
+      "warmup_seconds": 10,
+      "failed": false
+    },
+    "ports": {
+      "1": {
+        "frames": 1200,
+        "FPS_per_formal_duration": 10.0,
+        "total": {
+          "mean_ms": 27.800655816666666,
+          "p50_ms": 31.106,
+          "p95_ms": 36.757009999999994,
+          "max_ms": 42.668699999999994
+        },
+        "mpp": {
+          "mean_ms": 7.853133333333333,
+          "p50_ms": 8.728,
+          "p95_ms": 13.5461,
+          "max_ms": 19.21
+        },
+        "color": {
+          "mean_ms": 19.94219,
+          "p50_ms": 22.286,
+          "p95_ms": 26.746749999999995,
+          "max_ms": 34.4
+        }
+      },
+      "2": {
+        "frames": 1200,
+        "FPS_per_formal_duration": 10.0,
+        "total": {
+          "mean_ms": 27.087020141666667,
+          "p50_ms": 30.45705,
+          "p95_ms": 36.333435,
+          "max_ms": 44.7205
+        },
+        "mpp": {
+          "mean_ms": 7.666268333333333,
+          "p50_ms": 8.463,
+          "p95_ms": 12.946699999999996,
+          "max_ms": 18.441
+        },
+        "color": {
+          "mean_ms": 19.4151375,
+          "p50_ms": 21.975,
+          "p95_ms": 26.291349999999998,
+          "max_ms": 34.645
+        }
+      },
+      "3": {
+        "frames": 1200,
+        "FPS_per_formal_duration": 10.0,
+        "total": {
+          "mean_ms": 26.987029449999998,
+          "p50_ms": 30.57275,
+          "p95_ms": 35.72985499999999,
+          "max_ms": 42.324
+        },
+        "mpp": {
+          "mean_ms": 7.6846575,
+          "p50_ms": 8.3985,
+          "p95_ms": 12.780149999999995,
+          "max_ms": 23.844
+        },
+        "color": {
+          "mean_ms": 19.2970325,
+          "p50_ms": 21.9775,
+          "p95_ms": 26.1558,
+          "max_ms": 32.073
+        }
+      },
+      "4": {
+        "frames": 1200,
+        "FPS_per_formal_duration": 10.0,
+        "total": {
+          "mean_ms": 27.867029325,
+          "p50_ms": 31.046650000000003,
+          "p95_ms": 36.808775,
+          "max_ms": 41.1743
+        },
+        "mpp": {
+          "mean_ms": 7.9385908333333335,
+          "p50_ms": 8.835,
+          "p95_ms": 13.223349999999998,
+          "max_ms": 19.299
+        },
+        "color": {
+          "mean_ms": 19.923136666666664,
+          "p50_ms": 22.16,
+          "p95_ms": 26.58335,
+          "max_ms": 32.002
+        }
+      }
+    },
+    "pooled_total": {
+      "mean_ms": 27.435433683333336,
+      "p50_ms": 30.803150000000002,
+      "p95_ms": 36.421875,
+      "max_ms": 44.7205
+    },
+    "pooled_mpp": {
+      "mean_ms": 7.7856625,
+      "p50_ms": 8.6275,
+      "p95_ms": 13.098350000000002,
+      "max_ms": 23.844
+    },
+    "pooled_color": {
+      "mean_ms": 19.64437416666667,
+      "p50_ms": 22.07,
+      "p95_ms": 26.4925,
+      "max_ms": 34.645
+    },
+    "rss_mib": {
+      "min": 75.03125,
+      "max": 75.03125
+    },
+    "sensors": {
+      "temperature_millic": {
+        "gpu-thermal": {
+          "min": 30538,
+          "max": 31461
+        },
+        "littlecore-thermal": {
+          "min": 30538,
+          "max": 32384
+        },
+        "bigcore1-thermal": {
+          "min": 30538,
+          "max": 32384
+        },
+        "soc-thermal": {
+          "min": 30538,
+          "max": 32384
+        },
+        "npu-thermal": {
+          "min": 30538,
+          "max": 31461
+        },
+        "bigcore0-thermal": {
+          "min": 30538,
+          "max": 32384
+        },
+        "center-thermal": {
+          "min": 30538,
+          "max": 31461
+        }
+      },
+      "frequency_khz": {
+        "policy6": {
+          "min": 408000,
+          "max": 2352000
+        },
+        "policy4": {
+          "min": 408000,
+          "max": 2256000
+        },
+        "policy0": {
+          "min": 408000,
+          "max": 1800000
+        }
+      }
+    },
+    "thread_affinity_verified": true
+  },
+  "rga_A2": {
+    "process": {
+      "cpu_percent_one_core": 3.33833,
+      "opencv_threads": 4,
+      "formal_seconds": 120,
+      "warmup_seconds": 10,
+      "failed": false
+    },
+    "ports": {
+      "1": {
+        "frames": 1200,
+        "FPS_per_formal_duration": 10.0,
+        "total": {
+          "mean_ms": 9.089034491666668,
+          "p50_ms": 9.724895,
+          "p95_ms": 12.088905,
+          "max_ms": 15.0427
+        },
+        "mpp": {
+          "mean_ms": 6.601085,
+          "p50_ms": 7.2335,
+          "p95_ms": 9.9681,
+          "max_ms": 10.479
+        },
+        "color": {
+          "mean_ms": 2.4807033333333335,
+          "p50_ms": 2.5125,
+          "p95_ms": 2.7950999999999997,
+          "max_ms": 5.015
+        }
+      },
+      "2": {
+        "frames": 1200,
+        "FPS_per_formal_duration": 10.0,
+        "total": {
+          "mean_ms": 8.907201875,
+          "p50_ms": 9.072959999999998,
+          "p95_ms": 12.148939999999998,
+          "max_ms": 16.1216
+        },
+        "mpp": {
+          "mean_ms": 6.397853333333334,
+          "p50_ms": 6.4115,
+          "p95_ms": 10.00735,
+          "max_ms": 10.551
+        },
+        "color": {
+          "mean_ms": 2.5023158333333337,
+          "p50_ms": 2.531,
+          "p95_ms": 2.831,
+          "max_ms": 6.16
+        }
+      },
+      "3": {
+        "frames": 1200,
+        "FPS_per_formal_duration": 10.0,
+        "total": {
+          "mean_ms": 8.835999908333333,
+          "p50_ms": 8.395294999999999,
+          "p95_ms": 12.055255,
+          "max_ms": 12.5038
+        },
+        "mpp": {
+          "mean_ms": 6.325159166666666,
+          "p50_ms": 5.7045,
+          "p95_ms": 9.935049999999999,
+          "max_ms": 10.437
+        },
+        "color": {
+          "mean_ms": 2.5031916666666665,
+          "p50_ms": 2.5475,
+          "p95_ms": 2.80905,
+          "max_ms": 4.664
+        }
+      },
+      "4": {
+        "frames": 1200,
+        "FPS_per_formal_duration": 10.0,
+        "total": {
+          "mean_ms": 8.773810716666667,
+          "p50_ms": 8.306959999999998,
+          "p95_ms": 12.01883,
+          "max_ms": 19.375400000000003
+        },
+        "mpp": {
+          "mean_ms": 6.255615833333334,
+          "p50_ms": 5.607,
+          "p95_ms": 9.88835,
+          "max_ms": 14.14
+        },
+        "color": {
+          "mean_ms": 2.5105925,
+          "p50_ms": 2.5565,
+          "p95_ms": 2.79425,
+          "max_ms": 5.227
+        }
+      }
+    },
+    "pooled_total": {
+      "mean_ms": 8.901511747916668,
+      "p50_ms": 8.97363,
+      "p95_ms": 12.087005,
+      "max_ms": 19.375400000000003
+    },
+    "pooled_mpp": {
+      "mean_ms": 6.3949283333333335,
+      "p50_ms": 6.3015,
+      "p95_ms": 9.9611,
+      "max_ms": 14.14
+    },
+    "pooled_color": {
+      "mean_ms": 2.4992008333333335,
+      "p50_ms": 2.534,
+      "p95_ms": 2.8100500000000004,
+      "max_ms": 6.16
+    },
+    "rss_mib": {
+      "min": 74.82421875,
+      "max": 74.82421875
+    },
+    "sensors": {
+      "temperature_millic": {
+        "gpu-thermal": {
+          "min": 29615,
+          "max": 31461
+        },
+        "littlecore-thermal": {
+          "min": 30538,
+          "max": 32384
+        },
+        "bigcore1-thermal": {
+          "min": 30538,
+          "max": 32384
+        },
+        "soc-thermal": {
+          "min": 30538,
+          "max": 32384
+        },
+        "npu-thermal": {
+          "min": 30538,
+          "max": 31461
+        },
+        "bigcore0-thermal": {
+          "min": 30538,
+          "max": 32384
+        },
+        "center-thermal": {
+          "min": 29615,
+          "max": 31461
+        }
+      },
+      "frequency_khz": {
+        "policy6": {
+          "min": 408000,
+          "max": 2352000
+        },
+        "policy4": {
+          "min": 408000,
+          "max": 2256000
+        },
+        "policy0": {
+          "min": 1008000,
+          "max": 1800000
+        }
+      }
+    },
+    "thread_affinity_verified": true
+  },
+  "comparison": {
+    "rga_CPU_percent_one_core": 3.3578099999999997,
+    "rgb_CPU_percent_one_core": 100.502,
+    "rgb_CPU_change_percent": 2893.0818003401027,
+    "rga_total": {
+      "mean_ms": 8.891532462499999,
+      "p50_ms": 8.970064999999998,
+      "p95_ms": 12.091314999999998,
+      "max_ms": 19.375400000000003
+    },
+    "rgb_total": {
+      "mean_ms": 27.435433683333336,
+      "p50_ms": 30.803150000000002,
+      "p95_ms": 36.421875,
+      "max_ms": 44.7205
+    },
+    "rga_mpp": {
+      "mean_ms": 6.389485104166667,
+      "p50_ms": 6.29,
+      "p95_ms": 9.967049999999999,
+      "max_ms": 14.14
+    },
+    "rgb_mpp": {
+      "mean_ms": 7.7856625,
+      "p50_ms": 8.6275,
+      "p95_ms": 13.098350000000002,
+      "max_ms": 23.844
+    },
+    "rga_color": {
+      "mean_ms": 2.4944553125000004,
+      "p50_ms": 2.527,
+      "p95_ms": 2.802,
+      "max_ms": 6.951
+    },
+    "rgb_color": {
+      "mean_ms": 19.64437416666667,
+      "p50_ms": 22.07,
+      "p95_ms": 26.4925,
+      "max_ms": 34.645
+    },
+    "rgb_mean_total_change_percent": 208.55686349953916,
+    "rgb_p95_total_change_percent": 201.2234401303746
+  }
+}

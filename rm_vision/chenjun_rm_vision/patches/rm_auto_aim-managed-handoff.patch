@@ -1,0 +1,225 @@
+diff --git a/armor_tracker/include/armor_tracker/tracker.hpp b/armor_tracker/include/armor_tracker/tracker.hpp
+index b094ce2..181ad7c 100644
+--- a/armor_tracker/include/armor_tracker/tracker.hpp
++++ b/armor_tracker/include/armor_tracker/tracker.hpp
+@@ -38,6 +38,8 @@ public:
+ 
+   ExtendedKalmanFilter ekf;
+ 
++  bool observation_matched = false;
++
+   int tracking_thres;
+   int lost_thres;
+ 
+diff --git a/armor_tracker/include/armor_tracker/tracker_node.hpp b/armor_tracker/include/armor_tracker/tracker_node.hpp
+index 064fd78..186d37a 100644
+--- a/armor_tracker/include/armor_tracker/tracker_node.hpp
++++ b/armor_tracker/include/armor_tracker/tracker_node.hpp
+@@ -21,6 +21,9 @@
+ #include <vector>
+ 
+ #include "armor_tracker/tracker.hpp"
++#include "rm_vision_interfaces/msg/handoff.hpp"
++#include "rm_vision_interfaces/msg/tracker_observation.hpp"
++#include "rm_vision_interfaces/handoff_policy.hpp"
+ #include "auto_aim_interfaces/msg/armors.hpp"
+ #include "auto_aim_interfaces/msg/target.hpp"
+ #include "auto_aim_interfaces/msg/tracker_info.hpp"
+@@ -38,6 +41,15 @@ private:
+ 
+   void publishMarkers(const auto_aim_interfaces::msg::Target & target_msg);
+ 
++  rm_vision::StampOrder handoff_order_;
++  bool managed_handoff_{false};
++  std::string base_frame_;
++  rm_vision_interfaces::msg::Handoff handoff_;
++  rclcpp::Time candidate_started_{0, 0, RCL_ROS_TIME};
++  rclcpp::Time last_match_{0, 0, RCL_ROS_TIME};
++  rclcpp::Subscription<rm_vision_interfaces::msg::Handoff>::SharedPtr handoff_sub_;
++  rclcpp::Publisher<rm_vision_interfaces::msg::TrackerObservation>::SharedPtr observation_pub_;
++
+   // Maximum allowable armor distance in the XOY plane
+   double max_armor_distance_;
+ 
+diff --git a/armor_tracker/package.xml b/armor_tracker/package.xml
+index a585a34..79ca144 100644
+--- a/armor_tracker/package.xml
++++ b/armor_tracker/package.xml
+@@ -15,6 +15,7 @@
+ 
+   <!-- depend: build, export, and execution dependency -->
+   <depend>rclcpp</depend>
++  <depend>rm_vision_interfaces</depend>
+   <depend>rclcpp_components</depend>
+   <depend>eigen</depend>
+   <depend>angles</depend>
+diff --git a/armor_tracker/src/tracker.cpp b/armor_tracker/src/tracker.cpp
+index 2304640..515b679 100644
+--- a/armor_tracker/src/tracker.cpp
++++ b/armor_tracker/src/tracker.cpp
+@@ -23,12 +23,15 @@ Tracker::Tracker(double max_match_distance, double max_match_yaw_diff)
+   measurement(Eigen::VectorXd::Zero(4)),
+   target_state(Eigen::VectorXd::Zero(9)),
+   max_match_distance_(max_match_distance),
+-  max_match_yaw_diff_(max_match_yaw_diff)
++  max_match_yaw_diff_(max_match_yaw_diff),
++  detect_count_(0), lost_count_(0), last_yaw_(0.)
+ {
+ }
+ 
+ void Tracker::init(const Armors::SharedPtr & armors_msg)
+ {
++  observation_matched = false;
++  detect_count_ = lost_count_ = 0;
+   if (armors_msg->armors.empty()) {
+     return;
+   }
+@@ -44,6 +47,7 @@ void Tracker::init(const Armors::SharedPtr & armors_msg)
+   }
+ 
+   initEKF(tracked_armor);
++  observation_matched = true;
+   RCLCPP_DEBUG(rclcpp::get_logger("armor_tracker"), "Init EKF!");
+ 
+   tracked_id = tracked_armor.number;
+@@ -54,6 +58,7 @@ void Tracker::init(const Armors::SharedPtr & armors_msg)
+ 
+ void Tracker::update(const Armors::SharedPtr & armors_msg)
+ {
++  observation_matched = false;
+   // KF predict
+   Eigen::VectorXd ekf_prediction = ekf.predict();
+   RCLCPP_DEBUG(rclcpp::get_logger("armor_tracker"), "EKF predict");
+@@ -95,6 +100,7 @@ void Tracker::update(const Armors::SharedPtr & armors_msg)
+     if (min_position_diff < max_match_distance_ && yaw_diff < max_match_yaw_diff_) {
+       // Matched armor found
+       matched = true;
++      observation_matched = true;
+       auto p = tracked_armor.pose.position;
+       // Update EKF
+       double measured_yaw = orientationToYaw(tracked_armor.pose.orientation);
+diff --git a/armor_tracker/src/tracker_node.cpp b/armor_tracker/src/tracker_node.cpp
+index 492bda8..8c89d3a 100644
+--- a/armor_tracker/src/tracker_node.cpp
++++ b/armor_tracker/src/tracker_node.cpp
+@@ -2,6 +2,8 @@
+ #include "armor_tracker/tracker_node.hpp"
+ 
+ // STD
++#include <algorithm>
++#include <cmath>
+ #include <memory>
+ #include <vector>
+ 
+@@ -12,6 +14,33 @@ ArmorTrackerNode::ArmorTrackerNode(const rclcpp::NodeOptions & options)
+ {
+   RCLCPP_INFO(this->get_logger(), "Starting TrackerNode!");
+ 
++  managed_handoff_ = declare_parameter("managed_handoff", false);
++  base_frame_ = declare_parameter("base_frame", "base_link");
++  observation_pub_ = create_publisher<rm_vision_interfaces::msg::TrackerObservation>(
++    "/tracker/observation", rclcpp::SensorDataQoS());
++  if (managed_handoff_) {
++    handoff_sub_ = create_subscription<rm_vision_interfaces::msg::Handoff>(
++      "/vision/handoff", rclcpp::QoS(1).transient_local(),
++      [this](rm_vision_interfaces::msg::Handoff::ConstSharedPtr msg) {
++        const auto stamp = rclcpp::Time(msg->header.stamp);
++        const auto current = now().seconds();
++        if (handoff_order_.observe(current)) {
++          handoff_.active = false;
++          handoff_.token = 0;
++          tracker_->tracker_state = Tracker::LOST;
++          tracker_->observation_matched = false;
++        }
++        if (!handoff_order_.accept(stamp.seconds(), current)) return;
++        if (msg->token != handoff_.token || !msg->active) {
++          tracker_->tracker_state = Tracker::LOST;
++          tracker_->observation_matched = false;
++          candidate_started_ = stamp;
++          last_match_ = rclcpp::Time(0, 0, get_clock()->get_clock_type());
++        }
++        handoff_ = *msg;
++      });
++  }
++
+   // Maximum allowable armor distance in the XOY plane
+   max_armor_distance_ = this->declare_parameter("max_armor_distance", 10.0);
+ 
+@@ -183,6 +212,30 @@ ArmorTrackerNode::ArmorTrackerNode(const rclcpp::NodeOptions & options)
+ 
+ void ArmorTrackerNode::armorsCallback(const auto_aim_interfaces::msg::Armors::SharedPtr armors_msg)
+ {
++  if (managed_handoff_) {
++    if (handoff_order_.observe(now().seconds())) {
++      handoff_.active = false;
++      handoff_.token = 0;
++    }
++    const auto age = (now() - rclcpp::Time(handoff_.header.stamp)).seconds();
++    const auto image_time = rclcpp::Time(armors_msg->header.stamp);
++    if (!handoff_.active || age < 0 || age > .25 || image_time < candidate_started_) {
++      tracker_->tracker_state = Tracker::LOST;
++      tracker_->observation_matched = false;
++      return;
++    }
++    // Use the actual camera-to-base transform at exposure time, never odom yaw as base yaw.
++    auto & armors = armors_msg->armors;
++    armors.erase(std::remove_if(armors.begin(), armors.end(), [this, &armors_msg](const auto & a) {
++      geometry_msgs::msg::PoseStamped ps;
++      ps.header = armors_msg->header; ps.pose = a.pose;
++      try {
++        const auto p = tf2_buffer_->transform(ps, base_frame_).pose.position;
++        return !rm_vision::handoff_matches(a.number, handoff_.id, std::atan2(p.y, p.x),
++          handoff_.yaw_base, handoff_.direction_tolerance, handoff_.tracking);
++      } catch (const tf2::TransformException &) { return true; }
++    }), armors.end());
++  }
+   // Tranform armor position from image frame to world coordinate
+   for (auto & armor : armors_msg->armors) {
+     geometry_msgs::msg::PoseStamped ps;
+@@ -190,7 +243,7 @@ void ArmorTrackerNode::armorsCallback(const auto_aim_interfaces::msg::Armors::Sh
+     ps.pose = armor.pose;
+     try {
+       armor.pose = tf2_buffer_->transform(ps, target_frame_).pose;
+-    } catch (const tf2::ExtrapolationException & ex) {
++    } catch (const tf2::TransformException & ex) {
+       RCLCPP_ERROR(get_logger(), "Error while transforming %s", ex.what());
+       return;
+     }
+@@ -220,6 +273,7 @@ void ArmorTrackerNode::armorsCallback(const auto_aim_interfaces::msg::Armors::Sh
+     target_msg.tracking = false;
+   } else {
+     dt_ = (time - last_time_).seconds();
++    if (dt_ <= 0 || !std::isfinite(dt_)) return;
+     tracker_->lost_thres = static_cast<int>(lost_time_thres_ / dt_);
+     tracker_->update(armors_msg);
+ 
+@@ -256,6 +310,29 @@ void ArmorTrackerNode::armorsCallback(const auto_aim_interfaces::msg::Armors::Sh
+     }
+   }
+ 
++  if (tracker_->observation_matched) last_match_ = time;
++  if (managed_handoff_) {
++    rm_vision_interfaces::msg::TrackerObservation observation;
++    observation.header = target_msg.header;
++    observation.token = handoff_.token;
++    observation.id = tracker_->tracked_id;
++    observation.matched = tracker_->observation_matched;
++    observation.stable = tracker_->tracker_state == Tracker::TRACKING ||
++                         tracker_->tracker_state == Tracker::TEMP_LOST;
++    observation.last_match_stamp = last_match_;
++    observation.target = target_msg;
++    geometry_msgs::msg::PoseStamped ps;
++    ps.header = target_msg.header; ps.pose = tracker_->tracked_armor.pose;
++    try {
++      if (tracker_->tracker_state != Tracker::LOST) {
++        const auto p = tf2_buffer_->transform(ps, base_frame_).pose.position;
++        observation.yaw_base = std::atan2(p.y, p.x);
++        observation_pub_->publish(observation);
++      }
++    } catch (const tf2::TransformException & ex) {
++      RCLCPP_WARN(get_logger(), "Cannot report base direction: %s", ex.what());
++    }
++  }
+   last_time_ = time;
+ 
+   target_pub_->publish(target_msg);

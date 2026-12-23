@@ -1,0 +1,91 @@
+{
+  "device": "/dev/sda",
+  "serial": "0498763175851895",
+  "capacity_bytes": 61865984000,
+  "negotiated_mbps": 5000,
+  "method": "dd O_DIRECT read-only, 4MiB blocks, 512MiB at start/middle/end; no page-cache drop or device writes",
+  "reads": [
+    {
+      "region": "start",
+      "command": [
+        "dd",
+        "if=/dev/sda",
+        "of=/dev/null",
+        "bs=4M",
+        "count=128",
+        "skip=0",
+        "iflag=direct",
+        "status=progress"
+      ],
+      "offset_bytes": 0,
+      "expected_bytes": 536870912,
+      "exit_code": 0,
+      "elapsed_seconds": 16.81348081499982,
+      "MB_per_second": 31.930979545951068,
+      "MiB_per_second": 30.451755090666836
+    },
+    {
+      "region": "middle",
+      "command": [
+        "dd",
+        "if=/dev/sda",
+        "of=/dev/null",
+        "bs=4M",
+        "count=128",
+        "skip=7311",
+        "iflag=direct",
+        "status=progress"
+      ],
+      "offset_bytes": 30664556544,
+      "expected_bytes": 536870912,
+      "exit_code": 0,
+      "elapsed_seconds": 5.09684059600022,
+      "MB_per_second": 105.33405977446363,
+      "MiB_per_second": 100.45438744970667
+    },
+    {
+      "region": "end",
+      "command": [
+        "dd",
+        "if=/dev/sda",
+        "of=/dev/null",
+        "bs=4M",
+        "count=128",
+        "skip=14622",
+        "iflag=direct",
+        "status=progress"
+      ],
+      "offset_bytes": 61329113088,
+      "expected_bytes": 536870912,
+      "exit_code": 0,
+      "elapsed_seconds": 4.899166950999643,
+      "MB_per_second": 109.58412264159624,
+      "MiB_per_second": 104.50756324920296
+    }
+  ],
+  "read_only_mount": {
+    "command": [
+      "mount",
+      "-o",
+      "ro,nosuid,nodev,noexec",
+      "/dev/sda1",
+      "/tmp/usb-read-check-7tsm_71z"
+    ],
+    "exit_code": 0,
+    "output": "",
+    "effective_options": "ro,nosuid,nodev,noexec,relatime,fmask=0022,dmask=0022,iocharset=utf8,errors=remount-ro"
+  },
+  "root_entry_count": 12,
+  "file_read": {
+    "relative_path": "RoboMaster\u5f00\u53d1\u677fC\u578b\u5d4c\u5165\u5f0f\u8f6f\u4ef6\u6559\u7a0b\u6587\u6863.pdf",
+    "file_size": 13100226,
+    "sample_bytes": 8388608,
+    "sample_sha256": "161b9ad1c1a26efb424713021e19b51eca2804fcf769af5445d317977fc312c4",
+    "scope": "Up to first8MiB read; no reference hash, not a corruption verification"
+  },
+  "unmount": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "new_kernel_messages": "[ 7874.865499] exFAT-fs (sda1): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.\n"
+}

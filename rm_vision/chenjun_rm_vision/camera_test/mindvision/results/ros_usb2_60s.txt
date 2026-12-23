@@ -1,0 +1,2 @@
+count=467 width=1280 height=1024 step=3840 bytes=3932160 encoding=rgb8 frame_id=camera_optical_frame invalid=0 changed_samples=466 camera_info_count=1945 info_size=0x0 info_fx=0
+duration_s=59.5567 receive_fps=7.82448 stamp_fps=7.82478 interval_ms_p50=46.9827 p95=501.833 p99=883.495 max=2378.42 age_ms_p50=6.84977 p95=8.53777 p99=9.18651 max=9.74536

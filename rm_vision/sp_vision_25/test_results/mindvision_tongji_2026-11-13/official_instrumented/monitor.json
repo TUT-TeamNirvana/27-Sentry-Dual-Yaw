@@ -1,0 +1,47 @@
+{
+  "clock_ticks_per_second": 100,
+  "samples": [
+    {
+      "elapsed_s": 1.0079018520000318,
+      "cpu_ticks": 14,
+      "rss_kib": 54660,
+      "temperature_millic": {
+        "thermal_zone2": 32384,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 32384,
+        "thermal_zone3": 32384,
+        "thermal_zone1": 32384,
+        "thermal_zone6": 32384,
+        "thermal_zone4": 32384
+      }
+    },
+    {
+      "elapsed_s": 2.0240299949998644,
+      "cpu_ticks": 15,
+      "rss_kib": 54660,
+      "temperature_millic": {
+        "thermal_zone2": 32384,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 32384,
+        "thermal_zone3": 33307,
+        "thermal_zone1": 32384,
+        "thermal_zone6": 32384,
+        "thermal_zone4": 32384
+      }
+    },
+    {
+      "elapsed_s": 3.0347368469999765,
+      "cpu_ticks": 17,
+      "rss_kib": 54920,
+      "temperature_millic": {
+        "thermal_zone2": 32384,
+        "thermal_zone0": 32384,
+        "thermal_zone5": 32384,
+        "thermal_zone3": 32384,
+        "thermal_zone1": 32384,
+        "thermal_zone6": 32384,
+        "thermal_zone4": 32384
+      }
+    }
+  ]
+}

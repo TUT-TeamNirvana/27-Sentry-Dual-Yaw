@@ -1,0 +1,13 @@
+{
+  "command": [
+    "build/mindvision-tongji/official_adapter",
+    "/home/pi/Project/RoboMaster/rm_vision/sp_vision_25/test_results/mindvision_official_2026-11-13/old_sdk_timeout100.yaml",
+    "/home/pi/Project/RoboMaster/rm_vision/sp_vision_25/test_results/mindvision_official_2026-11-13/old_sdk_timeout100",
+    "130"
+  ],
+  "cwd": "/home/pi/Project/RoboMaster/rm_vision/sp_vision_25",
+  "warmup_seconds": 10,
+  "formal_seconds": 120,
+  "clock": "steady_clock",
+  "cpu_scale": "100%=one core"
+}

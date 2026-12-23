@@ -1,0 +1,55 @@
+{
+  "baseline_A1": {
+    "records": 2762,
+    "formal_records": 2102,
+    "formal_s": 24.991512999999998,
+    "control_fraction": 0.9326574945691528,
+    "feedback_modes": [
+      0,
+      1
+    ],
+    "command_fire_max": 0,
+    "dt_median_ms": 10.785999999999518,
+    "dt_p95_ms": 11.521999999999366,
+    "yaw": {
+      "plan_tracking_rmse_deg": 21.85210753351076,
+      "plan_tracking_p95_abs_deg": 25.133839331389524,
+      "plan_tracking_max_abs_deg": 166.07256176380278,
+      "plan_tracking_bias_deg": 4.5385564903157425,
+      "target_tracking_rmse_deg": 21.85407452144497,
+      "planner_distortion_rmse_deg": 0.25993313568595783,
+      "feedback_velocity_rmse_vs_plan_rad_s": 0.5963675752138238,
+      "acc_limit_reference_rad_s2": 40,
+      "acc_abs_p95_rad_s2": 6.292403999999999,
+      "acc_abs_max_rad_s2": 19.502176,
+      "near_acc_limit_fraction": 0.0,
+      "alignment_lag_best_ms": 190.0000000000004,
+      "aligned_rmse_deg": 22.113391970476396,
+      "alignment_note": "host-sampled signal alignment; positive means feedback follows an earlier plan; not transport or full-system latency",
+      "feedback_range_deg": [
+        -3.925219262882244,
+        167.67569767457883
+      ]
+    },
+    "pitch": {
+      "plan_tracking_rmse_deg": 0.75686291481278,
+      "plan_tracking_p95_abs_deg": 0.9011537497597092,
+      "plan_tracking_max_abs_deg": 3.3934571332213266,
+      "plan_tracking_bias_deg": 0.7165508313787259,
+      "target_tracking_rmse_deg": 0.7622181021971655,
+      "planner_distortion_rmse_deg": 0.09187158774958691,
+      "feedback_velocity_rmse_vs_plan_rad_s": 0.0815049762387801,
+      "acc_limit_reference_rad_s2": 80,
+      "acc_abs_p95_rad_s2": 2.21922375,
+      "acc_abs_max_rad_s2": 6.892443,
+      "near_acc_limit_fraction": 0.0,
+      "alignment_lag_best_ms": 10.000000000000231,
+      "aligned_rmse_deg": 0.7588807588361571,
+      "alignment_note": "host-sampled signal alignment; positive means feedback follows an earlier plan; not transport or full-system latency",
+      "feedback_range_deg": [
+        -3.216470470305415,
+        0.6916173545024167
+      ]
+    }
+  }
+}

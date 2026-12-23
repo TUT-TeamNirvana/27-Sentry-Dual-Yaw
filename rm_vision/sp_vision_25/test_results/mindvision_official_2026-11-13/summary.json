@@ -1,0 +1,128 @@
+{
+  "old_sdk_timeout100": {
+    "exit": {
+      "exit_code": 0,
+      "failure_reason": null,
+      "wall_seconds": 132.5715602780001,
+      "success": true
+    },
+    "total_frames": 3819,
+    "formal_frames": 3528,
+    "formal_FPS": 29.4,
+    "interval_FPS": 29.39484807376822,
+    "host_dequeue_to_consumer_ms": {
+      "mean": 16.58216214370748,
+      "p50": 18.945064000000002,
+      "p95": 23.29370235,
+      "max": 29.295128
+    },
+    "SDK_calls": {
+      "get": {
+        "count": 3819,
+        "statuses": {
+          "0": 3819
+        },
+        "duration_ms": {
+          "mean": 15.067887232783452,
+          "p50": 12.843252,
+          "p95": 25.682828299999997,
+          "max": 48.948547
+        }
+      },
+      "process": {
+        "count": 3819,
+        "statuses": {
+          "0": 3819
+        },
+        "duration_ms": {
+          "mean": 16.531291560356113,
+          "p50": 18.909918,
+          "p95": 23.2751357,
+          "max": 37.282712
+        }
+      },
+      "release": {
+        "count": 3819,
+        "statuses": {
+          "0": 3819
+        },
+        "duration_ms": {
+          "mean": 0.004514726368159204,
+          "p50": 0.004084,
+          "p95": 0.007291,
+          "max": 0.052792
+        }
+      }
+    },
+    "kernel_new_messages": "",
+    "MVSDK_paths": [
+      "/home/pi/Project/RoboMaster/rm_vision/sp_vision_25/io/mindvision/lib/arm64/libMVSDK.so"
+    ],
+    "normal_cleanup": true,
+    "process_CPU_percent_one_core": 60.371833583490684,
+    "sample_bytes": 1993933
+  },
+  "new_sdk_timeout100": {
+    "exit": {
+      "exit_code": 0,
+      "failure_reason": null,
+      "wall_seconds": 136.31776194700024,
+      "success": true
+    },
+    "total_frames": 4125,
+    "formal_frames": 3811,
+    "formal_FPS": 31.758333333333333,
+    "interval_FPS": 31.75725577976943,
+    "host_dequeue_to_consumer_ms": {
+      "mean": 1.633591663605353,
+      "p50": 1.582292,
+      "p95": 2.3123329999999997,
+      "max": 4.019167
+    },
+    "SDK_calls": {
+      "get": {
+        "count": 4125,
+        "statuses": {
+          "0": 4125
+        },
+        "duration_ms": {
+          "mean": 23.262837542787878,
+          "p50": 23.324794,
+          "p95": 27.3319114,
+          "max": 48.293589
+        }
+      },
+      "process": {
+        "count": 4125,
+        "statuses": {
+          "0": 4125
+        },
+        "duration_ms": {
+          "mean": 1.5719958436363637,
+          "p50": 1.526584,
+          "p95": 2.2052336,
+          "max": 6.084167
+        }
+      },
+      "release": {
+        "count": 4125,
+        "statuses": {
+          "0": 4125
+        },
+        "duration_ms": {
+          "mean": 0.0068088283636363635,
+          "p50": 0.005834,
+          "p95": 0.0110838,
+          "max": 0.122209
+        }
+      }
+    },
+    "kernel_new_messages": "",
+    "MVSDK_paths": [
+      "/home/pi/Project/RoboMaster/rm_vision/sp_vision_25/build/mindvision-official-sdk/lib/arm64/libMVSDK.so"
+    ],
+    "normal_cleanup": true,
+    "process_CPU_percent_one_core": 95.05215209993902,
+    "sample_bytes": 1996498
+  }
+}

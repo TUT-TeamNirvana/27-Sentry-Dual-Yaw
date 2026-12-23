@@ -1,0 +1,30 @@
+{
+  "success": false,
+  "failure": "incomplete/error read or checksum process",
+  "elapsed_seconds": 314.9773400640006,
+  "completed_reads": 66,
+  "bytes_read": 17716740096,
+  "baseline_SHA256": {
+    "start": "1155ba5cf80b31d1926dd2c92efb9dc4e2e9ab2832487406dd833a869a65648e",
+    "middle": "a6d72ac7690f53be6ae46ba88506bd97302a093f7108472bd9efc3cefda06484",
+    "end": "a6d72ac7690f53be6ae46ba88506bd97302a093f7108472bd9efc3cefda06484"
+  },
+  "checksum_comparisons": 63,
+  "checksum_mismatches": 0,
+  "new_kernel_messages": "[ 8437.202459] usb 6-1: USB disconnect, device number 6\n[ 8437.215526] device offline error, dev sda, sector 79360 op 0x0:(READ) flags 0x0 phys_seg 64 prio class 2\n[ 8437.215728] device offline error, dev sda, sector 79872 op 0x0:(READ) flags 0x4000 phys_seg 64 prio class 2\n[ 8437.215772] device offline error, dev sda, sector 80384 op 0x0:(READ) flags 0x4000 phys_seg 64 prio class 2\n[ 8437.215817] device offline error, dev sda, sector 80896 op 0x0:(READ) flags 0x4000 phys_seg 64 prio class 2\n[ 8437.215836] device offline error, dev sda, sector 81408 op 0x0:(READ) flags 0x0 phys_seg 64 prio class 2\n",
+  "region_read_plus_hash_MB_s": {
+    "start": {
+      "min": 49.65370385434573,
+      "max": 53.141432673602694
+    },
+    "middle": {
+      "min": 59.27711810318261,
+      "max": 63.30343335210837
+    },
+    "end": {
+      "min": 58.63385669612358,
+      "max": 62.801051818715116
+    }
+  },
+  "limitations": "Three fixed256MiB regions, not full-media validation; USB mass-storage path only; not camera U3V or electrical/signal integrity proof."
+}

@@ -1,0 +1,17 @@
+{
+  "page": "https://www.mindvision.ltd/en/Service-Support/Software-Download.html",
+  "url": "https://32805175.s21i.faiusr.com/0/ABUIABAAGAAg7MymzAYors_mwAI",
+  "filename": "linuxSDK_V2.1.0.49(202602041120).tar.gz",
+  "size": 63075119,
+  "sha256": "246d374dc7f91a8fa7120ceced020680a2b249bbfcf2d974d4e0ed0c04cc6313",
+  "libraries": {
+    "arm64": "bd5ac933fa3772d0cab855584f105740ef70960d96f3b82d0a3d12411d7e392f",
+    "amd64": "0396a8572f18be560b0c795d65841701a5fba0917614aa5f34436914f00307f7"
+  },
+  "version": "2.1.0.49",
+  "headers": {
+    "CameraStatus.h": "c3ce95390b7903179b77ce907b753b59ac75aed1e3690d2247468e99fc703701",
+    "CameraDefine.h": "d0dacf08df047f652b440fc19c29badc3ebd603aad5711846ef479291c35a26f",
+    "CameraApi.h": "2dcce7fe9b621d66cfd79678146544550b466280d63088d32dcb7bd8e41c694e"
+  }
+}

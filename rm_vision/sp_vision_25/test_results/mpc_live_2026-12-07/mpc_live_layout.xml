@@ -1,0 +1,78 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+ <tabbed_widget parent="main_window" name="Main Window">
+  <Tab tab_name="tab2" containers="1">
+   <Container>
+    <DockSplitter sizes="0.333712;0.332577;0.333712" count="3" orientation="-">
+     <DockArea name="...">
+      <plot flip_y="false" mode="TimeSeries" flip_x="false" style="Lines">
+       <range left="2.850229" right="7.848447" bottom="-0.085876" top="0.079715" />
+       <limitY />
+       <curve color="#17becf" name="/plan_yaw" />
+       <curve color="#d62728" name="/gimbal_yaw" />
+      </plot>
+     </DockArea>
+     <DockArea name="...">
+      <plot flip_y="false" mode="TimeSeries" flip_x="false" style="Lines">
+       <range left="2.850229" right="7.848447" bottom="-7.433146" top="0.951805" />
+       <limitY />
+       <curve color="#bcbd22" name="/plan_yaw_vel" />
+       <curve color="#1f77b4" name="/gimbal_yaw_vel" />
+      </plot>
+     </DockArea>
+     <DockArea name="...">
+      <plot flip_y="false" mode="TimeSeries" flip_x="false" style="Lines">
+       <range left="2.850229" right="7.848447" bottom="-11.155253" top="9.237359" />
+       <limitY />
+       <curve color="#1ac938" name="/plan_yaw_acc" />
+       <curve color="#ff7f0e" name="/control" />
+      </plot>
+     </DockArea>
+    </DockSplitter>
+   </Container>
+  </Tab>
+  <Tab tab_name="tab3" containers="1">
+   <Container>
+    <DockSplitter sizes="0.333712;0.332577;0.333712" count="3" orientation="-">
+     <DockArea name="...">
+      <plot flip_y="false" mode="TimeSeries" flip_x="false" style="Lines">
+       <range left="2.850229" right="7.848447" bottom="-0.080032" top="-0.014399" />
+       <limitY />
+       <curve color="#f14cc1" name="/plan_pitch" />
+       <curve color="#1f77b4" name="/gimbal_pitch" />
+      </plot>
+     </DockArea>
+     <DockArea name="...">
+      <plot flip_y="false" mode="TimeSeries" flip_x="false" style="Lines">
+       <range left="2.850229" right="7.848447" bottom="-2.829070" top="2.829055" />
+       <limitY />
+       <curve color="#9467bd" name="/plan_pitch_vel" />
+       <curve color="#bcbd22" name="/gimbal_pitch_vel" />
+      </plot>
+     </DockArea>
+     <DockArea name="...">
+      <plot flip_y="false" mode="TimeSeries" flip_x="false" style="Lines">
+       <range left="2.850229" right="7.848447" bottom="-2.517863" top="2.508088" />
+       <limitY />
+       <curve color="#17becf" name="/plan_pitch_acc" />
+      </plot>
+     </DockArea>
+    </DockSplitter>
+   </Container>
+  </Tab>
+  <currentTabIndex index="0" />
+ </tabbed_widget>
+ <use_relative_time_offset enabled="1" />
+ 
+ 
+ <Plugins>
+  <plugin ID="UDP Server" />
+  </Plugins>
+ 
+ <previouslyLoaded_Datafiles />
+ <previouslyLoaded_Streamer name="UDP Server" />
+ 
+ <customMathEquations />
+ <snippets />
+ 
+</root>

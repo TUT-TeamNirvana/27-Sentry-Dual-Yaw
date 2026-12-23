@@ -1,0 +1,4 @@
+# MindVision SUA133GC, serial 041062620116. USB SDK device, not a V4L2 node.
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="f622", ATTR{idProduct}=="d132", ATTR{serial}=="041062620116", SYMLINK+="mindvision_camera", GROUP="video", MODE="0660", TAG+="uaccess"
+# MindVision SUA134GC, serial 042071320222. USB SDK device, not a V4L2 node.
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="f622", ATTR{idProduct}=="d13a", ATTR{serial}=="042071320222", SYMLINK+="mindvision_sua134gc", GROUP="video", MODE="0660", TAG+="uaccess"

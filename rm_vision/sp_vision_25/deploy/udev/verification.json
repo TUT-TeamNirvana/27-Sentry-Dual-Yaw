@@ -1,0 +1,46 @@
+{
+  "cameras": [
+    {
+      "label": "相机1",
+      "alias": "/dev/camera1",
+      "current_device": "/dev/video40",
+      "usb_device": "1-1.2.1",
+      "id_path": "platform-fc880000.usb-usb-0:1.2.1:1.0",
+      "capture_verified": true,
+      "metadata_excluded": true
+    },
+    {
+      "label": "相机2",
+      "alias": "/dev/camera2",
+      "current_device": "/dev/video42",
+      "usb_device": "1-1.2.2",
+      "id_path": "platform-fc880000.usb-usb-0:1.2.2:1.0",
+      "capture_verified": true,
+      "metadata_excluded": true
+    },
+    {
+      "label": "相机3",
+      "alias": "/dev/camera3",
+      "current_device": "/dev/video44",
+      "usb_device": "1-1.2.3",
+      "id_path": "platform-fc880000.usb-usb-0:1.2.3:1.0",
+      "capture_verified": true,
+      "metadata_excluded": true
+    },
+    {
+      "label": "相机4",
+      "alias": "/dev/camera4",
+      "current_device": "/dev/video46",
+      "usb_device": "1-1.2.4",
+      "id_path": "platform-fc880000.usb-usb-0:1.2.4:1.0",
+      "capture_verified": true,
+      "metadata_excluded": true
+    }
+  ],
+  "installed_rule_matches": true,
+  "not_verified": [
+    "reboot persistence",
+    "physical unplug/replug persistence"
+  ],
+  "binding": "USB port; identical serial numbers do not distinguish camera units"
+}

@@ -1,0 +1,59 @@
+[
+  {
+    "label": "rga_A1",
+    "command": [
+      "python3",
+      "test_results/mpp_rgb_vs_rga/run_measured.py",
+      "test_results/mpp_rgb_vs_rga/rga_A1",
+      "--",
+      "taskset",
+      "-c",
+      "4-7",
+      "build/camera-libuvc-linux/rgb_vs_rga_bench",
+      "rga",
+      "test_results/mpp_rgb_vs_rga/rga_A1",
+      "test_results/rk3588_usb_mpp_2026-11-13/runs/mpp_B",
+      "10",
+      "120"
+    ],
+    "exit_code": 0
+  },
+  {
+    "label": "rgb_B",
+    "command": [
+      "python3",
+      "test_results/mpp_rgb_vs_rga/run_measured.py",
+      "test_results/mpp_rgb_vs_rga/rgb_B",
+      "--",
+      "taskset",
+      "-c",
+      "4-7",
+      "build/camera-libuvc-linux/rgb_vs_rga_bench",
+      "rgb",
+      "test_results/mpp_rgb_vs_rga/rgb_B",
+      "test_results/rk3588_usb_mpp_2026-11-13/runs/mpp_B",
+      "10",
+      "120"
+    ],
+    "exit_code": 0
+  },
+  {
+    "label": "rga_A2",
+    "command": [
+      "python3",
+      "test_results/mpp_rgb_vs_rga/run_measured.py",
+      "test_results/mpp_rgb_vs_rga/rga_A2",
+      "--",
+      "taskset",
+      "-c",
+      "4-7",
+      "build/camera-libuvc-linux/rgb_vs_rga_bench",
+      "rga",
+      "test_results/mpp_rgb_vs_rga/rga_A2",
+      "test_results/rk3588_usb_mpp_2026-11-13/runs/mpp_B",
+      "10",
+      "120"
+    ],
+    "exit_code": 0
+  }
+]

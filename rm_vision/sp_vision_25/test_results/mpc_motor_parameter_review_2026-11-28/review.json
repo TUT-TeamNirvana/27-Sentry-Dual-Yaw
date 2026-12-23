@@ -1,0 +1,30 @@
+{
+  "status": "research_only_missing_loaded_axis_dynamics",
+  "git_head": "0f59d33453ab0a5cf3fcc40bf7b5a0f54d23de23",
+  "architecture": "aarch64",
+  "files": {
+    "configs/rk3588_sentry.yaml": "7b2c0a78cde86fd7296c9103fa3056b55ff69cb19a7e7cc216805e4d79281555",
+    "tasks/auto_aim/planner/planner.cpp": "912af93ae8670a46f194b6aaae53bdfaf845eca7ccfd752b6fb938a5149e8122",
+    "tasks/auto_aim/planner/planner.hpp": "c6971287bccd37f5246a87450e9cf3b133b98f5bfb6e27aa70cd9c64bc26d5ec"
+  },
+  "existing_mpc": {
+    "max_yaw_acc_rad_s2": 50,
+    "max_pitch_acc_rad_s2": 100,
+    "Q_yaw": [
+      9000000,
+      0
+    ],
+    "Q_pitch": [
+      9000000,
+      0
+    ],
+    "R_yaw": [
+      1
+    ],
+    "R_pitch": [
+      1
+    ]
+  },
+  "hardware_test_run": false,
+  "production_config_changed": false
+}

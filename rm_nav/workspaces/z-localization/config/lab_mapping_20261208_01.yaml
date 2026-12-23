@@ -1,0 +1,4 @@
+# 实验室离线建图；保留已有 runtime_zlio 地图。
+extends: nanopi_mapping.yaml
+trajectory:
+  save_directory: pcd/lab_20261208_01

@@ -1,0 +1,80 @@
+{
+    "version": 3,
+    "configurePresets": [
+        {
+            "name": "default",
+            "hidden": true,
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/${presetName}",
+            "toolchainFile": "${sourceDir}/cmake/gcc-arm-none-eabi.cmake",
+            "cacheVariables": {
+            }
+        },
+        {
+            "name": "Debug",
+            "displayName": "Chassis (Lower Board) - Debug",
+            "inherits": "default",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "ROBOT_BOARD_ROLE": "CHASSIS"
+            }
+        },
+        {
+            "name": "Release",
+            "displayName": "Chassis (Lower Board) - Release",
+            "inherits": "default",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "ROBOT_BOARD_ROLE": "CHASSIS"
+            }
+        },
+        {
+            "name": "Gimbal-Debug",
+            "displayName": "Gimbal (Upper Board) - Debug",
+            "inherits": "default",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "ROBOT_BOARD_ROLE": "GIMBAL"
+            }
+        },
+        {
+            "name": "Gimbal-Vision-Debug",
+            "displayName": "Gimbal vision/world yaw (requires calibration)",
+            "inherits": "Gimbal-Debug",
+            "cacheVariables": {
+                "PC_LINK_ENABLE": "1"
+            }
+        },
+        {
+            "name": "Gimbal-Release",
+            "displayName": "Gimbal (Upper Board) - Release",
+            "inherits": "default",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "ROBOT_BOARD_ROLE": "GIMBAL"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "Debug",
+            "configurePreset": "Debug"
+        },
+        {
+            "name": "Release",
+            "configurePreset": "Release"
+        },
+        {
+            "name": "Gimbal-Debug",
+            "configurePreset": "Gimbal-Debug"
+        },
+        {
+            "name": "Gimbal-Vision-Debug",
+            "configurePreset": "Gimbal-Vision-Debug"
+        },
+        {
+            "name": "Gimbal-Release",
+            "configurePreset": "Gimbal-Release"
+        }
+    ]
+}

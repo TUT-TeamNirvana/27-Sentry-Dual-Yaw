@@ -1,0 +1,24 @@
+{
+  "input": "four saved camera JPEGs, repeated at 10 FPS per camera",
+  "formal_seconds": 120,
+  "warmup_seconds": 10,
+  "affinity": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "opencv_threads": 4,
+  "sequence": [
+    "rga_A1",
+    "rgb_B",
+    "rga_A2"
+  ],
+  "mode": "one process, four decoder threads, paced; not live USB or saturation",
+  "jpeg_sha256": {
+    "port3.jpg": "0d97a5ff6965bfce4e2f0ce9652a6197b1adfd3d5d4d88db9900b10b98305ddd",
+    "port2.jpg": "d305471ac3d435f2f1d05c2a0285ccb5eeef0f530fdb926a5a683171cb6bc10a",
+    "port4.jpg": "2ab6bb4164efabfb1d4911783bab8eadad97e846d91b3406c2c0baa13ee01bc6",
+    "port1.jpg": "e5068471b0674caf21e5372239f2c6cf422034e95ac32b1a323fa52450f5985d"
+  }
+}

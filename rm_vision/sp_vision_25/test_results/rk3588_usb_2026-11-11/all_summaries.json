@@ -1,0 +1,1472 @@
+[
+  {
+    "run": "diagnostic_four_1280x720_5fps",
+    "parameters": {
+      "backend": "none",
+      "duration_s": 5.0,
+      "fps": 5.0,
+      "width": 1280,
+      "height": 720,
+      "devices": [
+        "/dev/video40",
+        "/dev/video42",
+        "/dev/video44",
+        "/dev/video46"
+      ]
+    },
+    "warmup_s_excluded": 0,
+    "formal_duration_s": 5.0,
+    "all_requested_cameras_received": false,
+    "cameras": {
+      "cam0": {
+        "frames": 0,
+        "capture_fps": 0.0,
+        "jpeg_bytes": 0,
+        "MB_s": 0.0,
+        "Mbit_s": 0.0,
+        "frame_bytes_mean": null,
+        "frame_bytes_max": 0,
+        "sequence_gap_events": 0,
+        "sequence_missing_indices": 0,
+        "decode_fps": 0.0,
+        "consumer_fps": 0.0,
+        "decode_us": null,
+        "mpp_us": null,
+        "rga_us": null,
+        "consumer_age_us": null,
+        "v4l2_flags": [],
+        "timestamp_sources": [],
+        "byte_share": 0.0
+      },
+      "cam1": {
+        "frames": 0,
+        "capture_fps": 0.0,
+        "jpeg_bytes": 0,
+        "MB_s": 0.0,
+        "Mbit_s": 0.0,
+        "frame_bytes_mean": null,
+        "frame_bytes_max": 0,
+        "sequence_gap_events": 0,
+        "sequence_missing_indices": 0,
+        "decode_fps": 0.0,
+        "consumer_fps": 0.0,
+        "decode_us": null,
+        "mpp_us": null,
+        "rga_us": null,
+        "consumer_age_us": null,
+        "v4l2_flags": [],
+        "timestamp_sources": [],
+        "byte_share": 0.0
+      },
+      "cam2": {
+        "frames": 28,
+        "capture_fps": 5.6,
+        "jpeg_bytes": 1254508,
+        "MB_s": 0.2509016,
+        "Mbit_s": 2.0072128,
+        "frame_bytes_mean": 44803.857142857145,
+        "frame_bytes_max": 46388,
+        "sequence_gap_events": 0,
+        "sequence_missing_indices": 0,
+        "decode_fps": 0.0,
+        "consumer_fps": 0.0,
+        "decode_us": null,
+        "mpp_us": null,
+        "rga_us": null,
+        "consumer_age_us": null,
+        "v4l2_flags": [
+          "unrecorded"
+        ],
+        "timestamp_sources": [
+          "v4l2_monotonic"
+        ],
+        "byte_share": 1.0
+      },
+      "cam3": {
+        "frames": 0,
+        "capture_fps": 0.0,
+        "jpeg_bytes": 0,
+        "MB_s": 0.0,
+        "Mbit_s": 0.0,
+        "frame_bytes_mean": null,
+        "frame_bytes_max": 0,
+        "sequence_gap_events": 0,
+        "sequence_missing_indices": 0,
+        "decode_fps": 0.0,
+        "consumer_fps": 0.0,
+        "decode_us": null,
+        "mpp_us": null,
+        "rga_us": null,
+        "consumer_age_us": null,
+        "v4l2_flags": [],
+        "timestamp_sources": [],
+        "byte_share": 0.0
+      }
+    },
+    "total_MB_s": 0.2509016,
+    "resources": {
+      "process_cpu_percent": null,
+      "rss_kib": null,
+      "temperature_max_millic": null
+    },
+    "timing": {},
+    "counters": [],
+    "exit": {
+      "exit_code": 1,
+      "elapsed_s": 10.104863266000052,
+      "end_wall": "2026-11-11T22:06:14.299240+08:00"
+    }
+  },
+  {
+    "run": "diagnostic_four_320x240_10fps",
+    "parameters": {
+      "backend": "none",
+      "duration_s": 5.0,
+      "fps": 10.0,
+      "width": 320,
+      "height": 240,
+      "devices": [
+        "/dev/video40",
+        "/dev/video42",
+        "/dev/video44",
+        "/dev/video46"
+      ]
+    },
+    "warmup_s_excluded": 0,
+    "formal_duration_s": 5.0,
+    "all_requested_cameras_received": false,
+    "cameras": {
+      "cam0": {
+        "frames": 53,
+        "capture_fps": 10.6,
+        "jpeg_bytes": 382568,
+        "MB_s": 0.0765136,
+        "Mbit_s": 0.6121088,
+        "frame_bytes_mean": 7218.264150943396,
+        "frame_bytes_max": 7264,
+        "sequence_gap_events": 1,
+        "sequence_missing_indices": 7,
+        "decode_fps": 0.0,
+        "consumer_fps": 0.0,
+        "decode_us": null,
+        "mpp_us": null,
+        "rga_us": null,
+        "consumer_age_us": null,
+        "v4l2_flags": [
+          "unrecorded"
+        ],
+        "timestamp_sources": [
+          "v4l2_monotonic"
+        ],
+        "byte_share": 1.0
+      },
+      "cam1": {
+        "frames": 0,
+        "capture_fps": 0.0,
+        "jpeg_bytes": 0,
+        "MB_s": 0.0,
+        "Mbit_s": 0.0,
+        "frame_bytes_mean": null,
+        "frame_bytes_max": 0,
+        "sequence_gap_events": 0,
+        "sequence_missing_indices": 0,
+        "decode_fps": 0.0,
+        "consumer_fps": 0.0,
+        "decode_us": null,
+        "mpp_us": null,
+        "rga_us": null,
+        "consumer_age_us": null,
+        "v4l2_flags": [],
+        "timestamp_sources": [],
+        "byte_share": 0.0
+      },
+      "cam2": {
+        "frames": 0,
+        "capture_fps": 0.0,
+        "jpeg_bytes": 0,
+        "MB_s": 0.0,
+        "Mbit_s": 0.0,
+        "frame_bytes_mean": null,
+        "frame_bytes_max": 0,
+        "sequence_gap_events": 0,
+        "sequence_missing_indices": 0,
+        "decode_fps": 0.0,
+        "consumer_fps": 0.0,
+        "decode_us": null,
+        "mpp_us": null,
+        "rga_us": null,
+        "consumer_age_us": null,
+        "v4l2_flags": [],
+        "timestamp_sources": [],
+        "byte_share": 0.0
+      },
+      "cam3": {
+        "frames": 0,
+        "capture_fps": 0.0,
+        "jpeg_bytes": 0,
+        "MB_s": 0.0,
+        "Mbit_s": 0.0,
+        "frame_bytes_mean": null,
+        "frame_bytes_max": 0,
+        "sequence_gap_events": 0,
+        "sequence_missing_indices": 0,
+        "decode_fps": 0.0,
+        "consumer_fps": 0.0,
+        "decode_us": null,
+        "mpp_us": null,
+        "rga_us": null,
+        "consumer_age_us": null,
+        "v4l2_flags": [],
+        "timestamp_sources": [],
+        "byte_share": 0.0
+      }
+    },
+    "total_MB_s": 0.0765136,
+    "resources": {
+      "process_cpu_percent": null,
+      "rss_kib": null,
+      "temperature_max_millic": null
+    },
+    "timing": {},
+    "counters": [],
+    "exit": {
+      "exit_code": 1,
+      "elapsed_s": 7.101659255000072,
+      "end_wall": "2026-11-11T22:07:26.331632+08:00"
+    }
+  },
+  {
+    "run": "diagnostic_four_640x480_10fps",
+    "parameters": {
+      "backend": "none",
+      "duration_s": 5.0,
+      "fps": 10.0,
+      "width": 640,
+      "height": 480,
+      "devices": [
+        "/dev/video40",
+        "/dev/video42",
+        "/dev/video44",
+        "/dev/video46"
+      ]
+    },
+    "warmup_s_excluded": 0,
+    "formal_duration_s": 5.0,
+    "all_requested_cameras_received": false,
+    "cameras": {
+      "cam0": {
+        "frames": 53,
+        "capture_fps": 10.6,
+        "jpeg_bytes": 1077128,
+        "MB_s": 0.2154256,
+        "Mbit_s": 1.7234048,
+        "frame_bytes_mean": 20323.169811320753,
+        "frame_bytes_max": 21768,
+        "sequence_gap_events": 2,
+        "sequence_missing_indices": 9,
+        "decode_fps": 0.0,
+        "consumer_fps": 0.0,
+        "decode_us": null,
+        "mpp_us": null,
+        "rga_us": null,
+        "consumer_age_us": null,
+        "v4l2_flags": [
+          "unrecorded"
+        ],
+        "timestamp_sources": [
+          "v4l2_monotonic"
+        ],
+        "byte_share": 1.0
+      },
+      "cam1": {
+        "frames": 0,
+        "capture_fps": 0.0,
+        "jpeg_bytes": 0,
+        "MB_s": 0.0,
+        "Mbit_s": 0.0,
+        "frame_bytes_mean": null,
+        "frame_bytes_max": 0,
+        "sequence_gap_events": 0,
+        "sequence_missing_indices": 0,
+        "decode_fps": 0.0,
+        "consumer_fps": 0.0,
+        "decode_us": null,
+        "mpp_us": null,
+        "rga_us": null,
+        "consumer_age_us": null,
+        "v4l2_flags": [],
+        "timestamp_sources": [],
+        "byte_share": 0.0
+      },
+      "cam2": {
+        "frames": 0,
+        "capture_fps": 0.0,
+        "jpeg_bytes": 0,
+        "MB_s": 0.0,
+        "Mbit_s": 0.0,
+        "frame_bytes_mean": null,
+        "frame_bytes_max": 0,
+        "sequence_gap_events": 0,
+        "sequence_missing_indices": 0,
+        "decode_fps": 0.0,
+        "consumer_fps": 0.0,
+        "decode_us": null,
+        "mpp_us": null,
+        "rga_us": null,
+        "consumer_age_us": null,
+        "v4l2_flags": [],
+        "timestamp_sources": [],
+        "byte_share": 0.0
+      },
+      "cam3": {
+        "frames": 0,
+        "capture_fps": 0.0,
+        "jpeg_bytes": 0,
+        "MB_s": 0.0,
+        "Mbit_s": 0.0,
+        "frame_bytes_mean": null,
+        "frame_bytes_max": 0,
+        "sequence_gap_events": 0,
+        "sequence_missing_indices": 0,
+        "decode_fps": 0.0,
+        "consumer_fps": 0.0,
+        "decode_us": null,
+        "mpp_us": null,
+        "rga_us": null,
+        "consumer_age_us": null,
+        "v4l2_flags": [],
+        "timestamp_sources": [],
+        "byte_share": 0.0
+      }
+    },
+    "total_MB_s": 0.2154256,
+    "resources": {
+      "process_cpu_percent": null,
+      "rss_kib": null,
+      "temperature_max_millic": null
+    },
+    "timing": {},
+    "counters": [],
+    "exit": {
+      "exit_code": 1,
+      "elapsed_s": 7.080285461000017,
+      "end_wall": "2026-11-11T22:07:19.100404+08:00"
+    }
+  },
+  {
+    "run": "diagnostic_four_640x480_5fps",
+    "parameters": {
+      "backend": "none",
+      "duration_s": 5.0,
+      "fps": 5.0,
+      "width": 640,
+      "height": 480,
+      "devices": [
+        "/dev/video40",
+        "/dev/video42",
+        "/dev/video44",
+        "/dev/video46"
+      ]
+    },
+    "data_valid": false,
+    "exit": {
+      "exit_code": 1,
+      "elapsed_s": 1.0360144369999489,
+      "end_wall": "2026-11-11T22:06:22.681773+08:00"
+    }
+  },
+  {
+    "run": "diagnostic_four_800x600_5fps",
+    "parameters": {
+      "backend": "none",
+      "duration_s": 5.0,
+      "fps": 5.0,
+      "width": 800,
+      "height": 600,
+      "devices": [
+        "/dev/video40",
+        "/dev/video42",
+        "/dev/video44",
+        "/dev/video46"
+      ]
+    },
+    "warmup_s_excluded": 0,
+    "formal_duration_s": 5.0,
+    "all_requested_cameras_received": false,
+    "cameras": {
+      "cam0": {
+        "frames": 0,
+        "capture_fps": 0.0,
+        "jpeg_bytes": 0,
+        "MB_s": 0.0,
+        "Mbit_s": 0.0,
+        "frame_bytes_mean": null,
+        "frame_bytes_max": 0,
+        "sequence_gap_events": 0,
+        "sequence_missing_indices": 0,
+        "decode_fps": 0.0,
+        "consumer_fps": 0.0,
+        "decode_us": null,
+        "mpp_us": null,
+        "rga_us": null,
+        "consumer_age_us": null,
+        "v4l2_flags": [],
+        "timestamp_sources": [],
+        "byte_share": 0.0
+      },
+      "cam1": {
+        "frames": 0,
+        "capture_fps": 0.0,
+        "jpeg_bytes": 0,
+        "MB_s": 0.0,
+        "Mbit_s": 0.0,
+        "frame_bytes_mean": null,
+        "frame_bytes_max": 0,
+        "sequence_gap_events": 0,
+        "sequence_missing_indices": 0,
+        "decode_fps": 0.0,
+        "consumer_fps": 0.0,
+        "decode_us": null,
+        "mpp_us": null,
+        "rga_us": null,
+        "consumer_age_us": null,
+        "v4l2_flags": [],
+        "timestamp_sources": [],
+        "byte_share": 0.0
+      },
+      "cam2": {
+        "frames": 28,
+        "capture_fps": 5.6,
+        "jpeg_bytes": 848020,
+        "MB_s": 0.169604,
+        "Mbit_s": 1.356832,
+        "frame_bytes_mean": 30286.428571428572,
+        "frame_bytes_max": 30344,
+        "sequence_gap_events": 2,
+        "sequence_missing_indices": 3,
+        "decode_fps": 0.0,
+        "consumer_fps": 0.0,
+        "decode_us": null,
+        "mpp_us": null,
+        "rga_us": null,
+        "consumer_age_us": null,
+        "v4l2_flags": [
+          "unrecorded"
+        ],
+        "timestamp_sources": [
+          "v4l2_monotonic"
+        ],
+        "byte_share": 1.0
+      },
+      "cam3": {
+        "frames": 0,
+        "capture_fps": 0.0,
+        "jpeg_bytes": 0,
+        "MB_s": 0.0,
+        "Mbit_s": 0.0,
+        "frame_bytes_mean": null,
+        "frame_bytes_max": 0,
+        "sequence_gap_events": 0,
+        "sequence_missing_indices": 0,
+        "decode_fps": 0.0,
+        "consumer_fps": 0.0,
+        "decode_us": null,
+        "mpp_us": null,
+        "rga_us": null,
+        "consumer_age_us": null,
+        "v4l2_flags": [],
+        "timestamp_sources": [],
+        "byte_share": 0.0
+      }
+    },
+    "total_MB_s": 0.169604,
+    "resources": {
+      "process_cpu_percent": null,
+      "rss_kib": null,
+      "temperature_max_millic": null
+    },
+    "timing": {},
+    "counters": [],
+    "exit": {
+      "exit_code": 1,
+      "elapsed_s": 7.098092213999962,
+      "end_wall": "2026-11-11T22:06:21.510870+08:00"
+    }
+  },
+  {
+    "run": "four_none_10fps",
+    "parameters": {
+      "backend": "none",
+      "duration_s": 130.0,
+      "fps": 10.0,
+      "width": 1600,
+      "height": 1300,
+      "devices": [
+        "/dev/video40",
+        "/dev/video42",
+        "/dev/video44",
+        "/dev/video46"
+      ]
+    },
+    "warmup_s_excluded": 10,
+    "formal_duration_s": 120.0,
+    "all_requested_cameras_received": false,
+    "cameras": {
+      "cam0": {
+        "frames": 0,
+        "capture_fps": 0.0,
+        "jpeg_bytes": 0,
+        "MB_s": 0.0,
+        "Mbit_s": 0.0,
+        "frame_bytes_mean": null,
+        "frame_bytes_max": 0,
+        "sequence_gap_events": 0,
+        "sequence_missing_indices": 0,
+        "decode_fps": 0.0,
+        "consumer_fps": 0.0,
+        "decode_us": null,
+        "mpp_us": null,
+        "rga_us": null,
+        "consumer_age_us": null,
+        "v4l2_flags": [],
+        "timestamp_sources": [],
+        "byte_share": 0.0
+      },
+      "cam1": {
+        "frames": 0,
+        "capture_fps": 0.0,
+        "jpeg_bytes": 0,
+        "MB_s": 0.0,
+        "Mbit_s": 0.0,
+        "frame_bytes_mean": null,
+        "frame_bytes_max": 0,
+        "sequence_gap_events": 0,
+        "sequence_missing_indices": 0,
+        "decode_fps": 0.0,
+        "consumer_fps": 0.0,
+        "decode_us": null,
+        "mpp_us": null,
+        "rga_us": null,
+        "consumer_age_us": null,
+        "v4l2_flags": [],
+        "timestamp_sources": [],
+        "byte_share": 0.0
+      },
+      "cam2": {
+        "frames": 1177,
+        "capture_fps": 9.808333333333334,
+        "jpeg_bytes": 112343096,
+        "MB_s": 0.9361924666666667,
+        "Mbit_s": 7.489539733333333,
+        "frame_bytes_mean": 95448.67969413764,
+        "frame_bytes_max": 95900,
+        "sequence_gap_events": 2,
+        "sequence_missing_indices": 24,
+        "decode_fps": 0.0,
+        "consumer_fps": 0.0,
+        "decode_us": null,
+        "mpp_us": null,
+        "rga_us": null,
+        "consumer_age_us": null,
+        "v4l2_flags": [
+          "unrecorded"
+        ],
+        "timestamp_sources": [
+          "v4l2_monotonic"
+        ],
+        "byte_share": 1.0
+      },
+      "cam3": {
+        "frames": 0,
+        "capture_fps": 0.0,
+        "jpeg_bytes": 0,
+        "MB_s": 0.0,
+        "Mbit_s": 0.0,
+        "frame_bytes_mean": null,
+        "frame_bytes_max": 0,
+        "sequence_gap_events": 0,
+        "sequence_missing_indices": 0,
+        "decode_fps": 0.0,
+        "consumer_fps": 0.0,
+        "decode_us": null,
+        "mpp_us": null,
+        "rga_us": null,
+        "consumer_age_us": null,
+        "v4l2_flags": [],
+        "timestamp_sources": [],
+        "byte_share": 0.0
+      }
+    },
+    "total_MB_s": 0.9361924666666667,
+    "resources": {
+      "process_cpu_percent": null,
+      "rss_kib": null,
+      "temperature_max_millic": null
+    },
+    "timing": {},
+    "counters": [],
+    "exit": {
+      "exit_code": 1,
+      "elapsed_s": 132.759504548,
+      "end_wall": "2026-11-11T21:41:36.352252+08:00"
+    }
+  },
+  {
+    "run": "four_none_5fps",
+    "parameters": {},
+    "data_valid": false,
+    "exit": null
+  },
+  {
+    "run": "single40_mpp",
+    "parameters": {},
+    "warmup_s_excluded": 0,
+    "formal_duration_s": 5.0,
+    "all_requested_cameras_received": true,
+    "cameras": {
+      "cam0": {
+        "frames": 49,
+        "capture_fps": 9.8,
+        "jpeg_bytes": 3377140,
+        "MB_s": 0.675428,
+        "Mbit_s": 5.403424,
+        "frame_bytes_mean": 68921.22448979592,
+        "frame_bytes_max": 71384,
+        "sequence_gap_events": 0,
+        "sequence_missing_indices": 0,
+        "decode_fps": 0.0,
+        "consumer_fps": 0.0,
+        "decode_us": null,
+        "mpp_us": null,
+        "rga_us": null,
+        "consumer_age_us": null,
+        "v4l2_flags": [
+          "unrecorded"
+        ],
+        "timestamp_sources": [
+          "v4l2_monotonic"
+        ],
+        "byte_share": 1.0
+      }
+    },
+    "total_MB_s": 0.675428,
+    "resources": {
+      "process_cpu_percent": null,
+      "rss_kib": null,
+      "temperature_max_millic": null
+    },
+    "timing": {},
+    "counters": [],
+    "exit": null
+  },
+  {
+    "run": "single40_mpp_pipeline",
+    "parameters": {
+      "backend": "mpp",
+      "duration_s": 15.0,
+      "fps": 10.0,
+      "width": 1600,
+      "height": 1300,
+      "devices": [
+        "/dev/video40"
+      ]
+    },
+    "warmup_s_excluded": 10,
+    "formal_duration_s": 5.0,
+    "all_requested_cameras_received": true,
+    "cameras": {
+      "cam0": {
+        "frames": 50,
+        "capture_fps": 10.0,
+        "jpeg_bytes": 3469752,
+        "MB_s": 0.6939504000000001,
+        "Mbit_s": 5.551603200000001,
+        "frame_bytes_mean": 69395.04,
+        "frame_bytes_max": 69588,
+        "sequence_gap_events": 0,
+        "sequence_missing_indices": 0,
+        "decode_fps": 10.0,
+        "consumer_fps": 10.0,
+        "decode_us": {
+          "count": 50,
+          "mean": 4211.8,
+          "p50": 4260.0,
+          "p95": 4630.45,
+          "max": 4700.0
+        },
+        "mpp_us": {
+          "count": 50,
+          "mean": 2852.1,
+          "p50": 2886.5,
+          "p95": 3198.2,
+          "max": 3216.0
+        },
+        "rga_us": {
+          "count": 50,
+          "mean": 1351.36,
+          "p50": 1361.0,
+          "p95": 1455.95,
+          "max": 1504.0
+        },
+        "consumer_age_us": {
+          "count": 50,
+          "mean": 92913.28,
+          "p50": 92794.0,
+          "p95": 94918.99999999999,
+          "max": 96927.0
+        },
+        "v4l2_flags": [
+          "73729"
+        ],
+        "timestamp_sources": [
+          "v4l2_monotonic"
+        ],
+        "byte_share": 1.0
+      }
+    },
+    "total_MB_s": 0.6939504000000001,
+    "resources": {
+      "process_cpu_percent": null,
+      "rss_kib": null,
+      "temperature_max_millic": null
+    },
+    "timing": {
+      "start_monotonic_ns": 1281770999134,
+      "stop_requested_ns": 1296771438849,
+      "exit_ns": 1296920348614,
+      "shutdown_us": 148910
+    },
+    "counters": [
+      {
+        "camera": "cam0",
+        "device": "/dev/video40",
+        "captured": "149",
+        "decoded": "148",
+        "consumed": "148",
+        "pending_overwrites": "0",
+        "output_overwrites": "0",
+        "stale_before": "0",
+        "stale_after": "0",
+        "stale_consumer": "0",
+        "pool_empty": "0",
+        "invalid": "0",
+        "error_buffers": "0",
+        "empty_buffers": "0",
+        "error": ""
+      }
+    ],
+    "exit": {
+      "exit_code": 0,
+      "elapsed_s": 16.123901953000086,
+      "end_wall": "2026-11-11T21:44:47.107989+08:00"
+    }
+  },
+  {
+    "run": "single40_none",
+    "parameters": {},
+    "warmup_s_excluded": 0,
+    "formal_duration_s": 5.0,
+    "all_requested_cameras_received": true,
+    "cameras": {
+      "cam0": {
+        "frames": 50,
+        "capture_fps": 10.0,
+        "jpeg_bytes": 5258312,
+        "MB_s": 1.0516623999999999,
+        "Mbit_s": 8.413299199999999,
+        "frame_bytes_mean": 105166.24,
+        "frame_bytes_max": 111172,
+        "sequence_gap_events": 1,
+        "sequence_missing_indices": 1,
+        "decode_fps": 0.0,
+        "consumer_fps": 0.0,
+        "decode_us": null,
+        "mpp_us": null,
+        "rga_us": null,
+        "consumer_age_us": null,
+        "v4l2_flags": [
+          "unrecorded"
+        ],
+        "timestamp_sources": [
+          "v4l2_monotonic"
+        ],
+        "byte_share": 1.0
+      }
+    },
+    "total_MB_s": 1.0516623999999999,
+    "resources": {
+      "process_cpu_percent": null,
+      "rss_kib": null,
+      "temperature_max_millic": null
+    },
+    "timing": {},
+    "counters": [],
+    "exit": null
+  },
+  {
+    "run": "single40_software_pipeline",
+    "parameters": {
+      "backend": "software",
+      "duration_s": 15.0,
+      "fps": 10.0,
+      "width": 1600,
+      "height": 1300,
+      "devices": [
+        "/dev/video40"
+      ]
+    },
+    "warmup_s_excluded": 10,
+    "formal_duration_s": 5.0,
+    "all_requested_cameras_received": true,
+    "cameras": {
+      "cam0": {
+        "frames": 50,
+        "capture_fps": 10.0,
+        "jpeg_bytes": 3469548,
+        "MB_s": 0.6939096,
+        "Mbit_s": 5.5512768,
+        "frame_bytes_mean": 69390.96,
+        "frame_bytes_max": 69540,
+        "sequence_gap_events": 0,
+        "sequence_missing_indices": 0,
+        "decode_fps": 10.0,
+        "consumer_fps": 10.0,
+        "decode_us": {
+          "count": 50,
+          "mean": 29680.72,
+          "p50": 29930.0,
+          "p95": 33060.15,
+          "max": 33959.0
+        },
+        "mpp_us": null,
+        "rga_us": null,
+        "consumer_age_us": {
+          "count": 50,
+          "mean": 118203.8,
+          "p50": 118425.0,
+          "p95": 121780.3,
+          "max": 122473.0
+        },
+        "v4l2_flags": [
+          "73729"
+        ],
+        "timestamp_sources": [
+          "v4l2_monotonic"
+        ],
+        "byte_share": 1.0
+      }
+    },
+    "total_MB_s": 0.6939096,
+    "resources": {
+      "process_cpu_percent": null,
+      "rss_kib": null,
+      "temperature_max_millic": null
+    },
+    "timing": {
+      "start_monotonic_ns": 1265625532345,
+      "stop_requested_ns": 1280625682102,
+      "exit_ns": 1280776280242,
+      "shutdown_us": 150598
+    },
+    "counters": [
+      {
+        "camera": "cam0",
+        "device": "/dev/video40",
+        "captured": "149",
+        "decoded": "148",
+        "consumed": "147",
+        "pending_overwrites": "0",
+        "output_overwrites": "0",
+        "stale_before": "0",
+        "stale_after": "0",
+        "stale_consumer": "0",
+        "pool_empty": "0",
+        "invalid": "0",
+        "error_buffers": "0",
+        "empty_buffers": "0",
+        "error": ""
+      }
+    ],
+    "exit": {
+      "exit_code": 0,
+      "elapsed_s": 16.113392744000066,
+      "end_wall": "2026-11-11T21:44:30.832735+08:00"
+    }
+  },
+  {
+    "run": "single42_mpp_pipeline",
+    "parameters": {
+      "backend": "mpp",
+      "duration_s": 15.0,
+      "fps": 10.0,
+      "width": 1600,
+      "height": 1300,
+      "devices": [
+        "/dev/video42"
+      ]
+    },
+    "warmup_s_excluded": 10,
+    "formal_duration_s": 5.0,
+    "all_requested_cameras_received": true,
+    "cameras": {
+      "cam0": {
+        "frames": 50,
+        "capture_fps": 10.0,
+        "jpeg_bytes": 3608372,
+        "MB_s": 0.7216744,
+        "Mbit_s": 5.7733952,
+        "frame_bytes_mean": 72167.44,
+        "frame_bytes_max": 72432,
+        "sequence_gap_events": 0,
+        "sequence_missing_indices": 0,
+        "decode_fps": 10.0,
+        "consumer_fps": 10.0,
+        "decode_us": {
+          "count": 50,
+          "mean": 4465.8,
+          "p50": 4409.0,
+          "p95": 4945.7,
+          "max": 5018.0
+        },
+        "mpp_us": {
+          "count": 50,
+          "mean": 3019.92,
+          "p50": 2967.0,
+          "p95": 3380.9,
+          "max": 3423.0
+        },
+        "rga_us": {
+          "count": 50,
+          "mean": 1434.84,
+          "p50": 1433.0,
+          "p95": 1571.55,
+          "max": 1586.0
+        },
+        "consumer_age_us": {
+          "count": 50,
+          "mean": 92992.0,
+          "p50": 92946.5,
+          "p95": 93618.4,
+          "max": 93866.0
+        },
+        "v4l2_flags": [
+          "73729"
+        ],
+        "timestamp_sources": [
+          "v4l2_monotonic"
+        ],
+        "byte_share": 1.0
+      }
+    },
+    "total_MB_s": 0.7216744,
+    "resources": {
+      "process_cpu_percent": null,
+      "rss_kib": null,
+      "temperature_max_millic": null
+    },
+    "timing": {
+      "start_monotonic_ns": 1123529939446,
+      "stop_requested_ns": 1138530453912,
+      "exit_ns": 1138678215052,
+      "shutdown_us": 147761
+    },
+    "counters": [
+      {
+        "camera": "cam0",
+        "device": "/dev/video42",
+        "captured": "150",
+        "decoded": "149",
+        "consumed": "148",
+        "pending_overwrites": "0",
+        "output_overwrites": "0",
+        "stale_before": "0",
+        "stale_after": "1",
+        "stale_consumer": "0",
+        "pool_empty": "0",
+        "invalid": "0",
+        "error_buffers": "0",
+        "empty_buffers": "0",
+        "error": ""
+      }
+    ],
+    "exit": {
+      "exit_code": 0,
+      "elapsed_s": 16.157976749,
+      "end_wall": "2026-11-11T22:09:21.761494+08:00"
+    }
+  },
+  {
+    "run": "single42_software_pipeline",
+    "parameters": {
+      "backend": "software",
+      "duration_s": 15.0,
+      "fps": 10.0,
+      "width": 1600,
+      "height": 1300,
+      "devices": [
+        "/dev/video42"
+      ]
+    },
+    "warmup_s_excluded": 10,
+    "formal_duration_s": 5.0,
+    "all_requested_cameras_received": true,
+    "cameras": {
+      "cam0": {
+        "frames": 50,
+        "capture_fps": 10.0,
+        "jpeg_bytes": 3604768,
+        "MB_s": 0.7209536,
+        "Mbit_s": 5.7676288,
+        "frame_bytes_mean": 72095.36,
+        "frame_bytes_max": 72268,
+        "sequence_gap_events": 0,
+        "sequence_missing_indices": 0,
+        "decode_fps": 10.0,
+        "consumer_fps": 10.0,
+        "decode_us": {
+          "count": 50,
+          "mean": 28122.92,
+          "p50": 28209.5,
+          "p95": 31692.85,
+          "max": 32017.0
+        },
+        "mpp_us": null,
+        "rga_us": null,
+        "consumer_age_us": {
+          "count": 50,
+          "mean": 116583.9,
+          "p50": 116752.5,
+          "p95": 120229.1,
+          "max": 120377.0
+        },
+        "v4l2_flags": [
+          "73729"
+        ],
+        "timestamp_sources": [
+          "v4l2_monotonic"
+        ],
+        "byte_share": 1.0
+      }
+    },
+    "total_MB_s": 0.7209536,
+    "resources": {
+      "process_cpu_percent": null,
+      "rss_kib": null,
+      "temperature_max_millic": null
+    },
+    "timing": {
+      "start_monotonic_ns": 1107402876493,
+      "stop_requested_ns": 1122403079042,
+      "exit_ns": 1122550553390,
+      "shutdown_us": 147474
+    },
+    "counters": [
+      {
+        "camera": "cam0",
+        "device": "/dev/video42",
+        "captured": "150",
+        "decoded": "148",
+        "consumed": "146",
+        "pending_overwrites": "1",
+        "output_overwrites": "0",
+        "stale_before": "0",
+        "stale_after": "1",
+        "stale_consumer": "0",
+        "pool_empty": "0",
+        "invalid": "0",
+        "error_buffers": "0",
+        "empty_buffers": "0",
+        "error": ""
+      }
+    ],
+    "exit": {
+      "exit_code": 0,
+      "elapsed_s": 16.1458298309999,
+      "end_wall": "2026-11-11T22:09:05.480564+08:00"
+    }
+  },
+  {
+    "run": "single44_mpp_pipeline",
+    "parameters": {
+      "backend": "mpp",
+      "duration_s": 15.0,
+      "fps": 10.0,
+      "width": 1600,
+      "height": 1300,
+      "devices": [
+        "/dev/video44"
+      ]
+    },
+    "warmup_s_excluded": 10,
+    "formal_duration_s": 5.0,
+    "all_requested_cameras_received": true,
+    "cameras": {
+      "cam0": {
+        "frames": 50,
+        "capture_fps": 10.0,
+        "jpeg_bytes": 4563968,
+        "MB_s": 0.9127936,
+        "Mbit_s": 7.3023488,
+        "frame_bytes_mean": 91279.36,
+        "frame_bytes_max": 91472,
+        "sequence_gap_events": 0,
+        "sequence_missing_indices": 0,
+        "decode_fps": 10.0,
+        "consumer_fps": 10.0,
+        "decode_us": {
+          "count": 50,
+          "mean": 4506.86,
+          "p50": 4495.0,
+          "p95": 4949.95,
+          "max": 5123.0
+        },
+        "mpp_us": {
+          "count": 50,
+          "mean": 3056.92,
+          "p50": 3080.0,
+          "p95": 3341.5,
+          "max": 3510.0
+        },
+        "rga_us": {
+          "count": 50,
+          "mean": 1437.88,
+          "p50": 1430.0,
+          "p95": 1618.5,
+          "max": 1773.0
+        },
+        "consumer_age_us": {
+          "count": 50,
+          "mean": 92976.64,
+          "p50": 93002.5,
+          "p95": 93570.0,
+          "max": 93746.0
+        },
+        "v4l2_flags": [
+          "73729"
+        ],
+        "timestamp_sources": [
+          "v4l2_monotonic"
+        ],
+        "byte_share": 1.0
+      }
+    },
+    "total_MB_s": 0.9127936,
+    "resources": {
+      "process_cpu_percent": null,
+      "rss_kib": null,
+      "temperature_max_millic": null
+    },
+    "timing": {
+      "start_monotonic_ns": 1156114322720,
+      "stop_requested_ns": 1171115332519,
+      "exit_ns": 1171264320618,
+      "shutdown_us": 148989
+    },
+    "counters": [
+      {
+        "camera": "cam0",
+        "device": "/dev/video44",
+        "captured": "149",
+        "decoded": "148",
+        "consumed": "147",
+        "pending_overwrites": "0",
+        "output_overwrites": "0",
+        "stale_before": "0",
+        "stale_after": "1",
+        "stale_consumer": "0",
+        "pool_empty": "0",
+        "invalid": "0",
+        "error_buffers": "0",
+        "empty_buffers": "0",
+        "error": ""
+      }
+    ],
+    "exit": {
+      "exit_code": 0,
+      "elapsed_s": 16.14224174700007,
+      "end_wall": "2026-11-11T22:09:54.340147+08:00"
+    }
+  },
+  {
+    "run": "single44_software_pipeline",
+    "parameters": {
+      "backend": "software",
+      "duration_s": 15.0,
+      "fps": 10.0,
+      "width": 1600,
+      "height": 1300,
+      "devices": [
+        "/dev/video44"
+      ]
+    },
+    "warmup_s_excluded": 10,
+    "formal_duration_s": 5.0,
+    "all_requested_cameras_received": true,
+    "cameras": {
+      "cam0": {
+        "frames": 50,
+        "capture_fps": 10.0,
+        "jpeg_bytes": 4565844,
+        "MB_s": 0.9131688,
+        "Mbit_s": 7.3053504,
+        "frame_bytes_mean": 91316.88,
+        "frame_bytes_max": 91572,
+        "sequence_gap_events": 0,
+        "sequence_missing_indices": 0,
+        "decode_fps": 10.0,
+        "consumer_fps": 10.0,
+        "decode_us": {
+          "count": 50,
+          "mean": 28715.04,
+          "p50": 28525.5,
+          "p95": 32290.85,
+          "max": 38649.0
+        },
+        "mpp_us": null,
+        "rga_us": null,
+        "consumer_age_us": {
+          "count": 50,
+          "mean": 117224.46,
+          "p50": 116975.0,
+          "p95": 120844.3,
+          "max": 127143.0
+        },
+        "v4l2_flags": [
+          "73729"
+        ],
+        "timestamp_sources": [
+          "v4l2_monotonic"
+        ],
+        "byte_share": 1.0
+      }
+    },
+    "total_MB_s": 0.9131688,
+    "resources": {
+      "process_cpu_percent": null,
+      "rss_kib": null,
+      "temperature_max_millic": null
+    },
+    "timing": {
+      "start_monotonic_ns": 1139874532422,
+      "stop_requested_ns": 1154875036763,
+      "exit_ns": 1155029549445,
+      "shutdown_us": 154513
+    },
+    "counters": [
+      {
+        "camera": "cam0",
+        "device": "/dev/video44",
+        "captured": "149",
+        "decoded": "148",
+        "consumed": "146",
+        "pending_overwrites": "0",
+        "output_overwrites": "0",
+        "stale_before": "0",
+        "stale_after": "1",
+        "stale_consumer": "0",
+        "pool_empty": "0",
+        "invalid": "0",
+        "error_buffers": "0",
+        "empty_buffers": "0",
+        "error": ""
+      }
+    ],
+    "exit": {
+      "exit_code": 0,
+      "elapsed_s": 16.138791245999982,
+      "end_wall": "2026-11-11T22:09:38.032620+08:00"
+    }
+  },
+  {
+    "run": "single46_mpp_pipeline",
+    "parameters": {
+      "backend": "mpp",
+      "duration_s": 15.0,
+      "fps": 10.0,
+      "width": 1600,
+      "height": 1300,
+      "devices": [
+        "/dev/video46"
+      ]
+    },
+    "warmup_s_excluded": 10,
+    "formal_duration_s": 5.0,
+    "all_requested_cameras_received": true,
+    "cameras": {
+      "cam0": {
+        "frames": 50,
+        "capture_fps": 10.0,
+        "jpeg_bytes": 4236756,
+        "MB_s": 0.8473512,
+        "Mbit_s": 6.7788096,
+        "frame_bytes_mean": 84735.12,
+        "frame_bytes_max": 85268,
+        "sequence_gap_events": 0,
+        "sequence_missing_indices": 0,
+        "decode_fps": 10.0,
+        "consumer_fps": 10.0,
+        "decode_us": {
+          "count": 50,
+          "mean": 4287.58,
+          "p50": 4320.5,
+          "p95": 4845.849999999999,
+          "max": 5209.0
+        },
+        "mpp_us": {
+          "count": 50,
+          "mean": 2937.74,
+          "p50": 2970.0,
+          "p95": 3342.6,
+          "max": 3702.0
+        },
+        "rga_us": {
+          "count": 50,
+          "mean": 1338.54,
+          "p50": 1341.0,
+          "p95": 1572.6499999999999,
+          "max": 1603.0
+        },
+        "consumer_age_us": {
+          "count": 50,
+          "mean": 92726.9,
+          "p50": 92734.5,
+          "p95": 93466.55,
+          "max": 93913.0
+        },
+        "v4l2_flags": [
+          "73729"
+        ],
+        "timestamp_sources": [
+          "v4l2_monotonic"
+        ],
+        "byte_share": 1.0
+      }
+    },
+    "total_MB_s": 0.8473512,
+    "resources": {
+      "process_cpu_percent": null,
+      "rss_kib": null,
+      "temperature_max_millic": null
+    },
+    "timing": {
+      "start_monotonic_ns": 1188772771502,
+      "stop_requested_ns": 1203772849426,
+      "exit_ns": 1203917164065,
+      "shutdown_us": 144315
+    },
+    "counters": [
+      {
+        "camera": "cam0",
+        "device": "/dev/video46",
+        "captured": "150",
+        "decoded": "149",
+        "consumed": "148",
+        "pending_overwrites": "0",
+        "output_overwrites": "0",
+        "stale_before": "0",
+        "stale_after": "1",
+        "stale_consumer": "0",
+        "pool_empty": "0",
+        "invalid": "0",
+        "error_buffers": "0",
+        "empty_buffers": "0",
+        "error": ""
+      }
+    ],
+    "exit": {
+      "exit_code": 0,
+      "elapsed_s": 16.19503504300019,
+      "end_wall": "2026-11-11T22:10:27.045195+08:00"
+    }
+  },
+  {
+    "run": "single46_software_pipeline",
+    "parameters": {
+      "backend": "software",
+      "duration_s": 15.0,
+      "fps": 10.0,
+      "width": 1600,
+      "height": 1300,
+      "devices": [
+        "/dev/video46"
+      ]
+    },
+    "warmup_s_excluded": 10,
+    "formal_duration_s": 5.0,
+    "all_requested_cameras_received": true,
+    "cameras": {
+      "cam0": {
+        "frames": 50,
+        "capture_fps": 10.0,
+        "jpeg_bytes": 4233988,
+        "MB_s": 0.8467975999999999,
+        "Mbit_s": 6.774380799999999,
+        "frame_bytes_mean": 84679.76,
+        "frame_bytes_max": 84944,
+        "sequence_gap_events": 0,
+        "sequence_missing_indices": 0,
+        "decode_fps": 10.0,
+        "consumer_fps": 10.0,
+        "decode_us": {
+          "count": 50,
+          "mean": 28592.06,
+          "p50": 28256.5,
+          "p95": 32858.85,
+          "max": 33558.0
+        },
+        "mpp_us": null,
+        "rga_us": null,
+        "consumer_age_us": {
+          "count": 50,
+          "mean": 117070.12,
+          "p50": 116691.0,
+          "p95": 121335.45,
+          "max": 122066.0
+        },
+        "v4l2_flags": [
+          "73729"
+        ],
+        "timestamp_sources": [
+          "v4l2_monotonic"
+        ],
+        "byte_share": 1.0
+      }
+    },
+    "total_MB_s": 0.8467975999999999,
+    "resources": {
+      "process_cpu_percent": null,
+      "rss_kib": null,
+      "temperature_max_millic": null
+    },
+    "timing": {
+      "start_monotonic_ns": 1172447464820,
+      "stop_requested_ns": 1187448426827,
+      "exit_ns": 1187587205758,
+      "shutdown_us": 138779
+    },
+    "counters": [
+      {
+        "camera": "cam0",
+        "device": "/dev/video46",
+        "captured": "149",
+        "decoded": "148",
+        "consumed": "146",
+        "pending_overwrites": "0",
+        "output_overwrites": "0",
+        "stale_before": "0",
+        "stale_after": "1",
+        "stale_consumer": "0",
+        "pool_empty": "0",
+        "invalid": "0",
+        "error_buffers": "0",
+        "empty_buffers": "0",
+        "error": ""
+      }
+    ],
+    "exit": {
+      "exit_code": 0,
+      "elapsed_s": 16.25074384100003,
+      "end_wall": "2026-11-11T22:10:10.722359+08:00"
+    }
+  }
+]

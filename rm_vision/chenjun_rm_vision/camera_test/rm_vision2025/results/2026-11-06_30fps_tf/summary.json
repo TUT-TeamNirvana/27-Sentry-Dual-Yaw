@@ -1,0 +1,17 @@
+{
+  "commit": "d2cc599acbbd31db13dc9ab425d5f784e90abce9",
+  "source": "camera_test/rm_vision2025/source/rm_auto_aim/armor_detector/docs/raw.png",
+  "image_size": [
+    1440,
+    1080
+  ],
+  "fps_requested": 30.0,
+  "idle_seconds": 10.0,
+  "active_seconds": 60.0,
+  "published": 1800,
+  "publish_skipped": 0,
+  "detector_outputs": 68,
+  "outputs_with_armors": 68,
+  "static_gimbal_tf": true,
+  "launch_exit_code": 0
+}

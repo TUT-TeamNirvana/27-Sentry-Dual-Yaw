@@ -1,0 +1,4 @@
+start_monotonic_ns=1156114322720
+stop_requested_ns=1171115332519
+exit_ns=1171264320618
+shutdown_us=148989

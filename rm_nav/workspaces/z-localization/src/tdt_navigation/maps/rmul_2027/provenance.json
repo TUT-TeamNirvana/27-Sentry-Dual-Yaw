@@ -1,0 +1,8 @@
+{
+  "source_metadata_sha256": "77b33e66737d25a74b0f341f3e2785497b61a25262dc8662a1ed2490dd8d392c",
+  "source_image_sha256": "cbc170a5cbb36ae33a24e7179b576bb345574816276ddf12bfcf6f3d43431801",
+  "source_name": "rmul_2027.yaml",
+  "semantics": "planning projection; not a scan map or measured localization alignment",
+  "unknown_is_blocked": true,
+  "source_unchanged": true
+}

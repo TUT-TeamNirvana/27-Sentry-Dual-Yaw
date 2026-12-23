@@ -1,0 +1,8 @@
+{
+  "io/camera.cpp": "e39803ab904fb250e5594d26a3566938b1dd539d6a295645d78b74853959bc5f",
+  "io/CMakeLists.txt": "b50fb79f4cfd99a94408eb33ee5ae57df5f3e01eebfb5b2733ccb5652ded59a8",
+  "io/mindvision/mindvision.cpp": "3e55443eeb5ab77bc550d933a8818fac7f2c06b7ee791f7ea4353aad31bfcd3c",
+  "io/mindvision/mindvision_official.cpp": "6c644b36e0861a6024d8efb36cecc9d014dae005976d7012e59f527ab19dea65",
+  "io/mindvision/mindvision_official.hpp": "9ba743ea60b73d4955310f7edca56afc41cae53e034a8a0da3b5e58ba36658d8",
+  "configs/mindvision_official.yaml": "5f1bab1bf8f92d30474f839edc4de56e39e91700b97d3f4bc136909821841cc2"
+}

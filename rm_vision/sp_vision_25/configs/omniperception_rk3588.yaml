@@ -1,0 +1,157 @@
+# RK3588 omniperception configuration (USBCameraGroup + Perceptron(rm_detector) + Decider).
+# Copy/adjust serial, role, enemy_color and rm_detector thresholds for your robot.
+
+enemy_color: "red"
+
+#####-----Decider参数（与同济sentry.yaml保持一致）-----#####
+image_width: 1600
+image_height: 1300
+fov_h: 57.7
+fov_v: 56.7
+new_fov_h: 27.0
+new_fov_v: 40.9
+mode: 1
+
+#####-----omniperception并发参数-----#####
+omniperception:
+  opencv_num_threads: 4
+  cpu_cores: [0, 1, 2, 3]          # 实测优化后 1600x1300 在 A55 单帧 13.5~26.7ms (<100ms 周期)，放小核与主自瞄大核 [4..7] 物理隔离
+  camera_keys: ["video0", "video2", "video4", "video6"]
+  queue_size: 10
+  read_timeout_ms: 100
+  poll_interval_ms: 10
+  search_hold_time: 0.5
+  switch_hold_time: 1.5
+  search_max_age: 0.3
+  search_refresh_angle_deg: 60.0
+
+#####-----rm_detector传统检测与MLP数字分类参数-----#####
+rm_detector:
+  binary_thres: 60
+  light:
+    min_ratio: 0.05
+    max_ratio: 0.5
+    max_angle: 40.0
+  armor:
+    min_light_ratio: 0.7
+    min_small_center_distance: 0.8
+    max_small_center_distance: 3.2
+    min_large_center_distance: 3.2
+    max_large_center_distance: 5.5
+    max_angle: 35.0
+  model_path: assets/rm_detector/mlp.onnx
+  label_path: assets/rm_detector/label.txt
+  classifier_threshold: 0.6
+  number_binary_thres: 0          # 0: Otsu 自动阈值; 1..254: 手动固定数字二值化阈值
+  ignore_classes:
+    - negative
+
+#####-----四路USB相机（RK3588 libuvc小端点 + MPP/RGA硬解）-----#####
+# 标定内参源自 camera2 calibration_result/ost.yaml (1600x1300 同款4路模组)
+# 安装方向 (FLU: 前=0°, 左=+90°, 右=-90°, 后=±180°): 相机1=45°左前 / 相机2=45°右前 / 相机3=45°右后 / 相机4=45°左后
+# serial 为四路副相机唯一真值来源 (JR01..JR04 按左前顺时针排列，与USB端口无关)；修改后运行 ./deploy/udev/sync_camera_udev.py --install 同步 udev 规则
+usb_cameras:
+  video0:
+    capture_backend: libuvc
+    decoder_backend: mpp
+    serial: "JR01"
+    role: "front_left"
+    mount_yaw_deg: 45.0
+    mount_pitch_deg: 0.0
+    fov_h: 95.77
+    fov_v: 83.71
+    camera_matrix: [723.26538, 0.0, 813.57322, 0.0, 725.58578, 641.40202, 0.0, 0.0, 1.0]
+    distort_coeffs: [-0.013245, -0.013012, -0.000842, -0.000890, 0.0]
+    mirrored: false
+    width: 1600
+    height: 1300
+    fps: 30
+    max_decode_fps: 10            # JR01..JR04 固件最低 30Hz 出流，主机按最新帧限频到 10Hz 解码与检测
+    payload: 512
+    frame_max_age: 0.2
+    input_capacity: 8388608
+    pool_size: 3
+    decode_timeout_ms: 100
+    exposure: 30
+    gamma: 160
+    gain: 50
+    white_balance_temp: -1        # -1: 自动白平衡 (AWB); 2800..6500: 手动色温(K)
+    green_gain: 1.0
+  video2:
+    capture_backend: libuvc
+    decoder_backend: mpp
+    serial: "JR02"
+    role: "front_right"
+    mount_yaw_deg: -45.0
+    mount_pitch_deg: 0.0
+    fov_h: 95.77
+    fov_v: 83.71
+    camera_matrix: [723.26538, 0.0, 813.57322, 0.0, 725.58578, 641.40202, 0.0, 0.0, 1.0]
+    distort_coeffs: [-0.013245, -0.013012, -0.000842, -0.000890, 0.0]
+    mirrored: false
+    width: 1600
+    height: 1300
+    fps: 30
+    max_decode_fps: 10            # JR01..JR04 固件最低 30Hz 出流，主机按最新帧限频到 10Hz 解码与检测
+    payload: 512
+    frame_max_age: 0.2
+    input_capacity: 8388608
+    pool_size: 3
+    decode_timeout_ms: 100
+    exposure: 30
+    gamma: 160
+    gain: 50
+    white_balance_temp: -1        # -1: 自动白平衡 (AWB); 2800..6500: 手动色温(K)
+    green_gain: 1.0
+  video4:
+    capture_backend: libuvc
+    decoder_backend: mpp
+    serial: "JR03"
+    role: "back_right"
+    mount_yaw_deg: -135.0
+    mount_pitch_deg: 0.0
+    fov_h: 95.77
+    fov_v: 83.71
+    camera_matrix: [723.26538, 0.0, 813.57322, 0.0, 725.58578, 641.40202, 0.0, 0.0, 1.0]
+    distort_coeffs: [-0.013245, -0.013012, -0.000842, -0.000890, 0.0]
+    mirrored: false
+    width: 1600
+    height: 1300
+    fps: 30
+    max_decode_fps: 10            # JR01..JR04 固件最低 30Hz 出流，主机按最新帧限频到 10Hz 解码与检测
+    payload: 512
+    frame_max_age: 0.2
+    input_capacity: 8388608
+    pool_size: 3
+    decode_timeout_ms: 100
+    exposure: 30
+    gamma: 160
+    gain: 50
+    white_balance_temp: -1        # -1: 自动白平衡 (AWB); 2800..6500: 手动色温(K)
+    green_gain: 1.0
+  video6:
+    capture_backend: libuvc
+    decoder_backend: mpp
+    serial: "JR04"
+    role: "back_left"
+    mount_yaw_deg: 135.0
+    mount_pitch_deg: 0.0
+    fov_h: 95.77
+    fov_v: 83.71
+    camera_matrix: [723.26538, 0.0, 813.57322, 0.0, 725.58578, 641.40202, 0.0, 0.0, 1.0]
+    distort_coeffs: [-0.013245, -0.013012, -0.000842, -0.000890, 0.0]
+    mirrored: false
+    width: 1600
+    height: 1300
+    fps: 30
+    max_decode_fps: 10            # JR01..JR04 固件最低 30Hz 出流，主机按最新帧限频到 10Hz 解码与检测
+    payload: 512
+    frame_max_age: 0.2
+    input_capacity: 8388608
+    pool_size: 3
+    decode_timeout_ms: 100
+    exposure: 30
+    gamma: 160
+    gain: 50
+    white_balance_temp: -1        # -1: 自动白平衡 (AWB); 2800..6500: 手动色温(K)
+    green_gain: 1.0

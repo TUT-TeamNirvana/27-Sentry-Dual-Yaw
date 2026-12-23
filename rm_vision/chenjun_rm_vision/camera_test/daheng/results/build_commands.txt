@@ -1,0 +1,6 @@
+Invoking command in '/tmp/daheng_humble_test/build/galaxy_camera_ros2': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /home/pi/Project/RoboMaster/rm_vision/third_party/galaxy_camera_ros2 -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/tmp/daheng_humble_test/install/galaxy_camera_ros2
+Invoked command in '/tmp/daheng_humble_test/build/galaxy_camera_ros2' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /home/pi/Project/RoboMaster/rm_vision/third_party/galaxy_camera_ros2 -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/tmp/daheng_humble_test/install/galaxy_camera_ros2
+Invoking command in '/tmp/daheng_humble_test/build/galaxy_camera_ros2': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /tmp/daheng_humble_test/build/galaxy_camera_ros2 -- -j8 -l8
+Invoked command in '/tmp/daheng_humble_test/build/galaxy_camera_ros2' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /tmp/daheng_humble_test/build/galaxy_camera_ros2 -- -j8 -l8
+Invoking command in '/tmp/daheng_humble_test/build/galaxy_camera_ros2': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /tmp/daheng_humble_test/build/galaxy_camera_ros2
+Invoked command in '/tmp/daheng_humble_test/build/galaxy_camera_ros2' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /tmp/daheng_humble_test/build/galaxy_camera_ros2

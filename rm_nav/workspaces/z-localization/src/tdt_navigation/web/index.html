@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>T-DT 导航二维栅格选点控制台</title>
+<style>
+  :root {
+    --bg: #0f141c;
+    --panel: #161d28;
+    --panel-alt: #1d2634;
+    --border: #2b374b;
+    --text: #e6edf7;
+    --muted: #93a3b8;
+    --accent: #38bdf8;
+    --ok: #22c55e;
+    --warn: #f59e0b;
+    --err: #ef4444;
+    --info: #60a5fa;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+    font-size: 13px;
+  }
+  .app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+  }
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    padding: 8px 12px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+  }
+  .title {
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.2px;
+    margin-right: auto;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    background: var(--panel-alt);
+    white-space: nowrap;
+  }
+  .pill.ok { color: #86efac; border-color: rgba(34,197,94,0.45); background: rgba(34,197,94,0.12); }
+  .pill.warn { color: #fde68a; border-color: rgba(245,158,11,0.45); background: rgba(245,158,11,0.12); }
+  .pill.err { color: #fca5a5; border-color: rgba(239,68,68,0.45); background: rgba(239,68,68,0.14); }
+  .pill.info { color: #93c5fd; border-color: rgba(96,165,250,0.45); background: rgba(96,165,250,0.12); }
+
+  .main {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+  }
+  .viewport {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    background: #0b0f15;
+    overflow: hidden;
+    touch-action: none;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: crosshair;
+  }
+  canvas.panning { cursor: grab; }
+  canvas.panning:active { cursor: grabbing; }
+
+  .toolbar {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    z-index: 5;
+  }
+  .btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: rgba(22, 29, 40, 0.92);
+    color: var(--text);
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.12s, border-color 0.12s;
+  }
+  .btn:hover { background: var(--panel-alt); border-color: #475a78; }
+  .btn.active { background: rgba(56, 189, 248, 0.2); border-color: var(--accent); color: #bae6fd; }
+  .btn.primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  .btn.primary:hover { background: #0369a1; }
+  .btn.danger { background: rgba(239, 68, 68, 0.18); border-color: rgba(239, 68, 68, 0.55); color: #fecaca; }
+  .btn.danger:hover { background: rgba(239, 68, 68, 0.3); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .hud {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: rgba(15, 20, 28, 0.88);
+    border: 1px solid var(--border);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    pointer-events: none;
+    z-index: 5;
+  }
+  .legend {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: rgba(15, 20, 28, 0.88);
+    border: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--muted);
+    pointer-events: none;
+    z-index: 5;
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+  .swatch { width: 11px; height: 11px; border-radius: 2px; border: 1px solid rgba(255,255,255,0.2); }
+
+  .sidebar {
+    width: 340px;
+    max-width: 100%;
+    background: var(--panel);
+    border-left: 1px solid var(--border);
+    overflow-y: auto;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .card {
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px;
+  }
+  .card h3 {
+    margin: 0 0 8px 0;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--muted);
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .row:last-child { margin-bottom: 0; }
+  .field {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .field label { font-size: 11px; color: var(--muted); }
+  .field input[type="number"] {
+    width: 100%;
+    padding: 6px 8px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: ui-monospace, monospace;
+    font-size: 13px;
+  }
+  .seg {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    background: var(--bg);
+    padding: 3px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    margin-bottom: 8px;
+  }
+  .seg button {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    padding: 5px 6px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .seg button.active {
+    background: var(--panel-alt);
+    color: var(--accent);
+  }
+  .kv {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 4px 8px;
+    font-size: 12px;
+  }
+  .kv .k { color: var(--muted); }
+  .kv .v {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    word-break: break-word;
+  }
+  .checkline {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+    cursor: pointer;
+  }
+  .log {
+    max-height: 150px;
+    overflow-y: auto;
+    font-family: ui-monospace, monospace;
+    font-size: 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .log-entry.err { color: #fca5a5; }
+  .log-entry.ok { color: #86efac; }
+  .log-entry.info { color: var(--muted); }
+
+  @media (max-width: 860px) {
+    .main { flex-direction: column; }
+    .viewport { flex: none; height: 54vh; }
+    .sidebar { width: 100%; flex: 1; border-left: none; border-top: 1px solid var(--border); }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="title">T-DT 导航二维栅格选点控制台</div>
+    <span id="pill-conn" class="pill warn">连接中</span>
+    <span id="pill-nav" class="pill info">NAV: --</span>
+    <span id="pill-loc" class="pill warn">LOC: --</span>
+    <span id="pill-sub" class="pill warn">目标订阅: 0</span>
+    <span id="pill-preview" class="pill warn">预览模式 (无串口下发)</span>
+  </header>
+
+  <div class="main">
+    <section class="viewport" id="viewport">
+      <div class="toolbar">
+        <button id="btn-mode-select" class="btn active" title="左键点击地图选点">选点模式</button>
+        <button id="btn-mode-pan" class="btn" title="左键拖动平移（也可随时用右键/中键拖动）">拖拽模式</button>
+        <button id="btn-fit" class="btn">自适应视野</button>
+        <button id="btn-toggle-inflated" class="btn active">膨胀区</button>
+        <button id="btn-toggle-grid" class="btn active">1m 网格</button>
+      </div>
+      <canvas id="map-canvas"></canvas>
+      <div class="hud" id="cursor-hud">map ( -- , -- ) m | cell ( -- , -- ) | --</div>
+      <div class="legend">
+        <span class="legend-item"><span class="swatch" style="background:#e8eef4"></span>可通行</span>
+        <span class="legend-item"><span class="swatch" style="background:#866c58"></span>膨胀禁行</span>
+        <span class="legend-item"><span class="swatch" style="background:#1c2330"></span>障碍/未知</span>
+        <span class="legend-item"><span class="swatch" style="background:#22c55e"></span>规划路径</span>
+        <span class="legend-item"><span class="swatch" style="background:#38bdf8"></span>机器人</span>
+        <span class="legend-item"><span class="swatch" style="background:#f59e0b"></span>目标点</span>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="card">
+        <h3>目标下发</h3>
+        <div class="seg">
+          <button id="send-mode-confirm" class="active">先选点再确认</button>
+          <button id="send-mode-instant">单击直接下发</button>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="goal-x">目标 X (m)</label>
+            <input id="goal-x" type="number" step="0.01" placeholder="点击地图或输入">
+          </div>
+          <div class="field">
+            <label for="goal-y">目标 Y (m)</label>
+            <input id="goal-y" type="number" step="0.01" placeholder="点击地图或输入">
+          </div>
+        </div>
+        <div class="row">
+          <button id="btn-send-goal" class="btn primary" style="flex:1">下发目标</button>
+          <button id="btn-cancel-goal" class="btn danger" style="flex:1">取消导航</button>
+        </div>
+        <label class="checkline">
+          <input id="chk-allow-blocked" type="checkbox">
+          允许发送障碍/膨胀区目标（用于测试 BLOCKED）
+        </label>
+      </div>
+
+      <div class="card">
+        <h3>导航与定位状态</h3>
+        <div class="kv">
+          <div class="k">导航状态</div><div class="v" id="kv-nav-state">--</div>
+          <div class="k">状态说明</div><div class="v" id="kv-nav-reason">--</div>
+          <div class="k">定位状态</div><div class="v" id="kv-loc-state">--</div>
+          <div class="k">定位位姿</div><div class="v" id="kv-pose">--</div>
+          <div class="k">位姿来源</div><div class="v" id="kv-pose-src">--</div>
+          <div class="k">速度预览</div><div class="v" id="kv-vel">--</div>
+          <div class="k">代次 / 版本</div><div class="v" id="kv-rev">--</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>地图元数据</h3>
+        <div class="kv">
+          <div class="k">尺寸</div><div class="v" id="kv-map-dim">--</div>
+          <div class="k">原点</div><div class="v" id="kv-map-origin">--</div>
+          <div class="k">膨胀半径</div><div class="v" id="kv-map-inflate">--</div>
+          <div class="k">配置模式</div><div class="v" id="kv-map-profile">--</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>操作日志</h3>
+        <div class="log" id="op-log"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const canvas = document.getElementById('map-canvas');
+  const ctx = canvas.getContext('2d');
+  const viewport = document.getElementById('viewport');
+
+  const ui = {
+    pillConn: document.getElementById('pill-conn'),
+    pillNav: document.getElementById('pill-nav'),
+    pillLoc: document.getElementById('pill-loc'),
+    pillSub: document.getElementById('pill-sub'),
+    pillPreview: document.getElementById('pill-preview'),
+    cursorHud: document.getElementById('cursor-hud'),
+    goalX: document.getElementById('goal-x'),
+    goalY: document.getElementById('goal-y'),
+    chkAllowBlocked: document.getElementById('chk-allow-blocked'),
+    btnSendGoal: document.getElementById('btn-send-goal'),
+    btnCancelGoal: document.getElementById('btn-cancel-goal'),
+    btnModeSelect: document.getElementById('btn-mode-select'),
+    btnModePan: document.getElementById('btn-mode-pan'),
+    btnFit: document.getElementById('btn-fit'),
+    btnToggleInflated: document.getElementById('btn-toggle-inflated'),
+    btnToggleGrid: document.getElementById('btn-toggle-grid'),
+    sendModeConfirm: document.getElementById('send-mode-confirm'),
+    sendModeInstant: document.getElementById('send-mode-instant'),
+    kvNavState: document.getElementById('kv-nav-state'),
+    kvNavReason: document.getElementById('kv-nav-reason'),
+    kvLocState: document.getElementById('kv-loc-state'),
+    kvPose: document.getElementById('kv-pose'),
+    kvPoseSrc: document.getElementById('kv-pose-src'),
+    kvVel: document.getElementById('kv-vel'),
+    kvRev: document.getElementById('kv-rev'),
+    kvMapDim: document.getElementById('kv-map-dim'),
+    kvMapOrigin: document.getElementById('kv-map-origin'),
+    kvMapInflate: document.getElementById('kv-map-inflate'),
+    kvMapProfile: document.getElementById('kv-map-profile'),
+    opLog: document.getElementById('op-log'),
+  };
+
+  let mapMeta = null;
+  let imgInflated = null;
+  let imgRaw = null;
+  let offscreenRaw = null;
+  let offscreenInf = null;
+  let rawCtxData = null;
+  let infCtxData = null;
+  let liveState = null;
+
+  let showInflated = true;
+  let showGrid = true;
+  let interactionMode = 'select'; // 'select' | 'pan'
+  let instantSend = false;
+  let pendingGoal = null; // {x, y}
+  let hoverInfo = null;
+
+  const view = { offsetX: 0, offsetY: 0, scale: 1 };
+  let dragging = false;
+  let dragStart = { x: 0, y: 0, ox: 0, oy: 0, moved: false };
+  let activeButton = 0;
+
+  function addLog(msg, kind = 'info') {
+    const el = document.createElement('div');
+    el.className = `log-entry ${kind}`;
+    const now = new Date();
+    const ts = now.toTimeString().slice(0, 8);
+    el.textContent = `[${ts}] ${msg}`;
+    ui.opLog.prepend(el);
+    while (ui.opLog.children.length > 30) {
+      ui.opLog.removeChild(ui.opLog.lastChild);
+    }
+  }
+
+  function mapToPixel(mx, my) {
+    const ox = mapMeta.origin_map[0];
+    const oy = mapMeta.origin_map[1];
+    return [
+      (mx - ox) / mapMeta.resolution_m,
+      mapMeta.height - (my - oy) / mapMeta.resolution_m,
+    ];
+  }
+
+  function pixelToMap(px, py) {
+    const ox = mapMeta.origin_map[0];
+    const oy = mapMeta.origin_map[1];
+    return [
+      ox + px * mapMeta.resolution_m,
+      oy + (mapMeta.height - py) * mapMeta.resolution_m,
+    ];
+  }
+
+  function mapToScreen(mx, my) {
+    const [px, py] = mapToPixel(mx, my);
+    return [view.offsetX + px * view.scale, view.offsetY + py * view.scale];
+  }
+
+  function screenToMap(sx, sy) {
+    const px = (sx - view.offsetX) / view.scale;
+    const py = (sy - view.offsetY) / view.scale;
+    return pixelToMap(px, py);
+  }
+
+  function classifyMapPoint(mx, my) {
+    if (!mapMeta || !Number.isFinite(mx) || !Number.isFinite(my)) {
+      return { status: 'invalid', label: '无效' };
+    }
+    const ux = (mx - mapMeta.origin_map[0]) / mapMeta.resolution_m;
+    const uy = (my - mapMeta.origin_map[1]) / mapMeta.resolution_m;
+    if (ux < 0 || uy < 0 || ux >= mapMeta.width || uy >= mapMeta.height) {
+      return { status: 'out_of_bounds', label: '越界' };
+    }
+    const cx = Math.floor(ux);
+    const cy = Math.floor(uy);
+    const imgY = mapMeta.height - 1 - cy;
+    const idx = (imgY * mapMeta.width + cx) * 4;
+    if (rawCtxData) {
+      const r = rawCtxData[idx];
+      if (r < 100) return { status: 'occupied', cx, cy, label: '障碍/未知' };
+    }
+    if (infCtxData) {
+      const r = infCtxData[idx];
+      if (r < 190) return { status: 'inflated', cx, cy, label: '膨胀禁行' };
+    }
+    return { status: 'free', cx, cy, label: '可通行' };
+  }
+
+  function resizeCanvas() {
+    const rect = viewport.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+    canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw();
+  }
+
+  function fitView() {
+    if (!mapMeta) return;
+    const rect = viewport.getBoundingClientRect();
+    const pad = 28;
+    const availW = Math.max(40, rect.width - pad * 2);
+    const availH = Math.max(40, rect.height - pad * 2);
+    const scale = Math.min(availW / mapMeta.width, availH / mapMeta.height);
+    view.scale = scale;
+    view.offsetX = (rect.width - mapMeta.width * scale) * 0.5;
+    view.offsetY = (rect.height - mapMeta.height * scale) * 0.5;
+    draw();
+  }
+
+  function draw() {
+    const rect = viewport.getBoundingClientRect();
+    ctx.clearRect(0, 0, rect.width, rect.height);
+    ctx.fillStyle = '#0b0f15';
+    ctx.fillRect(0, 0, rect.width, rect.height);
+    if (!mapMeta) return;
+
+    const activeImg = (showInflated && imgInflated) ? imgInflated : imgRaw;
+    if (activeImg && activeImg.complete) {
+      ctx.save();
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(
+        activeImg,
+        view.offsetX,
+        view.offsetY,
+        mapMeta.width * view.scale,
+        mapMeta.height * view.scale
+      );
+      ctx.restore();
+    }
+
+    // Map border
+    ctx.save();
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.45)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(
+      view.offsetX,
+      view.offsetY,
+      mapMeta.width * view.scale,
+      mapMeta.height * view.scale
+    );
+
+    const minX = mapMeta.origin_map[0];
+    const minY = mapMeta.origin_map[1];
+    const maxX = minX + mapMeta.width * mapMeta.resolution_m;
+    const maxY = minY + mapMeta.height * mapMeta.resolution_m;
+
+    // 1 m metric grid
+    if (showGrid) {
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.16)';
+      ctx.fillStyle = 'rgba(148, 163, 184, 0.65)';
+      ctx.font = '10px ui-monospace, monospace';
+      for (let gx = Math.ceil(minX); gx <= Math.floor(maxX); gx += 1) {
+        const [sx] = mapToScreen(gx, minY);
+        ctx.beginPath();
+        ctx.moveTo(sx, view.offsetY);
+        ctx.lineTo(sx, view.offsetY + mapMeta.height * view.scale);
+        ctx.stroke();
+        ctx.fillText(`${gx}m`, sx + 2, view.offsetY + mapMeta.height * view.scale - 4);
+      }
+      for (let gy = Math.ceil(minY); gy <= Math.floor(maxY); gy += 1) {
+        const [, sy] = mapToScreen(minX, gy);
+        ctx.beginPath();
+        ctx.moveTo(view.offsetX, sy);
+        ctx.lineTo(view.offsetX + mapMeta.width * view.scale, sy);
+        ctx.stroke();
+        ctx.fillText(`${gy}m`, view.offsetX + 4, sy - 3);
+      }
+    }
+
+    // Origin (0,0) axes
+    if (0 >= minX - 1 && 0 <= maxX + 1 && 0 >= minY - 1 && 0 <= maxY + 1) {
+      const [ox, oy] = mapToScreen(0, 0);
+      const [xx, xy] = mapToScreen(0.6, 0);
+      const [yx, yy] = mapToScreen(0, 0.6);
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#ef4444';
+      ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(xx, xy); ctx.stroke();
+      ctx.strokeStyle = '#22c55e';
+      ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(yx, yy); ctx.stroke();
+    }
+
+    // Planned path
+    if (liveState && liveState.path && Array.isArray(liveState.path.points) && liveState.path.points.length > 0) {
+      const pts = liveState.path.points;
+      ctx.strokeStyle = '#22c55e';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      pts.forEach((pt, idx) => {
+        const [sx, sy] = mapToScreen(pt[0], pt[1]);
+        if (idx === 0) ctx.moveTo(sx, sy);
+        else ctx.lineTo(sx, sy);
+      });
+      ctx.stroke();
+    }
+
+    // Active goal from backend/last_goal
+    if (liveState && liveState.last_goal) {
+      drawMarker(liveState.last_goal.x, liveState.last_goal.y, '#f59e0b', 'GOAL');
+    }
+
+    // Pending selected goal (not yet sent or previewing)
+    if (pendingGoal) {
+      drawMarker(pendingGoal.x, pendingGoal.y, '#e879f9', 'SEL');
+    }
+
+    // Robot pose + yaw + preview velocity vector
+    if (liveState && liveState.pose) {
+      const p = liveState.pose;
+      const [rx, ry] = mapToScreen(p.x, p.y);
+      const swept = mapMeta.swept_radius_m || 0.35;
+      const radiusPx = Math.max(6, (swept / mapMeta.resolution_m) * view.scale);
+
+      ctx.fillStyle = p.stale ? 'rgba(148, 163, 184, 0.22)' : 'rgba(56, 189, 248, 0.22)';
+      ctx.strokeStyle = p.stale ? '#94a3b8' : '#38bdf8';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(rx, ry, radiusPx, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      const headLen = Math.max(0.45, swept * 1.4);
+      const [hx, hy] = mapToScreen(p.x + headLen * Math.cos(p.yaw_rad), p.y + headLen * Math.sin(p.yaw_rad));
+      ctx.strokeStyle = '#bae6fd';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(rx, ry);
+      ctx.lineTo(hx, hy);
+      ctx.stroke();
+
+      if (liveState.command_preview && liveState.command_preview.valid) {
+        const vx = liveState.command_preview.vx_map || 0;
+        const vy = liveState.command_preview.vy_map || 0;
+        if (Math.hypot(vx, vy) > 0.01) {
+          const [vxEnd, vyEnd] = mapToScreen(p.x + vx * 0.8, p.y + vy * 0.8);
+          ctx.strokeStyle = '#facc15';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(rx, ry);
+          ctx.lineTo(vxEnd, vyEnd);
+          ctx.stroke();
+        }
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawMarker(mx, my, color, label) {
+    const [sx, sy] = mapToScreen(mx, my);
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(sx, sy, 7, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(sx - 11, sy); ctx.lineTo(sx + 11, sy);
+    ctx.moveTo(sx, sy - 11); ctx.lineTo(sx, sy + 11);
+    ctx.stroke();
+    ctx.font = 'bold 11px ui-monospace, monospace';
+    ctx.fillText(label, sx + 10, sy - 8);
+  }
+
+  function setPill(el, text, cls) {
+    el.textContent = text;
+    el.className = `pill ${cls}`;
+  }
+
+  async function sendGoal(x, y) {
+    const allowBlocked = ui.chkAllowBlocked.checked;
+    try {
+      const resp = await fetch('/api/goal', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ x, y, allow_blocked: allowBlocked }),
+      });
+      const data = await resp.json();
+      if (!resp.ok || !data.ok) {
+        addLog(`下发失败 (${x.toFixed(3)}, ${y.toFixed(3)}): ${data.error || resp.status}`, 'err');
+        return;
+      }
+      pendingGoal = null;
+      addLog(`已下发目标 (${x.toFixed(3)}, ${y.toFixed(3)}) 订阅者=${data.goal_subscriber_count}`, 'ok');
+      await refreshState();
+    } catch (err) {
+      addLog(`下发请求异常: ${err}`, 'err');
+    }
+  }
+
+  async function cancelGoal() {
+    try {
+      const resp = await fetch('/api/cancel', { method: 'POST', body: '{}' });
+      const data = await resp.json();
+      if (!resp.ok || !data.ok) {
+        addLog(`取消失败: ${data.error || data.message || resp.status}`, 'err');
+        return;
+      }
+      pendingGoal = null;
+      addLog(`已取消导航: ${data.message}`, 'ok');
+      await refreshState();
+    } catch (err) {
+      addLog(`取消请求异常: ${err}`, 'err');
+    }
+  }
+
+  function updateCursorHud(mx, my) {
+    hoverInfo = classifyMapPoint(mx, my);
+    if (hoverInfo.status === 'invalid' || hoverInfo.status === 'out_of_bounds') {
+      ui.cursorHud.textContent = `map (${mx.toFixed(3)}, ${my.toFixed(3)}) m | cell ( -- , -- ) | ${hoverInfo.label}`;
+    } else {
+      ui.cursorHud.textContent = `map (${mx.toFixed(3)}, ${my.toFixed(3)}) m | cell (${hoverInfo.cx}, ${hoverInfo.cy}) | ${hoverInfo.label}`;
+    }
+  }
+
+  canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+
+  canvas.addEventListener('mousedown', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const sx = e.clientX - rect.left;
+    const sy = e.clientY - rect.top;
+    activeButton = e.button;
+    const isPan = interactionMode === 'pan' || e.button === 1 || e.button === 2;
+    dragging = true;
+    dragStart = { x: sx, y: sy, ox: view.offsetX, oy: view.offsetY, moved: false, isPan };
+  });
+
+  window.addEventListener('mousemove', (e) => {
+    if (!mapMeta) return;
+    const rect = canvas.getBoundingClientRect();
+    const sx = e.clientX - rect.left;
+    const sy = e.clientY - rect.top;
+    if (dragging && dragStart.isPan) {
+      const dx = sx - dragStart.x;
+      const dy = sy - dragStart.y;
+      if (Math.hypot(dx, dy) > 3) dragStart.moved = true;
+      view.offsetX = dragStart.ox + dx;
+      view.offsetY = dragStart.oy + dy;
+      draw();
+      return;
+    }
+    if (sx >= 0 && sy >= 0 && sx <= rect.width && sy <= rect.height) {
+      const [mx, my] = screenToMap(sx, sy);
+      updateCursorHud(mx, my);
+    }
+  });
+
+  window.addEventListener('mouseup', (e) => {
+    if (!dragging) return;
+    const wasPan = dragStart.isPan;
+    const moved = dragStart.moved;
+    dragging = false;
+    if (!mapMeta || wasPan || moved || activeButton !== 0) return;
+    const rect = canvas.getBoundingClientRect();
+    const sx = e.clientX - rect.left;
+    const sy = e.clientY - rect.top;
+    if (sx < 0 || sy < 0 || sx > rect.width || sy > rect.height) return;
+    const [mx, my] = screenToMap(sx, sy);
+    const rx = Number(mx.toFixed(3));
+    const ry = Number(my.toFixed(3));
+    ui.goalX.value = rx.toFixed(3);
+    ui.goalY.value = ry.toFixed(3);
+    pendingGoal = { x: rx, y: ry };
+    draw();
+    if (instantSend) {
+      sendGoal(rx, ry);
+    } else {
+      const info = classifyMapPoint(rx, ry);
+      addLog(`已选点 (${rx.toFixed(3)}, ${ry.toFixed(3)}) [${info.label}]，请点击“下发目标”`, 'info');
+    }
+  });
+
+  canvas.addEventListener('wheel', (e) => {
+    if (!mapMeta) return;
+    e.preventDefault();
+    const rect = canvas.getBoundingClientRect();
+    const sx = e.clientX - rect.left;
+    const sy = e.clientY - rect.top;
+    const factor = e.deltaY < 0 ? 1.15 : 1 / 1.15;
+    const nextScale = Math.min(40, Math.max(0.25, view.scale * factor));
+    view.offsetX = sx - (sx - view.offsetX) * (nextScale / view.scale);
+    view.offsetY = sy - (sy - view.offsetY) * (nextScale / view.scale);
+    view.scale = nextScale;
+    draw();
+  }, { passive: false });
+
+  // Touch support: 1-finger tap/pan depending on mode, 2-finger pinch zoom
+  let pinchStart = null;
+  canvas.addEventListener('touchstart', (e) => {
+    if (!mapMeta) return;
+    e.preventDefault();
+    const rect = canvas.getBoundingClientRect();
+    if (e.touches.length === 1) {
+      const t = e.touches[0];
+      const sx = t.clientX - rect.left;
+      const sy = t.clientY - rect.top;
+      dragging = true;
+      dragStart = { x: sx, y: sy, ox: view.offsetX, oy: view.offsetY, moved: false, isPan: interactionMode === 'pan' };
+      pinchStart = null;
+    } else if (e.touches.length === 2) {
+      dragging = false;
+      const t0 = e.touches[0], t1 = e.touches[1];
+      pinchStart = {
+        dist: Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY),
+        cx: ((t0.clientX + t1.clientX) * 0.5) - rect.left,
+        cy: ((t0.clientY + t1.clientY) * 0.5) - rect.top,
+        scale: view.scale,
+        ox: view.offsetX,
+        oy: view.offsetY,
+      };
+    }
+  }, { passive: false });
+
+  canvas.addEventListener('touchmove', (e) => {
+    if (!mapMeta) return;
+    e.preventDefault();
+    const rect = canvas.getBoundingClientRect();
+    if (e.touches.length === 1 && dragging) {
+      const t = e.touches[0];
+      const sx = t.clientX - rect.left;
+      const sy = t.clientY - rect.top;
+      const dx = sx - dragStart.x;
+      const dy = sy - dragStart.y;
+      if (Math.hypot(dx, dy) > 6) dragStart.moved = true;
+      if (dragStart.isPan || dragStart.moved) {
+        view.offsetX = dragStart.ox + dx;
+        view.offsetY = dragStart.oy + dy;
+        draw();
+      }
+    } else if (e.touches.length === 2 && pinchStart) {
+      const t0 = e.touches[0], t1 = e.touches[1];
+      const dist = Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY);
+      const nextScale = Math.min(40, Math.max(0.25, pinchStart.scale * (dist / Math.max(10, pinchStart.dist))));
+      view.scale = nextScale;
+      view.offsetX = pinchStart.cx - (pinchStart.cx - pinchStart.ox) * (nextScale / pinchStart.scale);
+      view.offsetY = pinchStart.cy - (pinchStart.cy - pinchStart.oy) * (nextScale / pinchStart.scale);
+      draw();
+    }
+  }, { passive: false });
+
+  canvas.addEventListener('touchend', (e) => {
+    if (!mapMeta) return;
+    if (e.touches.length === 0 && dragging && !dragStart.moved && interactionMode === 'select') {
+      const [mx, my] = screenToMap(dragStart.x, dragStart.y);
+      const rx = Number(mx.toFixed(3));
+      const ry = Number(my.toFixed(3));
+      ui.goalX.value = rx.toFixed(3);
+      ui.goalY.value = ry.toFixed(3);
+      pendingGoal = { x: rx, y: ry };
+      draw();
+      if (instantSend) sendGoal(rx, ry);
+    }
+    dragging = false;
+    pinchStart = null;
+  });
+
+  ui.btnModeSelect.addEventListener('click', () => {
+    interactionMode = 'select';
+    ui.btnModeSelect.classList.add('active');
+    ui.btnModePan.classList.remove('active');
+    canvas.classList.remove('panning');
+  });
+  ui.btnModePan.addEventListener('click', () => {
+    interactionMode = 'pan';
+    ui.btnModePan.classList.add('active');
+    ui.btnModeSelect.classList.remove('active');
+    canvas.classList.add('panning');
+  });
+  ui.btnFit.addEventListener('click', fitView);
+  ui.btnToggleInflated.addEventListener('click', () => {
+    showInflated = !showInflated;
+    ui.btnToggleInflated.classList.toggle('active', showInflated);
+    draw();
+  });
+  ui.btnToggleGrid.addEventListener('click', () => {
+    showGrid = !showGrid;
+    ui.btnToggleGrid.classList.toggle('active', showGrid);
+    draw();
+  });
+  ui.sendModeConfirm.addEventListener('click', () => {
+    instantSend = false;
+    ui.sendModeConfirm.classList.add('active');
+    ui.sendModeInstant.classList.remove('active');
+  });
+  ui.sendModeInstant.addEventListener('click', () => {
+    instantSend = true;
+    ui.sendModeInstant.classList.add('active');
+    ui.sendModeConfirm.classList.remove('active');
+  });
+  ui.btnSendGoal.addEventListener('click', () => {
+    const x = parseFloat(ui.goalX.value);
+    const y = parseFloat(ui.goalY.value);
+    if (!Number.isFinite(x) || !Number.isFinite(y)) {
+      addLog('请输入有效的 X / Y 目标坐标', 'err');
+      return;
+    }
+    sendGoal(x, y);
+  });
+  ui.btnCancelGoal.addEventListener('click', cancelGoal);
+
+  function loadImageData(img, cb) {
+    const off = document.createElement('canvas');
+    off.width = img.naturalWidth;
+    off.height = img.naturalHeight;
+    const octx = off.getContext('2d');
+    octx.drawImage(img, 0, 0);
+    cb(octx.getImageData(0, 0, off.width, off.height).data);
+  }
+
+  async function refreshState() {
+    try {
+      const resp = await fetch('/api/state', { cache: 'no-store' });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      liveState = await resp.json();
+      setPill(ui.pillConn, '已连接', 'ok');
+
+      const subCount = liveState.goal_subscriber_count || 0;
+      setPill(ui.pillSub, `目标订阅: ${subCount}`, subCount > 0 ? 'ok' : 'warn');
+
+      const ns = liveState.navigation_status;
+      if (ns) {
+        const cls = (ns.state === 'ARRIVED' || ns.state === 'READY') ? 'ok'
+          : (ns.state === 'MOVING') ? 'info'
+          : (ns.state === 'BLOCKED' || ns.state === 'WAITING') ? 'warn' : 'err';
+        setPill(ui.pillNav, `NAV: ${ns.state}`, cls);
+        ui.kvNavState.textContent = ns.state;
+        ui.kvNavReason.textContent = ns.reason || '--';
+      } else {
+        setPill(ui.pillNav, 'NAV: 无消息', 'warn');
+        ui.kvNavState.textContent = '--';
+        ui.kvNavReason.textContent = '--';
+      }
+
+      const bs = liveState.backend_state;
+      if (bs) {
+        const trusted = bs.pose_trusted === true;
+        setPill(ui.pillLoc, `LOC: ${bs.status || '--'}`, trusted ? 'ok' : 'err');
+        ui.kvLocState.textContent = `${bs.status || '--'} (trusted=${trusted})`;
+      } else {
+        setPill(ui.pillLoc, 'LOC: 无消息', 'warn');
+        ui.kvLocState.textContent = '--';
+      }
+
+      const p = liveState.pose;
+      if (p) {
+        const yawDeg = (p.yaw_rad * 180 / Math.PI).toFixed(1);
+        ui.kvPose.textContent = `(${p.x.toFixed(3)}, ${p.y.toFixed(3)}) m, ${yawDeg}°`;
+        ui.kvPoseSrc.textContent = `${p.source} (${p.age_ms} ms${p.stale ? ', 陈旧' : ''})`;
+      } else {
+        ui.kvPose.textContent = '--';
+        ui.kvPoseSrc.textContent = '--';
+      }
+
+      const cp = liveState.command_preview;
+      if (cp) {
+        const speed = Math.hypot(cp.vx_map || 0, cp.vy_map || 0);
+        ui.kvVel.textContent = `(${(cp.vx_map || 0).toFixed(3)}, ${(cp.vy_map || 0).toFixed(3)}) |v|=${speed.toFixed(3)} valid=${cp.valid}`;
+        ui.kvRev.textContent = `epoch=${cp.epoch} frame=${cp.frame_revision} map=${cp.map_revision} goal=${cp.goal_revision}`;
+        if (cp.preview_only === false) {
+          setPill(ui.pillPreview, 'NV1 实车下发 (经 SP25 串口)', 'ok');
+        } else if (cp.preview_only === true) {
+          setPill(ui.pillPreview, '预览模式 (无串口下发)', 'warn');
+        }
+      } else {
+        ui.kvVel.textContent = '--';
+        ui.kvRev.textContent = '--';
+      }
+
+      draw();
+    } catch (_err) {
+      setPill(ui.pillConn, '连接断开', 'err');
+    }
+  }
+
+  async function init() {
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+    const resp = await fetch('/api/map', { cache: 'no-store' });
+    mapMeta = await resp.json();
+    ui.kvMapDim.textContent = `${mapMeta.width}×${mapMeta.height} @ ${mapMeta.resolution_m} m/格`;
+    ui.kvMapOrigin.textContent = `[${mapMeta.origin_map[0]}, ${mapMeta.origin_map[1]}]`;
+    ui.kvMapInflate.textContent = mapMeta.inflation_radius_m !== null
+      ? `${mapMeta.inflation_radius_m.toFixed(3)} m`
+      : '未配置 (仅显示原始图)';
+    ui.kvMapProfile.textContent = mapMeta.profile;
+
+    imgRaw = new Image();
+    imgRaw.onload = () => {
+      loadImageData(imgRaw, (d) => { rawCtxData = d; });
+      fitView();
+    };
+    imgRaw.src = '/api/map.png?layer=raw';
+
+    if (mapMeta.has_inflated_overlay) {
+      imgInflated = new Image();
+      imgInflated.onload = () => {
+        loadImageData(imgInflated, (d) => { infCtxData = d; });
+        draw();
+      };
+      imgInflated.src = '/api/map.png?layer=inflated';
+    } else {
+      ui.btnToggleInflated.disabled = true;
+      ui.btnToggleInflated.classList.remove('active');
+    }
+
+    addLog(`地图加载完成: ${mapMeta.width}x${mapMeta.height}, 分辨率 ${mapMeta.resolution_m} m`, 'ok');
+    await refreshState();
+    setInterval(refreshState, mapMeta.poll_interval_ms || 200);
+  }
+
+  init().catch((err) => {
+    setPill(ui.pillConn, '初始化失败', 'err');
+    addLog(`初始化失败: ${err}`, 'err');
+  });
+})();
+</script>
+</body>
+</html>

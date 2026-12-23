@@ -1,0 +1,23 @@
+[Unit]
+Description=RoboMaster sp_vision_rk3588 auto-aim and omniperception service
+After=local-fs.target systemd-udev-settle.service rk3588-usb3-perf.service
+Wants=rk3588-usb3-perf.service
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+LimitRTPRIO=99
+WorkingDirectory=/home/pi/Project/RoboMaster/rm_vision/sp_vision_25
+ExecStart=/home/pi/Project/RoboMaster/rm_vision/sp_vision_25/autostart.sh
+Restart=on-failure
+RestartSec=3
+KillSignal=SIGTERM
+TimeoutStopSec=15
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

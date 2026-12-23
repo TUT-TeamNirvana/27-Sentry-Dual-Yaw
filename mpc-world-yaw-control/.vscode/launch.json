@@ -1,0 +1,45 @@
+{
+  "configurations": [
+    {
+      "serverpath": "D:/Codex/toolchains/stm32/openocd/xpack-openocd-0.12.0-7/bin/openocd.exe",
+      "servertype": "openocd",
+      "runToEntryPoint": "",
+      "armToolchainPath": "D:/Codex/toolchains/stm32/gcc/xpack-arm-none-eabi-gcc-13.3.1-1.1/bin",
+      "executable": "${workspaceFolder}/build/Debug/StandardRobotpp_master.elf",
+      "configFiles": [
+        "${workspaceFolder}/openocd_dap.cfg"
+      ],
+      "request": "attach",
+      "showDevDebugOutput": "raw",
+      "device": "STM32F407IG",
+      "postAttachCommands": [],
+      "searchDir": [
+        "D:/Codex/toolchains/stm32/openocd/xpack-openocd-0.12.0-7/openocd/scripts"
+      ],
+      "type": "cortex-debug",
+      "name": "Attach Debug (no download/reset)",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "serverpath": "D:/Codex/toolchains/stm32/openocd/xpack-openocd-0.12.0-7/bin/openocd.exe",
+      "servertype": "openocd",
+      "runToEntryPoint": "",
+      "armToolchainPath": "D:/Codex/toolchains/stm32/gcc/xpack-arm-none-eabi-gcc-13.3.1-1.1/bin",
+      "executable": "${workspaceFolder}/build/Gimbal-Debug/StandardRobotpp_master.elf",
+      "configFiles": [
+        "${workspaceFolder}/openocd_dap.cfg"
+      ],
+      "request": "attach",
+      "showDevDebugOutput": "raw",
+      "device": "STM32F407IG",
+      "postAttachCommands": [],
+      "searchDir": [
+        "D:/Codex/toolchains/stm32/openocd/xpack-openocd-0.12.0-7/openocd/scripts"
+      ],
+      "type": "cortex-debug",
+      "name": "Attach Gimbal-Debug (no download/reset)",
+      "cwd": "${workspaceFolder}"
+    }
+  ],
+  "version": "0.2.0"
+}

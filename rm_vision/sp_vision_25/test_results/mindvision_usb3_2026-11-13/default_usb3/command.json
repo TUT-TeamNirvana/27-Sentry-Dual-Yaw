@@ -1,0 +1,13 @@
+{
+  "command": [
+    "build/mindvision-replacement/mindvision_default_check",
+    "/home/pi/Project/RoboMaster/rm_vision/sp_vision_25/test_results/mindvision_usb3_2026-11-13/camera.yaml",
+    "/home/pi/Project/RoboMaster/rm_vision/sp_vision_25/test_results/mindvision_usb3_2026-11-13/default_usb3",
+    "130"
+  ],
+  "cwd": "/home/pi/Project/RoboMaster/rm_vision/sp_vision_25",
+  "warmup_seconds": 10,
+  "formal_seconds": 120,
+  "clock": "steady_clock",
+  "cpu_scale": "100%=one core"
+}

@@ -1,0 +1,253 @@
+[
+  {
+    "name": "identity",
+    "command": [
+      "id"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "model",
+    "command": [
+      "sh",
+      "-c",
+      "tr '\\0' '\\n' < /sys/firmware/devicetree/base/model; tr '\\0' '\\n' < /sys/firmware/devicetree/base/compatible"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "usb_tree_resume",
+    "command": [
+      "lsusb",
+      "-t"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "video_devices_resume",
+    "command": [
+      "v4l2-ctl",
+      "--list-devices"
+    ],
+    "exit_code": 1
+  },
+  {
+    "name": "device_links",
+    "command": [
+      "sh",
+      "-c",
+      "ls -l /dev/v4l/by-id /dev/v4l/by-path /dev/mpp_service /dev/rga /dev/dma_heap /dev/dri"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "packages",
+    "command": [
+      "sh",
+      "-c",
+      "dpkg-query -W '*mpp*' '*rga*' '*opencv*' 2>&1"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "ldconfig",
+    "command": [
+      "ldconfig",
+      "-p"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "kernel_resume",
+    "command": [
+      "dmesg"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "usb_debug_resume",
+    "command": [
+      "sudo",
+      "-n",
+      "cat",
+      "/sys/kernel/debug/usb/devices"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "usbmon_available",
+    "command": [
+      "sudo",
+      "-n",
+      "ls",
+      "-l",
+      "/sys/kernel/debug/usb/usbmon"
+    ],
+    "exit_code": 2
+  },
+  {
+    "name": "drivers",
+    "command": [
+      "sh",
+      "-c",
+      "lsmod; ls -l /sys/bus/platform/drivers/*mpp* /sys/bus/platform/drivers/*rga* 2>&1; cat /sys/module/uvcvideo/parameters/quirks"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "kernel_config",
+    "command": [
+      "sh",
+      "-c",
+      "zcat /proc/config.gz | grep -E 'USB_MON|VIDEO_ROCKCHIP|ROCKCHIP_MPP|ROCKCHIP_RGA'"
+    ],
+    "exit_code": 1
+  },
+  {
+    "name": "cpu_policies",
+    "command": [
+      "sh",
+      "-c",
+      "for p in /sys/devices/system/cpu/cpufreq/policy*; do cat \"$p/related_cpus\" \"$p/scaling_governor\" \"$p/cpuinfo_max_freq\" \"$p/scaling_max_freq\"; done"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "process_load",
+    "command": [
+      "ps",
+      "-eo",
+      "pid,comm,pcpu,pmem"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "disk",
+    "command": [
+      "df",
+      "-h",
+      "."
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "video40_udev",
+    "command": [
+      "udevadm",
+      "info",
+      "--query=property",
+      "--name=/dev/video40"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "video40_controls_resume",
+    "command": [
+      "v4l2-ctl",
+      "-d",
+      "/dev/video40",
+      "--list-ctrls-menus"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "video40_jpeg_controls",
+    "command": [
+      "v4l2-ctl",
+      "-d",
+      "/dev/video40",
+      "--get-jpeg-comp"
+    ],
+    "exit_code": 255
+  },
+  {
+    "name": "video42_udev",
+    "command": [
+      "udevadm",
+      "info",
+      "--query=property",
+      "--name=/dev/video42"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "video42_controls_resume",
+    "command": [
+      "v4l2-ctl",
+      "-d",
+      "/dev/video42",
+      "--list-ctrls-menus"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "video42_jpeg_controls",
+    "command": [
+      "v4l2-ctl",
+      "-d",
+      "/dev/video42",
+      "--get-jpeg-comp"
+    ],
+    "exit_code": 255
+  },
+  {
+    "name": "video44_udev",
+    "command": [
+      "udevadm",
+      "info",
+      "--query=property",
+      "--name=/dev/video44"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "video44_controls_resume",
+    "command": [
+      "v4l2-ctl",
+      "-d",
+      "/dev/video44",
+      "--list-ctrls-menus"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "video44_jpeg_controls",
+    "command": [
+      "v4l2-ctl",
+      "-d",
+      "/dev/video44",
+      "--get-jpeg-comp"
+    ],
+    "exit_code": 255
+  },
+  {
+    "name": "video46_udev",
+    "command": [
+      "udevadm",
+      "info",
+      "--query=property",
+      "--name=/dev/video46"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "video46_controls_resume",
+    "command": [
+      "v4l2-ctl",
+      "-d",
+      "/dev/video46",
+      "--list-ctrls-menus"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "video46_jpeg_controls",
+    "command": [
+      "v4l2-ctl",
+      "-d",
+      "/dev/video46",
+      "--get-jpeg-comp"
+    ],
+    "exit_code": 255
+  }
+]

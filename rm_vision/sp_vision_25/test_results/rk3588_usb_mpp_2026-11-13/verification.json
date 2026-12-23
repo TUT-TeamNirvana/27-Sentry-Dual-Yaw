@@ -1,0 +1,20 @@
+{
+  "verified_formal_runs": [
+    "software_A1",
+    "mpp_B",
+    "software_A2"
+  ],
+  "formal_frames_each_camera": 1200,
+  "total_MPP_BGR_frames": 4800,
+  "same_process_four_callbacks": true,
+  "all_MPP_RGA_stage_times_positive": true,
+  "all_driver_bindings_restored": true,
+  "original_configuration_unchanged": true,
+  "not_verified": [
+    "30-minute stability",
+    "maximum FPS",
+    "full sensor-to-control latency",
+    "production V4L2 integration",
+    "hardware fault injection"
+  ]
+}

@@ -1,0 +1,6 @@
+crw-rw-rw-  1 root video 241,   0 Nov  9 20:26 /dev/mpp_service
+crw-rw-rw-  1 root video  10, 123 Nov  9 20:26 /dev/rga
+crw-rw----+ 1 root video  81,  46 Nov  9 20:26 /dev/video40
+crw-rw----+ 1 root video  81,  48 Nov  9 20:26 /dev/video42
+crw-rw----+ 1 root video  81,  50 Nov  9 20:26 /dev/video44
+crw-rw----+ 1 root video  81,  52 Nov  9 20:26 /dev/video46

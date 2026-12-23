@@ -1,0 +1,5 @@
+{
+  "baseline_source_sha256": "ffa593ad5eaae9033bba4b530c7ace512beb67ed4cd065f3441659d9cee9a7f5",
+  "baseline_commit": "6ca5ea2",
+  "method": "Test-only copies; identical MPP task and lease code, output format and conversion differ"
+}

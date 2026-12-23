@@ -1,0 +1,9 @@
+{
+  "serial": "041062620116",
+  "usb_sysfs": "6-1",
+  "negotiated_mbps": 5000,
+  "mode": "default MindVision, Normal index1, full resolution; no per-call SDK logging",
+  "config_sha256": "a2fe5940c65cb56b0747406344401259603547d4e17ce81745e05d04cf5c396a",
+  "binary_sha256": "be788d8531d4dadc79fd3eca52bb77516322e3fe39d42e07e5e7324de59d9df3",
+  "library_sha256": "bd5ac933fa3772d0cab855584f105740ef70960d96f3b82d0a3d12411d7e392f"
+}

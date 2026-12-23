@@ -1,0 +1,24 @@
+# Synthetic software fixture. These numbers are NOT this robot's calibration.
+schema_version: 1
+profile: offline
+frames: {map: map, odom: odom, imu: imu, rigid_reference: gimbal_axis}
+calibration:
+  rpy_gimbal_from_imu_deg: [0.0, 0.0, 0.0]
+  imu_to_axis_imu_m: [0.0, 0.0, 0.0]
+  axis_to_base_chassis_m: [0.0, 0.0, 0.0]
+  swept_radius_m: 0.35
+  braking_lower_bound_mps2: 4.0
+  uncertainty_margin_m: 0.05
+  ground_z_map_m: 0.0
+  obstacle_min_height_m: 0.15
+  obstacle_max_height_m: 1.5
+  self_filter_radius_m: 0.35
+alignment:
+  # Planning map <- backend map. Identity only for synthetic field-coordinate data.
+  translation_m: [0.0, 0.0, 0.0]
+  rpy_deg: [0.0, 0.0, 0.0]
+map:
+  metadata_file: ../maps/rmul_2027/map.yaml
+  anchors: null
+prior_map: {directory: null}
+error_budget_m: {localization: 0.02, startup_anchor: 0.02, external_measurement: 0.02}

@@ -1,0 +1,1 @@
+{"command": ["timeout", "20s", "build/mindvision-tongji/sdk_same_settings", "stream"], "exit_code": 0}

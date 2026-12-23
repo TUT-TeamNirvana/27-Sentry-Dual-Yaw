@@ -1,0 +1,24 @@
+# 本机无先验地图和 UWB 时的建图配置；前端 LiDAR-IMU 外参另行核实。
+extends: backend.yaml
+prior_map:
+  enabled: false
+uwb:
+  enabled: false
+  estimate_zero_pose_online: false
+loop:
+  # 安装高度未测量前不做回环匹配；地图坐标以本次前端起点为原点。
+  enabled: false
+startup_hint:
+  force_until_matched: false
+common:
+  # 当前没有机体外参，只在 IMU 坐标系输出，避免套用作者原车外参。
+  body:
+    rotation:
+      roll_deg: 0.0
+      pitch_deg: 0.0
+      yaw_deg: 0.0
+    offset:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    frame: imu

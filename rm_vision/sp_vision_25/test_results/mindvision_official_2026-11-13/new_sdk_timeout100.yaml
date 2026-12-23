@@ -1,0 +1,6 @@
+camera_name: "mindvision_official"
+serial: "041062620116"
+exposure_ms: 2
+gamma: 0.5
+frame_speed: 1
+grab_timeout_ms: 100

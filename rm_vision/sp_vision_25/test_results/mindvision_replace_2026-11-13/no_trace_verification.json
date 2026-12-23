@@ -1,0 +1,17 @@
+{
+  "exit": {
+    "exit_code": 0,
+    "failure_reason": null,
+    "wall_seconds": 136.30880586199964,
+    "success": true
+  },
+  "total_frames": 4127,
+  "formal_frames": 3809,
+  "BGR_FPS": 31.741666666666667,
+  "age_mean_ms": 1.570402558414282,
+  "age_p95_ms": 2.2343422,
+  "age_max_ms": 3.668292,
+  "normal_cleanup": true,
+  "no_SDK_call_trace": true,
+  "kernel_new_messages": "[ 4552.924050] audit: type=1400 audit(1794562714.777:68): apparmor=\"STATUS\" operation=\"profile_replace\" info=\"same as current profile, skipping\" profile=\"unconfined\" name=\"snap-update-ns.mesa-2404\" pid=10142 comm=\"apparmor_parser\"\n[ 4552.928355] audit: type=1400 audit(1794562714.780:69): apparmor=\"STATUS\" operation=\"profile_replace\" info=\"same as current profile, skipping\" profile=\"unconfined\" name=\"/snap/snapd/28255/usr/lib/snapd/snap-confine\" pid=10140 comm=\"apparmor_parser\"\n[ 4552.937361] audit: type=1400 audit(1794562714.787:70): apparmor=\"STATUS\" operation=\"profile_replace\" info=\"same as current profile, skipping\" profile=\"unconfined\" name=\"/snap/snapd/27740/usr/lib/snapd/snap-confine\" pid=10139 comm=\"apparmor_parser\"\n[ 4552.937377] audit: type=1400 audit(1794562714.790:71): apparmor=\"STATUS\" operation=\"profile_replace\" info=\"same as current profile, skipping\" profile=\"unconfined\" name=\"snap.firefox.firefox\" pid=10144 comm=\"apparmor_parser\"\n[ 4552.937835] audit: type=1400 audit(1794562714.790:72): apparmor=\"STATUS\" operation=\"profile_replace\" info=\"same as current profile, skipping\" profile=\"unconfined\" name=\"snap.firefox.hook.disconnect-plug-host-hunspell\" pid=10147 comm=\"apparmor_parser\"\n[ 4552.946064] audit: type=1400 audit(1794562714.797:73): apparmor=\"STATUS\" operation=\"profile_replace\" info=\"same as current profile, skipping\" profile=\"unconfined\" name=\"snap.firefox.hook.install\" pid=10148 comm=\"apparmor_parser\"\n[ 4552.946440] audit: type=1400 audit(1794562714.800:74): apparmor=\"STATUS\" operation=\"profile_replace\" info=\"same as current profile, skipping\" profile=\"unconfined\" name=\"snap.mesa-2404.hook.connect-plug-kernel-gpu-2404\" pid=10151 comm=\"apparmor_parser\"\n[ 4552.947068] audit: type=1400 audit(1794562714.800:75): apparmor=\"STATUS\" operation=\"profile_replace\" info=\"same as current profile, skipping\" profile=\"unconfined\" name=\"snap-update-ns.snap-store\" pid=10143 comm=\"apparmor_parser\"\n[ 4552.947458] audit: type=1400 audit(1794562714.800:76): apparmor=\"STATUS\" operation=\"profile_replace\" info=\"same as current profile, skipping\" profile=\"unconfined\" name=\"snap.firefox.geckodriver\" pid=10145 comm=\"apparmor_parser\"\n"
+}

@@ -1,0 +1,18 @@
+{
+  "capture_path": "experimental libuvc/libusb, not repository V4L2",
+  "requested_payload_bytes": 768,
+  "fps": 10,
+  "width": 1600,
+  "height": 1300,
+  "ports": [
+    "1",
+    "2",
+    "3",
+    "4"
+  ],
+  "validation": "software JPEG decoding of every delivered callback frame",
+  "timestamp_source": "host_callback CLOCK_MONOTONIC; excludes exposure and USB waiting",
+  "compression_controls": "unchanged",
+  "exposure": "unchanged",
+  "budget_enforcement": "endpoint alternate selection only; no B/4 JPEG byte-rate control"
+}

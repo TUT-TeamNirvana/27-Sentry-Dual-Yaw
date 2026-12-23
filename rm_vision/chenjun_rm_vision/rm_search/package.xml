@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>rm_search</name><version>0.1.0</version>
+  <description>V4L2 MJPEG auxiliary armor search without CameraInfo or PnP.</description>
+  <maintainer email="maintainer@example.com">rm_vision maintainers</maintainer><license>MIT</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>rclcpp</depend><depend>ament_index_cpp</depend><depend>armor_detector</depend>
+  <depend>rm_vision_interfaces</depend><depend>std_msgs</depend><depend>sensor_msgs</depend><depend>libopencv-dev</depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

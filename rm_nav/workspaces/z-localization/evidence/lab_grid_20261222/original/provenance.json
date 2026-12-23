@@ -1,0 +1,30 @@
+{
+  "source_map_pcd": "pcd/lab_20261208_02/map.pcd",
+  "source_map_pcd_sha256": "64fb1cb62b16dec57a2030bc499927cba73b85e10d11e18f0be5dfd0b0b520b6",
+  "source_keyframes_sha256": "18a12e708b31f43c264b63f495b89166f8556624179db45b2005d37a273ab671",
+  "resolution_m": 0.05,
+  "origin_map": [
+    -17.0,
+    -10.0,
+    0.0
+  ],
+  "size_wh": [
+    410,
+    410
+  ],
+  "max_dist_to_keyframe_m": 6.0,
+  "imu_height_above_ground_m": 0.3692,
+  "ground_rel_height_range_m": [
+    -0.12,
+    0.12
+  ],
+  "obstacle_rel_height_range_m": [
+    0.15,
+    0.75
+  ],
+  "ground_dilate_radius_m": 0.15,
+  "keyframe_free_radius_m": 0.25,
+  "obstacle_seal_note": "3x3 morphological close + raw obstacle cells (no vehicle-radius inflation)",
+  "unknown_is_blocked": true,
+  "semantics": "lab 2D planning slice from pcd/lab_20261208_02/map.pcd (same map frame)"
+}

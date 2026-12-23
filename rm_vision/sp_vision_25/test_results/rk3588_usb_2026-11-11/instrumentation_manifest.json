@@ -1,0 +1,14 @@
+{
+  "mpp_decoder.cpp": {
+    "baseline_sha256": "ffa593ad5eaae9033bba4b530c7ace512beb67ed4cd065f3441659d9cee9a7f5",
+    "instrumented_sha256": "cdc969138a330b9c100e2b394dec398cbaa6ae9bf571bce19714a9a78e444158"
+  },
+  "decoder.cpp": {
+    "baseline_sha256": "377e137a54b8186ff00349d6010de137f292fbbf2aec0eb5df6cedbc9f7ef765",
+    "instrumented_sha256": "dc3f2ebdb78d5fec06ec6b16ad3fd2e6d6be213311c24d5649e6db0639e57423"
+  },
+  "v4l2_capture.cpp": {
+    "baseline_sha256": "dacebb19d6e2adcf320275e41a27193c41ba05da96bf446d095665df708e3dec",
+    "instrumented_sha256": "e444227f4e9aa9dd26ff0fe879673ee8c74b7c7e2a6a3966dacb5098ccbce78b"
+  }
+}

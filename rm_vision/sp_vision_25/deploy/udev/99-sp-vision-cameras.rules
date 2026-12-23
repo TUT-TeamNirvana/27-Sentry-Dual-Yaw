@@ -1,0 +1,12 @@
+# AUTO-GENERATED from configs/rk3588_sentry.yaml by deploy/udev/sync_camera_udev.py — DO NOT EDIT MANUALLY.
+# Edit usb_cameras.*.serial (or usb_port) in configs/rk3588_sentry.yaml, then run:
+#   ./deploy/udev/sync_camera_udev.py --install
+# Numbered USB cameras (clockwise from front-left: 1=左前, 2=右前, 3=右后, 4=左后).
+# Camera 1 (front_left, key=video0): serial JR01.
+SUBSYSTEM=="video4linux", ENV{ID_SERIAL_SHORT}=="JR01", ATTR{index}=="0", ENV{ID_V4L_CAPABILITIES}=="*:capture:*", SYMLINK+="camera1"
+# Camera 2 (front_right, key=video2): serial JR02.
+SUBSYSTEM=="video4linux", ENV{ID_SERIAL_SHORT}=="JR02", ATTR{index}=="0", ENV{ID_V4L_CAPABILITIES}=="*:capture:*", SYMLINK+="camera2"
+# Camera 3 (back_right, key=video4): serial JR03.
+SUBSYSTEM=="video4linux", ENV{ID_SERIAL_SHORT}=="JR03", ATTR{index}=="0", ENV{ID_V4L_CAPABILITIES}=="*:capture:*", SYMLINK+="camera3"
+# Camera 4 (back_left, key=video6): serial JR04.
+SUBSYSTEM=="video4linux", ENV{ID_SERIAL_SHORT}=="JR04", ATTR{index}=="0", ENV{ID_V4L_CAPABILITIES}=="*:capture:*", SYMLINK+="camera4"

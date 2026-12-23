@@ -1,0 +1,24 @@
+{
+  "connection": {
+    "usb_path": "3-1",
+    "speed_mbps": 480,
+    "serial": "041062620116",
+    "alias": "/dev/mindvision_camera",
+    "current_usb_node": "/dev/bus/usb/003/002"
+  },
+  "result": "failed before first image",
+  "sdk_get_success_count": 0,
+  "sdk_get_error": -12,
+  "sdk_get_duration_ms": 100.276885,
+  "fps": null,
+  "exit": {
+    "exit_code": -15,
+    "failure_reason": "official camera fault/reconnect observed",
+    "wall_seconds": 2.060095582000031,
+    "success": false
+  },
+  "new_kernel_messages": "",
+  "config_sha256": "b367bc03958c1460c3c9cc52c999d6a5d1efd3320de8364dc9af6d5fd5cdd0cb",
+  "binary_sha256": "79065d06a6b473fba5dd4cbd75730267abe2af5f0dee053570fdbe6ca4c660f8",
+  "scope": "same official Tongji code and camera settings; USB link changed externally from 5000 to 480 Mbps; stop on first fault, no retry pass claimed"
+}

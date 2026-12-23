@@ -1,0 +1,311 @@
+Q_pitch:
+- 3e6
+- 0
+Q_yaw:
+- 3e6
+- 0
+R_camera2gimbal:
+- 0.0
+- 0.0
+- 1.0
+- -1.0
+- 0.0
+- 0.0
+- 0.0
+- -1.0
+- 0.0
+R_gimbal2imubody:
+- 1
+- 0
+- 0
+- 0
+- 1
+- 0
+- 0
+- 0
+- 1
+R_pitch:
+- 1
+R_yaw:
+- 1
+auto_fire: true
+bullet_speed_canid: 257
+camera_matrix:
+- 1374.16812
+- 0.0
+- 976.27481
+- 0.0
+- 1378.71218
+- 594.6074
+- 0.0
+- 0.0
+- 1.0
+camera_name: daheng
+can_interface: can0
+com_baudrate: 921600
+com_port: /dev/pts/0
+comm_type: gimbal
+comming_angle: 55.0
+control_rate_hz: 200
+decision_speed: 7.0
+default_bullet_speed: 24.0
+distort_coeffs:
+- -0.07261
+- 0.063796
+- 0.001242
+- -0.000822
+- 0.0
+enable_main_auto_aim: true
+enable_omniperception: true
+enemy_color: red
+exposure_ms: 5.0
+fire_thresh: 0.0035
+first_tolerance: 3.0
+fov_h: 57.7
+fov_v: 56.7
+gain: 10.0
+grab_timeout_ms: 200
+high_speed_delay_time: 0.015
+image_height: 1300
+image_width: 1600
+judge_distance: 2.0
+leaving_angle: 20.0
+low_speed_delay_time: 0.015
+main_rm_detector:
+  armor:
+    max_angle: 35.0
+    max_large_center_distance: 5.5
+    max_small_center_distance: 3.2
+    min_large_center_distance: 3.2
+    min_light_ratio: 0.7
+    min_small_center_distance: 0.8
+  binary_thres: 80
+  classifier_threshold: 0.6
+  ignore_classes:
+  - negative
+  label_path: assets/rm_detector/label.txt
+  light:
+    max_angle: 40.0
+    max_ratio: 0.5
+    min_ratio: 0.05
+  model_path: assets/rm_detector/mlp.onnx
+  number_binary_thres: 0
+main_thread_cpu:
+- 4
+- 5
+- 6
+- 7
+max_pitch_acc: 80.0
+max_temp_lost_count: 26
+max_yaw_acc: 40.0
+min_detect_count: 3
+mode: 1
+new_fov_h: 27.0
+new_fov_v: 40.9
+omni_rm_detector:
+  armor:
+    max_angle: 35.0
+    max_large_center_distance: 5.5
+    max_small_center_distance: 3.2
+    min_large_center_distance: 3.2
+    min_light_ratio: 0.7
+    min_small_center_distance: 0.8
+  binary_thres: 60
+  classifier_threshold: 0.6
+  ignore_classes:
+  - negative
+  label_path: assets/rm_detector/label.txt
+  light:
+    max_angle: 40.0
+    max_ratio: 0.5
+    min_ratio: 0.05
+  model_path: assets/rm_detector/mlp.onnx
+  number_binary_thres: 0
+omniperception:
+  camera_keys:
+  - video0
+  - video2
+  - video4
+  - video6
+  cpu_cores:
+  - 0
+  - 1
+  - 2
+  - 3
+  opencv_num_threads: 4
+  poll_interval_ms: 10
+  queue_size: 10
+  read_timeout_ms: 100
+  search_hold_time: 0.5
+  search_max_age: 0.3
+  search_refresh_angle_deg: 60.0
+  switch_hold_time: 1.5
+outpost_max_temp_lost_count: 75
+pitch_offset: 0.0
+quaternion_canid: 256
+second_tolerance: 2.0
+send_canid: 255
+serial: NE0190040015
+serial_reconnect_timeout_s: 1
+t_camera2gimbal:
+- 0.13160669975045827
+- 0.06
+- 0.0326
+usb_cameras:
+  video0:
+    camera_matrix:
+    - 723.26538
+    - 0.0
+    - 813.57322
+    - 0.0
+    - 725.58578
+    - 641.40202
+    - 0.0
+    - 0.0
+    - 1.0
+    capture_backend: libuvc
+    decode_timeout_ms: 100
+    decoder_backend: mpp
+    distort_coeffs:
+    - -0.013245
+    - -0.013012
+    - -0.000842
+    - -0.00089
+    - 0.0
+    exposure: 20
+    fov_h: 95.77
+    fov_v: 83.71
+    fps: 10
+    frame_max_age: 0.2
+    gain: 50
+    gamma: 160
+    green_gain: 1.0
+    height: 1300
+    input_capacity: 8388608
+    mirrored: false
+    mount_pitch_deg: 0.0
+    mount_yaw_deg: 45.0
+    payload: 512
+    pool_size: 3
+    role: front_left
+    usb_port: fc880000.usb-1.2.1
+    white_balance_temp: 4600
+    width: 1600
+  video2:
+    camera_matrix:
+    - 723.26538
+    - 0.0
+    - 813.57322
+    - 0.0
+    - 725.58578
+    - 641.40202
+    - 0.0
+    - 0.0
+    - 1.0
+    capture_backend: libuvc
+    decode_timeout_ms: 100
+    decoder_backend: mpp
+    distort_coeffs:
+    - -0.013245
+    - -0.013012
+    - -0.000842
+    - -0.00089
+    - 0.0
+    exposure: 20
+    fov_h: 95.77
+    fov_v: 83.71
+    fps: 10
+    frame_max_age: 0.2
+    gain: 50
+    gamma: 160
+    green_gain: 1.0
+    height: 1300
+    input_capacity: 8388608
+    mirrored: false
+    mount_pitch_deg: 0.0
+    mount_yaw_deg: -45.0
+    payload: 512
+    pool_size: 3
+    role: front_right
+    usb_port: fc880000.usb-1.2.4
+    white_balance_temp: 4600
+    width: 1600
+  video4:
+    camera_matrix:
+    - 723.26538
+    - 0.0
+    - 813.57322
+    - 0.0
+    - 725.58578
+    - 641.40202
+    - 0.0
+    - 0.0
+    - 1.0
+    capture_backend: libuvc
+    decode_timeout_ms: 100
+    decoder_backend: mpp
+    distort_coeffs:
+    - -0.013245
+    - -0.013012
+    - -0.000842
+    - -0.00089
+    - 0.0
+    exposure: 20
+    fov_h: 95.77
+    fov_v: 83.71
+    fps: 10
+    frame_max_age: 0.2
+    gain: 50
+    gamma: 160
+    green_gain: 1.0
+    height: 1300
+    input_capacity: 8388608
+    mirrored: false
+    mount_pitch_deg: 0.0
+    mount_yaw_deg: -135.0
+    payload: 512
+    pool_size: 3
+    role: back_right
+    usb_port: fc880000.usb-1.2.3
+    white_balance_temp: 4600
+    width: 1600
+  video6:
+    camera_matrix:
+    - 723.26538
+    - 0.0
+    - 813.57322
+    - 0.0
+    - 725.58578
+    - 641.40202
+    - 0.0
+    - 0.0
+    - 1.0
+    capture_backend: libuvc
+    decode_timeout_ms: 100
+    decoder_backend: mpp
+    distort_coeffs:
+    - -0.013245
+    - -0.013012
+    - -0.000842
+    - -0.00089
+    - 0.0
+    exposure: 20
+    fov_h: 95.77
+    fov_v: 83.71
+    fps: 10
+    frame_max_age: 0.2
+    gain: 50
+    gamma: 160
+    green_gain: 1.0
+    height: 1300
+    input_capacity: 8388608
+    mirrored: false
+    mount_pitch_deg: 0.0
+    mount_yaw_deg: 135.0
+    payload: 512
+    pool_size: 3
+    role: back_left
+    usb_port: fc880000.usb-1.2.2
+    white_balance_temp: 4600
+    width: 1600
+yaw_offset: 0.0

@@ -1,0 +1,30 @@
+[
+  {
+    "command": [
+      "taskset",
+      "-c",
+      "4-7",
+      "build/camera-libuvc-linux/rgb_vs_rga_bench",
+      "rga",
+      "test_results/mpp_rgb_vs_rga/smoke_rga",
+      "test_results/rk3588_usb_mpp_2026-11-13/runs/mpp_B",
+      "1",
+      "2"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "taskset",
+      "-c",
+      "4-7",
+      "build/camera-libuvc-linux/rgb_vs_rga_bench",
+      "rgb",
+      "test_results/mpp_rgb_vs_rga/smoke_rgb",
+      "test_results/rk3588_usb_mpp_2026-11-13/runs/mpp_B",
+      "1",
+      "2"
+    ],
+    "exit_code": 0
+  }
+]

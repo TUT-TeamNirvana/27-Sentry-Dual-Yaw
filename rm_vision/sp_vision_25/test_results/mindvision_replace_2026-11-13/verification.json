@@ -1,0 +1,40 @@
+{
+  "exit": {
+    "exit_code": 0,
+    "failure_reason": null,
+    "wall_seconds": 136.2864307359996,
+    "success": true
+  },
+  "total_frames": 4098,
+  "formal_frames": 3783,
+  "formal_seconds": 120,
+  "BGR_FPS": 31.525,
+  "dimensions": [
+    1280,
+    1024
+  ],
+  "host_dequeue_to_consumer_ms": {
+    "mean": 1.8781013473433783,
+    "p95": 2.314404499999999,
+    "max": 951.014846
+  },
+  "SDK_call_counts": {
+    "get": 4098,
+    "process": 4098,
+    "release": 4098
+  },
+  "SDK_errors": 0,
+  "actual_sdk_paths": [
+    "/home/pi/Project/RoboMaster/rm_vision/sp_vision_25/io/mindvision/lib/arm64/libMVSDK.so"
+  ],
+  "bundled_libraries_and_headers_match_official_package": true,
+  "default_config_matches": true,
+  "new_kernel_messages": "",
+  "not_verified": [
+    "USB3.0 with replacement",
+    "30-minute stability",
+    "complete ROS/inference build",
+    "x86_64 hardware",
+    "IMU compilation: pre-existing missing usleep declaration"
+  ]
+}

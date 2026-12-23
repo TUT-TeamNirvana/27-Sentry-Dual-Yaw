@@ -1,0 +1,45 @@
+{
+  "checked_runs": [
+    "four_payload768_130s",
+    "four_payload512_130s"
+  ],
+  "formal_frames_per_port_per_run": 1200,
+  "expected_dimensions": [
+    1600,
+    1300
+  ],
+  "config_hashes_verified": true,
+  "original_config_unchanged": true,
+  "original_V4L2_still_ENOSPC": true,
+  "final_driver_bindings": [
+    {
+      "port": 1,
+      "drivers": [
+        "/sys/bus/usb/drivers/uvcvideo",
+        "/sys/bus/usb/drivers/uvcvideo"
+      ]
+    },
+    {
+      "port": 2,
+      "drivers": [
+        "/sys/bus/usb/drivers/uvcvideo",
+        "/sys/bus/usb/drivers/uvcvideo"
+      ]
+    },
+    {
+      "port": 3,
+      "drivers": [
+        "/sys/bus/usb/drivers/uvcvideo",
+        "/sys/bus/usb/drivers/uvcvideo"
+      ]
+    },
+    {
+      "port": 4,
+      "drivers": [
+        "/sys/bus/usb/drivers/uvcvideo",
+        "/sys/bus/usb/drivers/uvcvideo"
+      ]
+    }
+  ],
+  "scope": "short four-camera upload verification, not full performance/stability acceptance"
+}

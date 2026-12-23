@@ -1,0 +1,9 @@
+{
+  "serial": "041062620116",
+  "old_device_number": 3,
+  "new_device_number": 4,
+  "USB_speed_mbps": 5000,
+  "USB_disconnect_monotonic_s": 6571.993052,
+  "USB_reconnect_monotonic_s": 6578.776029,
+  "same_config_binary_sdk": true
+}

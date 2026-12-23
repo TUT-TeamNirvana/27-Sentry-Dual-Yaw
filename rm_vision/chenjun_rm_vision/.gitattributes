@@ -1,0 +1,4 @@
+# Unified patch context lines intentionally contain a single space.
+patches/*.patch -whitespace
+# Preserve formatting in the copied third-party snapshot; source hashes track its origin.
+third_party/usb_cam/** -whitespace

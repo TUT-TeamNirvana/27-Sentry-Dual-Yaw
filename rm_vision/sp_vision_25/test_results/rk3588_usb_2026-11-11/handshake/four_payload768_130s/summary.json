@@ -1,0 +1,193 @@
+{
+  "run": "four_payload768_130s",
+  "configuration": {
+    "capture_path": "experimental libuvc/libusb, not repository V4L2",
+    "requested_payload_bytes": 768,
+    "fps": 10,
+    "width": 1600,
+    "height": 1300,
+    "ports": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "validation": "software JPEG decoding of every delivered callback frame",
+    "timestamp_source": "host_callback CLOCK_MONOTONIC; excludes exposure and USB waiting",
+    "compression_controls": "unchanged",
+    "exposure": "unchanged",
+    "budget_enforcement": "endpoint alternate selection only; no B/4 JPEG byte-rate control"
+  },
+  "config_sha256": "a7b19a3df2460c96fe1478d460f3ed90176815231e6894673e8ae5aad6df86f3",
+  "warmup_s_excluded": 10,
+  "formal_duration_s": 120.0,
+  "ports": {
+    "1": {
+      "received_frames": 1200,
+      "complete_and_decoded_frames": 1200,
+      "fps": 10.0,
+      "jpeg_bytes": 135559240,
+      "MB_s": 1.1296603333333333,
+      "Mbit_s": 9.037282666666666,
+      "frame_bytes_mean": 112966.03333333334,
+      "frame_bytes_max": 113500,
+      "sequence_gap_events": 0,
+      "missing_callback_sequence_indices": 0,
+      "jpeg_validation_us": {
+        "count": 1200,
+        "mean": 30202.820833333335,
+        "p50": 29924.0,
+        "p95": 35774.85,
+        "max": 44704,
+        "min": 14302
+      },
+      "decoded_dimensions": [
+        [
+          1600,
+          1300
+        ]
+      ],
+      "invalid_frames": 0,
+      "byte_share": 0.3126943797681893
+    },
+    "2": {
+      "received_frames": 1200,
+      "complete_and_decoded_frames": 1200,
+      "fps": 10.0,
+      "jpeg_bytes": 86648676,
+      "MB_s": 0.7220723,
+      "Mbit_s": 5.7765784,
+      "frame_bytes_mean": 72207.23,
+      "frame_bytes_max": 72540,
+      "sequence_gap_events": 0,
+      "missing_callback_sequence_indices": 0,
+      "jpeg_validation_us": {
+        "count": 1200,
+        "mean": 27059.40166666667,
+        "p50": 27325.0,
+        "p95": 34385.65,
+        "max": 43774,
+        "min": 13422
+      },
+      "decoded_dimensions": [
+        [
+          1600,
+          1300
+        ]
+      ],
+      "invalid_frames": 0,
+      "byte_share": 0.1998724247757275
+    },
+    "3": {
+      "received_frames": 1200,
+      "complete_and_decoded_frames": 1200,
+      "fps": 10.0,
+      "jpeg_bytes": 109605012,
+      "MB_s": 0.9133751,
+      "Mbit_s": 7.3070008,
+      "frame_bytes_mean": 91337.51,
+      "frame_bytes_max": 91724,
+      "sequence_gap_events": 0,
+      "missing_callback_sequence_indices": 0,
+      "jpeg_validation_us": {
+        "count": 1200,
+        "mean": 32716.529166666667,
+        "p50": 35508.0,
+        "p95": 43791.4,
+        "max": 50323,
+        "min": 13646
+      },
+      "decoded_dimensions": [
+        [
+          1600,
+          1300
+        ]
+      ],
+      "invalid_frames": 0,
+      "byte_share": 0.2528257848511466
+    },
+    "4": {
+      "received_frames": 1200,
+      "complete_and_decoded_frames": 1200,
+      "fps": 10.0,
+      "jpeg_bytes": 101706984,
+      "MB_s": 0.8475581999999999,
+      "Mbit_s": 6.780465599999999,
+      "frame_bytes_mean": 84755.82,
+      "frame_bytes_max": 85636,
+      "sequence_gap_events": 0,
+      "missing_callback_sequence_indices": 0,
+      "jpeg_validation_us": {
+        "count": 1200,
+        "mean": 31180.878333333334,
+        "p50": 33378.5,
+        "p95": 40966.25,
+        "max": 48470,
+        "min": 13626
+      },
+      "decoded_dimensions": [
+        [
+          1600,
+          1300
+        ]
+      ],
+      "invalid_frames": 0,
+      "byte_share": 0.23460741060493664
+    }
+  },
+  "total_MB_s": 3.612665933333333,
+  "total_Mbit_s": 28.901327466666665,
+  "frame_rate_fairness_Jain": 1.0,
+  "byte_rate_fairness_Jain": 0.9739439758333198,
+  "resource_samples": 0,
+  "process_cpu_percent": null,
+  "rss_kib": null,
+  "per_core_load_percent": {},
+  "temperature_max_millic": null,
+  "frequency_khz": {},
+  "observed_alternates": {
+    "1": [],
+    "2": [],
+    "3": [],
+    "4": []
+  },
+  "exit": {
+    "exit_code": 0,
+    "elapsed_s": 134.31083491200002,
+    "end_wall": "2026-11-11T22:20:41.259046+08:00"
+  },
+  "counters": [
+    {
+      "port": "1",
+      "frames": "1309",
+      "valid": "1309",
+      "invalid": "0",
+      "start_result": "0",
+      "error": ""
+    },
+    {
+      "port": "2",
+      "frames": "1308",
+      "valid": "1308",
+      "invalid": "0",
+      "start_result": "0",
+      "error": ""
+    },
+    {
+      "port": "3",
+      "frames": "1308",
+      "valid": "1308",
+      "invalid": "0",
+      "start_result": "0",
+      "error": ""
+    },
+    {
+      "port": "4",
+      "frames": "1307",
+      "valid": "1307",
+      "invalid": "0",
+      "start_result": "0",
+      "error": ""
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "tasks": [
+    {
+      "command": "pwsh",
+      "type": "process",
+      "args": [
+        "-NoProfile",
+        "-File",
+        "${workspaceFolder}/tools/debug_chain.ps1",
+        "-Action",
+        "Build",
+        "-Preset",
+        "Debug"
+      ],
+      "label": "Build Debug",
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "group": "build"
+    },
+    {
+      "command": "pwsh",
+      "type": "process",
+      "args": [
+        "-NoProfile",
+        "-File",
+        "${workspaceFolder}/tools/debug_chain.ps1",
+        "-Action",
+        "Build",
+        "-Preset",
+        "Gimbal-Debug"
+      ],
+      "label": "Build Gimbal-Debug",
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "group": "build"
+    },
+    {
+      "problemMatcher": [],
+      "command": "pwsh",
+      "type": "process",
+      "args": [
+        "-NoProfile",
+        "-File",
+        "${workspaceFolder}/tools/debug_chain.ps1",
+        "-Action",
+        "Test"
+      ],
+      "label": "Test"
+    },
+    {
+      "problemMatcher": [],
+      "command": "pwsh",
+      "type": "process",
+      "args": [
+        "-NoProfile",
+        "-File",
+        "${workspaceFolder}/tools/debug_chain.ps1",
+        "-Action",
+        "Backup"
+      ],
+      "label": "Backup"
+    },
+    {
+      "problemMatcher": [],
+      "command": "pwsh",
+      "type": "process",
+      "args": [
+        "-NoProfile",
+        "-File",
+        "${workspaceFolder}/tools/debug_chain.ps1",
+        "-Action",
+        "FlashChassis",
+        "-ExpectedUid",
+        "${input:chassisUid}"
+      ],
+      "label": "FlashChassis"
+    },
+    {
+      "problemMatcher": [],
+      "command": "pwsh",
+      "type": "process",
+      "args": [
+        "-NoProfile",
+        "-File",
+        "${workspaceFolder}/tools/debug_chain.ps1",
+        "-Action",
+        "RTT"
+      ],
+      "label": "RTT"
+    },
+    {
+      "problemMatcher": [],
+      "command": "pwsh",
+      "type": "process",
+      "args": [
+        "-NoProfile",
+        "-File",
+        "${workspaceFolder}/tools/debug_chain.ps1",
+        "-Action",
+        "Viewer"
+      ],
+      "label": "Viewer"
+    },
+    {
+      "problemMatcher": [],
+      "command": "pwsh",
+      "type": "process",
+      "args": [
+        "-NoProfile",
+        "-File",
+        "${workspaceFolder}/tools/debug_chain.ps1",
+        "-Action",
+        "Capture",
+        "-Channel",
+        "0",
+        "-Seconds",
+        "10"
+      ],
+      "label": "Capture RTT channel 0"
+    },
+    {
+      "problemMatcher": [],
+      "command": "pwsh",
+      "type": "process",
+      "args": [
+        "-NoProfile",
+        "-File",
+        "${workspaceFolder}/tools/debug_chain.ps1",
+        "-Action",
+        "Capture",
+        "-Channel",
+        "1",
+        "-Seconds",
+        "10"
+      ],
+      "label": "Capture RTT channel 1"
+    }
+  ],
+  "version": "2.0.0",
+  "inputs": [
+    {
+      "description": "Confirm physically connected CHASSIS lower board, then enter MCU_UID from Backup (xxxxxxxx-xxxxxxxx-xxxxxxxx)",
+      "id": "chassisUid",
+      "type": "promptString",
+      "default": ""
+    }
+  ]
+}

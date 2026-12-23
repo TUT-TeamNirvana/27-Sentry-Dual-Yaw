@@ -1,0 +1,12 @@
+# 从工作区根目录启动；路径相对此工作目录解析。
+# 完整先验地图包保持不变，运行期间保存到独立目录。
+extends: nanopi_mapping.yaml
+prior_map:
+  enabled: true
+  directory: pcd/lab_20261208_02
+trajectory:
+  save_directory: pcd/lab_localization_runtime
+visualization:
+  enabled: true
+  publish_prior_map: true
+  publish_runtime_map: false

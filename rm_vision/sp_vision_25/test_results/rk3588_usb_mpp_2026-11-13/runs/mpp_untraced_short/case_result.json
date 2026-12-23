@@ -1,0 +1,43 @@
+{
+  "capture_exit": 0,
+  "restoration": [
+    {
+      "port": 1,
+      "command": [
+        "/home/pi/Project/RoboMaster/rm_vision/projects/sp_vision_25/build/camera-linux-test/uvc_probe",
+        "1",
+        "--attach-driver"
+      ],
+      "exit_code": 0
+    },
+    {
+      "port": 2,
+      "command": [
+        "/home/pi/Project/RoboMaster/rm_vision/projects/sp_vision_25/build/camera-linux-test/uvc_probe",
+        "2",
+        "--attach-driver"
+      ],
+      "exit_code": 0
+    },
+    {
+      "port": 3,
+      "command": [
+        "/home/pi/Project/RoboMaster/rm_vision/projects/sp_vision_25/build/camera-linux-test/uvc_probe",
+        "3",
+        "--attach-driver"
+      ],
+      "exit_code": 0
+    },
+    {
+      "port": 4,
+      "command": [
+        "/home/pi/Project/RoboMaster/rm_vision/projects/sp_vision_25/build/camera-linux-test/uvc_probe",
+        "4",
+        "--attach-driver"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "udevadm_settle_exit": 0,
+  "overall_exit": 0
+}

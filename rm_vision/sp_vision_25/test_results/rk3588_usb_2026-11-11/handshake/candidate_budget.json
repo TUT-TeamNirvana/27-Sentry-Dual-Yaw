@@ -1,0 +1,9 @@
+{
+  "basis_run": "four_payload768_130s",
+  "basis_MB_s": 3.612665933333333,
+  "initial_total_budget_MB_s": 2.8901327466666666,
+  "initial_total_budget_Mbit_s": 23.121061973333333,
+  "per_camera_budget_MB_s": 0.7225331866666667,
+  "status": "calculated_reference_only_not_enforced",
+  "scope": "current scene and 1600x1300 at 10 FPS; not maximum bus capacity"
+}

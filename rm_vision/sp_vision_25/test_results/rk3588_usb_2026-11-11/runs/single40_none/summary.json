@@ -1,0 +1,42 @@
+{
+  "run": "single40_none",
+  "parameters": {},
+  "warmup_s_excluded": 0,
+  "formal_duration_s": 5.0,
+  "all_requested_cameras_received": true,
+  "cameras": {
+    "cam0": {
+      "frames": 50,
+      "capture_fps": 10.0,
+      "jpeg_bytes": 5258312,
+      "MB_s": 1.0516623999999999,
+      "Mbit_s": 8.413299199999999,
+      "frame_bytes_mean": 105166.24,
+      "frame_bytes_max": 111172,
+      "sequence_gap_events": 1,
+      "sequence_missing_indices": 1,
+      "decode_fps": 0.0,
+      "consumer_fps": 0.0,
+      "decode_us": null,
+      "mpp_us": null,
+      "rga_us": null,
+      "consumer_age_us": null,
+      "v4l2_flags": [
+        "unrecorded"
+      ],
+      "timestamp_sources": [
+        "v4l2_monotonic"
+      ],
+      "byte_share": 1.0
+    }
+  },
+  "total_MB_s": 1.0516623999999999,
+  "resources": {
+    "process_cpu_percent": null,
+    "rss_kib": null,
+    "temperature_max_millic": null
+  },
+  "timing": {},
+  "counters": [],
+  "exit": null
+}

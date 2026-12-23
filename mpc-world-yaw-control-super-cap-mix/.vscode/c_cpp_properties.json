@@ -1,0 +1,23 @@
+{
+  "configurations": [
+    {
+      "intelliSenseMode": "gcc-arm",
+      "name": "STM32F407 ARM GCC",
+      "defines": [
+        "USE_HAL_DRIVER",
+        "STM32F407xx",
+        "ARM_MATH_CM4",
+        "__FPU_PRESENT=1U",
+        "ROBOT_BOARD_ROLE=0"
+      ],
+      "cppStandard": "c++14",
+      "cStandard": "c11",
+      "compileCommands": "${workspaceFolder}/build/Debug/compile_commands.json",
+      "compilerPath": "D:/Codex/toolchains/stm32/gcc/xpack-arm-none-eabi-gcc-13.3.1-1.1/bin/arm-none-eabi-gcc.exe",
+      "includePath": [
+        "${workspaceFolder}/**"
+      ]
+    }
+  ],
+  "version": 4
+}

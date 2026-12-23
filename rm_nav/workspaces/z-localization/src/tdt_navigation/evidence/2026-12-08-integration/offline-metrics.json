@@ -1,0 +1,10 @@
+{
+  "scope": "synthetic offline node run only; not a co-load/real-time guarantee",
+  "commands": 224,
+  "median_interval_ms": 19.989036,
+  "p95_interval_ms": 22.892613,
+  "p99_interval_ms": 30.120493,
+  "max_interval_ms": 31.83318,
+  "sequence_gaps": 0,
+  "model_goal_error_m": 0.01437911598356854
+}

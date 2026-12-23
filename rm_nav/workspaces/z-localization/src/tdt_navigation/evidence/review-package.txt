@@ -1,0 +1,2128 @@
+
+FILE src/tdt_navigation/CMakeLists.txt
+cmake_minimum_required(VERSION 3.16)
+project(tdt_navigation VERSION 0.1.0 LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_INSTALL_RPATH "$ORIGIN")
+set(CMAKE_INSTALL_RPATH_USE_LINK_PATH TRUE)
+find_package(ament_cmake REQUIRED)
+find_package(Eigen3 3.3 REQUIRED NO_MODULE)
+find_package(OpenCV REQUIRED COMPONENTS core imgproc imgcodecs)
+find_package(OsqpEigen 0.11 REQUIRED)
+find_package(yaml-cpp REQUIRED)
+find_package(nav_msgs REQUIRED)
+find_package(localization_interfaces REQUIRED)
+set(TDT_NAV_KIT_SOURCE_DIR "" CACHE PATH "Unmodified tdt-nav-kit b85e90d checkout")
+if(NOT EXISTS "${TDT_NAV_KIT_SOURCE_DIR}/src/YAstar/yastar.cpp")
+  message(FATAL_ERROR "Set TDT_NAV_KIT_SOURCE_DIR to the pinned b85e90d checkout")
+endif()
+execute_process(COMMAND git -C "${TDT_NAV_KIT_SOURCE_DIR}" rev-parse HEAD
+  OUTPUT_VARIABLE TDT_SHA OUTPUT_STRIP_TRAILING_WHITESPACE RESULT_VARIABLE TDT_GIT_RESULT)
+if(NOT TDT_GIT_RESULT EQUAL 0 OR NOT TDT_SHA STREQUAL "b85e90df6dda5dba9345fde92122e0e5337b8b24")
+  message(FATAL_ERROR "tdt-nav-kit must be pinned to b85e90df6dda5dba9345fde92122e0e5337b8b24")
+endif()
+execute_process(COMMAND git -C "${TDT_NAV_KIT_SOURCE_DIR}" diff --exit-code HEAD -- src
+  OUTPUT_QUIET RESULT_VARIABLE TDT_DIRTY)
+if(NOT TDT_DIRTY EQUAL 0)
+  message(FATAL_ERROR "T-DT algorithm sources have local modifications")
+endif()
+add_library(tdt_nav_algorithms SHARED
+  ${TDT_NAV_KIT_SOURCE_DIR}/src/YAstar/yastar.cpp
+  ${TDT_NAV_KIT_SOURCE_DIR}/src/YAstar/kinodynamicAstar.cpp
+  ${TDT_NAV_KIT_SOURCE_DIR}/src/MinimumSnapOsqp/minimumSnap.cpp
+  ${TDT_NAV_KIT_SOURCE_DIR}/src/MinimumSnapOsqp/sfcSquare.cpp)
+add_library(tdt_navigation::tdt_nav_algorithms ALIAS tdt_nav_algorithms)
+target_include_directories(tdt_nav_algorithms PUBLIC
+  $<BUILD_INTERFACE:${TDT_NAV_KIT_SOURCE_DIR}/src/YAstar>
+  $<BUILD_INTERFACE:${TDT_NAV_KIT_SOURCE_DIR}/src/MinimumSnapOsqp>
+  $<INSTALL_INTERFACE:include/tdt_navigation/upstream> ${OpenCV_INCLUDE_DIRS})
+target_link_libraries(tdt_nav_algorithms PUBLIC Eigen3::Eigen OsqpEigen::OsqpEigen ${OpenCV_LIBS})
+add_library(tdt_navigation_core SHARED src/core/reference_point.cpp src/core/grid_map.cpp src/core/obstacles.cpp src/core/planner.cpp src/core/tracker.cpp src/core/supervisor.cpp)
+target_include_directories(tdt_navigation_core PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include> $<INSTALL_INTERFACE:include>)
+target_link_libraries(tdt_navigation_core PUBLIC Eigen3::Eigen PRIVATE tdt_nav_algorithms)
+add_executable(algorithm_benchmark tools/algorithm_benchmark.cpp)
+target_link_libraries(algorithm_benchmark PRIVATE tdt_nav_algorithms)
+install(TARGETS algorithm_benchmark RUNTIME DESTINATION lib/${PROJECT_NAME})
+install(DIRECTORY include/ DESTINATION include)
+install(TARGETS tdt_navigation_core EXPORT tdt_navigationTargets LIBRARY DESTINATION lib ARCHIVE DESTINATION lib)
+add_library(tdt_navigation_inputs SHARED src/io/ros_inputs.cpp)
+target_include_directories(tdt_navigation_inputs PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include> $<INSTALL_INTERFACE:include>)
+target_link_libraries(tdt_navigation_inputs PUBLIC tdt_navigation_core)
+ament_target_dependencies(tdt_navigation_inputs PUBLIC nav_msgs localization_interfaces)
+install(TARGETS tdt_navigation_inputs EXPORT tdt_navigationTargets LIBRARY DESTINATION lib)
+install(TARGETS tdt_nav_algorithms EXPORT tdt_navigationTargets
+  LIBRARY DESTINATION lib ARCHIVE DESTINATION lib RUNTIME DESTINATION bin)
+install(DIRECTORY ${TDT_NAV_KIT_SOURCE_DIR}/src/YAstar/ ${TDT_NAV_KIT_SOURCE_DIR}/src/MinimumSnapOsqp/
+  DESTINATION include/tdt_navigation/upstream FILES_MATCHING PATTERN "*.hpp")
+install(FILES ${TDT_NAV_KIT_SOURCE_DIR}/LICENCE DESTINATION share/${PROJECT_NAME}/licenses RENAME tdt-nav-kit-LICENCE)
+if(BUILD_TESTING)
+  find_package(ament_cmake_gtest REQUIRED)
+  ament_add_gtest(algorithms_test test/algorithms_test.cpp)
+  target_link_libraries(algorithms_test tdt_nav_algorithms)
+  ament_add_gtest(reference_point_test test/reference_point_test.cpp)
+  target_link_libraries(reference_point_test tdt_navigation_core)
+  ament_add_gtest(grid_map_test test/grid_map_test.cpp)
+  target_link_libraries(grid_map_test tdt_navigation_core)
+  ament_add_gtest(obstacles_test test/obstacles_test.cpp)
+  target_link_libraries(obstacles_test tdt_navigation_core)
+  ament_add_gtest(planner_test test/planner_test.cpp)
+  target_link_libraries(planner_test tdt_navigation_core)
+  ament_add_gtest(tracker_test test/tracker_test.cpp)
+  target_link_libraries(tracker_test tdt_navigation_core)
+  ament_add_gtest(supervisor_test test/supervisor_test.cpp)
+  target_link_libraries(supervisor_test tdt_navigation_core)
+  ament_add_gtest(ros_inputs_test test/ros_inputs_test.cpp)
+  target_link_libraries(ros_inputs_test tdt_navigation_inputs)
+  find_package(ament_cmake_pytest REQUIRED)
+  ament_add_pytest_test(site_config_test test/test_site_config.py)
+endif()
+install(PROGRAMS tools/check_bag.py tools/site_config.py DESTINATION lib/${PROJECT_NAME})
+install(DIRECTORY config docs DESTINATION share/${PROJECT_NAME})
+ament_export_targets(tdt_navigationTargets HAS_LIBRARY_TARGET NAMESPACE tdt_navigation::)
+ament_export_dependencies(Eigen3 OpenCV OsqpEigen nav_msgs localization_interfaces)
+ament_package()
+
+FILE src/tdt_navigation/README.md
+# T-DT navigation integration — software stage
+
+This package contains an independently linkable T-DT algorithm target, reference-point compensation, map conversion/inflation, persistent odom-frame obstacle evidence, strict T-DT planning, geometric tracking, supervisor logic, and ROS message association functions. It is **not a deployed navigation node**. It does not send commands to the SP25 serial port. `navigation.launch.py`, runtime worker scheduling and the approved firmware bridge are not implemented yet. Do not claim Tasks 0–9 or ≤10 cm vehicle accuracy are complete.
+
+Upstream: Z-Localization `76e126328b670adc92981d9b4900cc059a6f2343`; T-DT `b85e90df6dda5dba9345fde92122e0e5337b8b24`. The original T-DT checkout at `rm_nav/tdt-nav-kit` remains on the previously referenced `814d5ce`. A separate unmodified worktree at `rm_nav/third_party/tdt-nav-kit-b85e90d` supplies this package. CMake rejects a different SHA or modified algorithm sources. Its MIT license is installed alongside the exported headers; sources are linked from the checkout, not forked.
+
+## Build and test on this checkout
+
+Dependencies OSQP 1.0.0, QDLDL 0.1.8 and OsqpEigen 0.11.0 have been installed into `rm_nav/third_party/navigation-deps`, with no system dependency replacement. Reproducible dependency commands are in [build-dependencies.sh](tools/build-dependencies.sh).
+
+```bash
+cd ~/Project/RoboMaster/rm_nav/workspaces/z-localization
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+colcon build --packages-select tdt_navigation --parallel-workers 1 \
+  --cmake-args -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON \
+  -DTDT_NAV_KIT_SOURCE_DIR="$PWD/../../third_party/tdt-nav-kit-b85e90d" \
+  -DCMAKE_PREFIX_PATH="$PWD/../../third_party/navigation-deps"
+source install/setup.bash
+colcon test --packages-select tdt_navigation --event-handlers console_direct+
+colcon test-result --test-result-base build/tdt_navigation --verbose
+```
+
+The exported targets are `tdt_navigation::tdt_nav_algorithms`, `tdt_navigation::tdt_navigation_core` and `tdt_navigation::tdt_navigation_inputs`. [test/consumer](test/consumer) verifies linking and execution against the installed package, outside its source tree. The algorithm worker must exclusively own T-DT instances; the pure library makes no threads or serial connections. Its internal locks are never shared with a future control loop.
+
+## Configuration and evidence
+
+`config/site.yaml` is the deployment record. SP25, coaxial axes, 0.35 m swept radius and 4 m/s² braking are user-supplied, not measured by this agent. Unknown calibration, map, timing and error-budget fields are null. Audit them with:
+
+```bash
+python3 src/tdt_navigation/tools/site_config.py src/tdt_navigation/config/site.yaml
+```
+
+Exit 2 lists missing/invalid evidence. The audit never starts a robot. Navigation tuning suggestions are in `config/navigation.yaml`; pure C++ APIs have no deployment-file loader and require explicit limits. These suggestions have not been tuned on a moving chassis.
+
+Map metadata accepted by the offline loader:
+
+```yaml
+image: field.pgm
+resolution: 0.1
+origin: [0.0, 0.0, 0.0]
+already_inflated: false
+image_sha256: <the actual SHA256 of the image file>
+```
+
+The image must be single-channel uint8, 0=blocked / 255=confirmed free. Unknown areas must be blocked before export; arbitrary gray or color images are rejected. Image rows are flipped exactly once. ROS OccupancyGrid is converted separately: only 0 is free; 100/-1 are blocked. Rotated origins are rejected. The schema example is not a venue map. Actual anchors, map/3D alignment and startup pose remain missing.
+
+The backend still requires a measured rigid gimbal-axis body configuration. `R_gimbal_imu` maps IMU to the gimbal reference frame. `imu_to_axis_imu` points from IMU origin to the Yaw axis in IMU coordinates. They are not the separate LiDAR→IMU extrinsics. The pure ROS adapter associates exact stamped backend state, map odometry and frontend prediction with the current frontend instance/epoch; a latched NORMAL alone is rejected. Runtime TF/cloud synchronization and automatic global-correction frame revision are still unimplemented.
+
+Obstacle occupancy is retained in bounded odom-frame evidence and reprojected after a correction. Unobserved or occluded obstacles are never cleared by TTL. This stage has synthetic tests only: free-ray coverage, self filtering, minimum obstacle height and worst-case processing time still require hardware evidence before motion. No sensor visibility guarantee is inferred from an empty frame.
+
+Plans require YAstar plus OSQPCorridor with strict collision checking and an independent continuous segment audit. YAstar's start-only failure sentinel is rejected. Optimization failure is rejected even with nonempty points. Outputs are geometric paths: no invented index×dt timing. Map-only revisions can be recertified; session/frame/goal mismatches fail. `setTL` is a soft outer budget, not a hard interruption of OSQP; the observed OsqpEigen PROFILING warning is retained in benchmark logs. A future worker must discard overdue completion without delaying control.
+
+Tracker tests use a deterministic synthetic bounded-motion model. They establish no real odometry precision, terrain handling, wheel slip, static-IMU calibration or MCU braking performance. Real arrival must still be measured externally at B.
+
+## Bags and remaining stages
+
+[docs/bag-and-acceptance.md](docs/bag-and-acceptance.md) gives record/replay instructions, evidence limits and pending gates. [docs/bridge-gap.md](docs/bridge-gap.md) identifies the existing SP25 protocol gap and a concrete logical payload for approval. No navigation launch command is provided until its ROS runtime and approved bridge exist; do not attempt to launch a nonexistent `navigation_node`.
+
+Read [evidence/progress.md](evidence/progress.md) and [evidence/validation.md](evidence/validation.md) for actual per-stage results. Tests/benchmarks do not replace bag, bench, thermal, vision co-load or field acceptance.
+
+FILE src/tdt_navigation/config/bag_qos.yaml
+/livox/lidar:
+  reliability: best_effort
+  durability: volatile
+  history: keep_last
+  depth: 20
+/livox/imu:
+  reliability: best_effort
+  durability: volatile
+  history: keep_last
+  depth: 200
+/tf_static:
+  reliability: reliable
+  durability: transient_local
+  history: keep_last
+  depth: 1
+
+FILE src/tdt_navigation/config/navigation.yaml
+# Algorithm starting values, not measured acceptance. CLI must override this
+# one source, rather than introducing a second set of production defaults.
+planner:
+  max_speed_mps: 1.0
+  max_acceleration_mps2: 1.0
+  budget_s: 0.5
+  corridor_range_m: 1.0
+  collision_iterations: 8
+  sample_dt_s: 0.05
+  simplify_m: 0.05
+  replan_period_s: 0.5
+tracker:
+  control_period_s: 0.02
+  lookahead_m: 0.30
+  position_gain: 2.0
+  arrival_position_m: 0.03
+  arrival_translation_speed_mps: 0.05
+  arrival_settled_s: 0.5
+freshness:
+  pose_s: 0.05
+  corrected_cloud_s: 0.20
+  bridge_s: 0.10
+obstacles:
+  detection_range_m: 3.0
+  evidence_resolution_m: 0.10
+  max_evidence_cells: 20000
+
+FILE src/tdt_navigation/config/site.yaml
+# Deployment record. null is unknown and must fail motion preflight.
+# Values below are user-supplied on 2026-12-08, not agent hardware measurements.
+schema_version: 1
+vision: sp_vision_25
+frames: {map: map, odom: odom, imu: imu, rigid_reference: gimbal_axis}
+calibration:
+  # R_gimbal_imu = Rz(yaw) Ry(pitch) Rx(roll), degrees.
+  rpy_gimbal_from_imu_deg: null
+  # Vector IMU origin -> Yaw axis, expressed in IMU coordinates, metres.
+  imu_to_axis_imu_m: null
+  # User confirms Yaw axis and chassis control center are coaxial.
+  axis_to_base_chassis_m: [0.0, 0.0, 0.0]
+  swept_radius_m: 0.35
+  braking_lower_bound_mps2: 4.0
+  uncertainty_margin_m: null
+  ground_z_map_m: null
+  obstacle_min_height_m: null
+  obstacle_max_height_m: null
+  self_filter_radius_m: null
+map:
+  metadata_file: null
+  # Three measured, non-collinear map<->venue anchors must accompany the map.
+  anchors: null
+startup:
+  axis_position_map_m: null
+  gimbal_yaw_map_deg: null
+  initial_gimbal_angle_source: null
+prior_map:
+  directory: null
+timing:
+  host_lidar_time_verified: false
+  mcu_clock_mapping: null
+error_budget_m:
+  localization: null
+  startup_anchor: null
+  external_measurement: null
+bridge:
+  # Current SP25 37-byte command has no navigation velocity/epoch/expiry fields.
+  protocol_approved: false
+  firmware_navigation_contract: null
+vision_budget:
+  baseline_report: null
+  accepted_limits: null
+
+FILE src/tdt_navigation/docs/2026-12-08-tdt-navigation-design.md
+# T-DT 无 UWB 哨兵定位与导航设计说明
+
+日期：2026-12-08。状态：已确认需求的设计草案，待评审；未实施、未作 RK3588 实机验收。
+
+## 1. 结论与适用范围
+
+采用东北大学 Z-Localization 负责激光惯性定位，采用 tdt-nav-kit 负责路径搜索与轨迹优化；补齐地图、轨迹跟踪、ROS 2 调度与电控接口。不同地图模式共用一条启动命令和同一组对外接口。保留 T-DT 核心算法，不引入 COD 导航或 Nav2 规划器替代它们。
+
+二维通行底图始终存在；可选的是三维先验定位地图。无三维图不等于没有规划地图，也不要求机器人先探索完整场地。三维地图制作、点云清理与地图包构建离线完成。
+
+这是设计与实施规划，不是可以仅换地图、关闭 UWB 即刻部署的配置教程。当前环境无法访问 `/Users/gaoyuheng/Project/z-localization`，所以不能确认本地分支、固件协议、自瞄版本及已有适配代码。后续首先调查这些事实，避免重复建设。
+
+## 2. 用户已确认的要求
+
+| 编号 | 要求 |
+|---|---|
+| R1 | 使用 T-DT 定位、搜索和轨迹优化算法；允许补齐工程适配层 |
+| R2 | 不使用 UWB，不以其他绝对位置设备作为未说明的依赖 |
+| R3 | 二维通行地图必备；三维先验定位地图可选；同一命令启动 |
+| R4 | 运行于现有 RK3588，与自瞄共存，优先保持现有自瞄性能 |
+| R5 | 场地按用户给出的约 12×8 m 设计；很多地形因机械能力确定禁行 |
+| R6 | 地图语义为可通行/不可通行；可用虚拟图制作或点云转换，来源尚不限定 |
+| R7 | 开局位置和朝向可确定；实际摆放误差须测量，不采用此前口头建议作为官方容差 |
+| R8 | MID-360 使用内置 IMU，随云台 Yaw 转动，不随 Pitch |
+| R9 | 上位机下发地图坐标系 vx、vy；电控负责到底盘方向的速度转换 |
+| R10 | 支持底盘小陀螺期间的定位、规划和移动 |
+| R11 | 接收外部目标；临时障碍挡路时绕行，无路时停车等待并继续尝试 |
+| R12 | 首版最大平移速度暂定 1 m/s；正常到达并停稳后目标位置误差 ≤0.10 m |
+| R13 | 验收覆盖有/无三维先验图及小陀螺；后续通过 bag 重建三维地图 |
+| R14 | 不包含占点、巡逻、补血等比赛决策，不改造自瞄算法 |
+
+R12 是待证明的整系统要求，不能把定位器自报误差或控制器内部目标距离当作真实精度。无先验图的整局漂移若超过预算，仍为未达标，不通过放宽指标或仅展示有图结果解决。
+
+## 3. 方案选择及边界
+
+已选择：T-DT 完整定位能力 + T-DT 搜索/优化 + 必要工程适配。未选 COD/Nav2 导航；仅定位加最终目标位置闭环不足以满足动态绕障，亦不作为正式交付。
+
+正式规划管线首选 YAstar → 路径化简 → MinimumSnap OSQPCorridor → 轨迹几何跟踪。Kinodynamic Astar 是同属 T-DT 的候选优化方案，在基准测试显示普通搜索的运动衔接不足时评估；不把两个搜索器同时高频执行，也不把 Kinodynamic Astar 和 MinimumSnap 的时间参数生硬拼接。阶段性空地控制试验可验证跟踪器，但不代表完整导航交付。
+
+“全部使用 T-DT”指保留上述算法来源，不意味着现有开源库已经包含地图驱动、固件协议或完整控制节点。需要改变算法行为、已有接口/头文件时另行说明影响并获得确认，不顺手修改自瞄或主入口。
+
+## 4. 当前公开源码依据
+
+本次核对固定于：
+
+- Z-Localization：`76e126328b670adc92981d9b4900cc059a6f2343`。
+- tdt-nav-kit：`b85e90df6dda5dba9345fde92122e0e5337b8b24`。
+
+| 事实 | 直接依据 |
+|---|---|
+| 规划仓库是二维算法组件，现有入口是示例程序 | [README](https://github.com/T-DT-Algorithm-2026/tdt-nav-kit/blob/b85e90df6dda5dba9345fde92122e0e5337b8b24/README.md)、[CMakeLists](https://github.com/T-DT-Algorithm-2026/tdt-nav-kit/blob/b85e90df6dda5dba9345fde92122e0e5337b8b24/CMakeLists.txt) |
+| 动力学状态为 x,y,vx,vy，不自动旋转到底盘方向 | [kinodynamicAstar.hpp](https://github.com/T-DT-Algorithm-2026/tdt-nav-kit/blob/b85e90df6dda5dba9345fde92122e0e5337b8b24/src/YAstar/kinodynamicAstar.hpp) |
+| 图像接口 0 为障碍；OccupancyGrid 重载另有取值语义 | [yastar.cpp](https://github.com/T-DT-Algorithm-2026/tdt-nav-kit/blob/b85e90df6dda5dba9345fde92122e0e5337b8b24/src/YAstar/yastar.cpp) |
+| MinimumSnap 输出点列、success/failure，未公开每点速度与时间数组；严格碰撞默认关闭 | [minimumSnap.hpp](https://github.com/T-DT-Algorithm-2026/tdt-nav-kit/blob/b85e90df6dda5dba9345fde92122e0e5337b8b24/src/MinimumSnapOsqp/minimumSnap.hpp) |
+| 最大速度/加速度设置用于时间分配，不证明连续轨迹处处满足底盘限制；迭代超时并非硬实时截止 | [minimumSnap.cpp](https://github.com/T-DT-Algorithm-2026/tdt-nav-kit/blob/b85e90df6dda5dba9345fde92122e0e5337b8b24/src/MinimumSnapOsqp/minimumSnap.cpp) |
+| 原生后端 body 外参是固定刚体关系 | [body.cpp](https://github.com/mozihe/z-localization/blob/76e126328b670adc92981d9b4900cc059a6f2343/src/backend/src/body.cpp) |
+| 原生定位里程计 pose 在 map、twist 在传感器系；状态有可信标志、代次与版本 | [后端接口](https://github.com/mozihe/z-localization/blob/76e126328b670adc92981d9b4900cc059a6f2343/src/backend/README.md) |
+| 无先验、无 UWB 时可从启动位姿开始；pure_odometry 原点受回环开关约束 | [localization.cpp](https://github.com/mozihe/z-localization/blob/76e126328b670adc92981d9b4900cc059a6f2343/src/backend/src/localization.cpp)、[config.cpp](https://github.com/mozihe/z-localization/blob/76e126328b670adc92981d9b4900cc059a6f2343/src/backend/src/config.cpp) |
+
+以上是远端静态证据，不能替代本地构建、回放和硬件证据。执行前固定目标设备实际依赖版本，并核对是否需要合并本地已有改动。
+
+## 5. 输入、输出与启动依赖
+
+1. 输入：MID-360 点云/IMU、二维地图、已标定开局位姿、外部目标，以及底盘转换所需姿态信息。
+2. 定位：ZLIO → T-DT 后端，提供传感器位姿、速度、可信状态和代次。
+3. 适配：转换到明确的控制参考点，构建实时障碍图，保留统一 map 坐标。
+4. 规划：同一障碍快照 → T-DT 搜索 → T-DT 优化 → 碰撞复核。
+5. 跟踪：沿轨迹推进参考点 → 地图系速度 → 限速/制动保护。
+6. 输出：地图系 vx、vy 经已有串口出口送电控；电控完成车体系转换与电机控制。
+7. 启动：配置检查 → 驱动 → 定位 → 地图与适配 → 规划/跟踪就绪 → 放行外部目标。
+8. 故障：任何关键输入不可信、陈旧、越界或不同代次时关闭运动放行，禁止默认零外参启动。
+
+```mermaid
+flowchart TD
+  L[MID-360 点云与 IMU] --> F[T-DT ZLIO]
+  F --> B[T-DT 后端]
+  P[可选三维先验图] --> B
+  B --> A[参考点与时间适配]
+  F --> O[去畸变点云障碍处理]
+  A --> O
+  M[必备二维通行地图] --> C[统一障碍快照]
+  O --> C
+  G[外部目标] --> S[T-DT 搜索与轨迹优化]
+  C --> S
+  A --> S
+  S --> V[复核与轨迹跟踪]
+  A --> V
+  V --> E[现有串口出口：地图 vx vy]
+  E --> MCU[电控坐标转换与底盘控制]
+```
+
+## 6. 坐标、旋转雷达与控制参考点
+
+### 6.1 坐标约定
+
+统一 `map`：米、右手系、X/Y 沿已核对的场地轴、Z 向上。二维地图图像行方向不能泄漏到控制接口；所有输入先转换到 map。红蓝方只用经过审核的坐标变换，不偷偷镜像速度。
+
+保留 T-DT 原生 `map → odom → imu` 关系；同一条 TF 边只能有一个发布者。局部去畸变点云必须用对应观测时刻的位姿变换，不能用最新姿态代替。定位的传感器系 twist 要先旋转为 map 系，再做参考点杠杆臂补偿。
+
+### 6.2 雷达跟随云台时的事实检查门槛
+
+T-DT 的固定 sensor/body 外参只能描述一个与雷达刚性相连的参考系，不能把独立小陀螺的底盘 `base_link` 硬绑定到雷达。原生 `~/localization_pose` 不应未经核对就解释为真实底盘中心位姿。
+
+执行阶段必须测量：IMU 到云台 Yaw 转轴的偏移；转轴到底盘控制中心 B 的偏移；云台相对底盘的角度、角速度和时间来源；底盘最大自旋速度、制动能力。前端建模还需核对其 IMU 饱和、时钟、机械振动与安装刚性。
+
+- 转轴与 B 重合（在分配的定位误差预算内）时，可用与云台刚性相连的转轴点位置作为 B，不需要电控回传全局位姿。
+- 两者不重合时，上位机只为位置/障碍几何使用带时间的相对角度反馈，计算 B 位姿与线速度；地图系速度到车体系的转换仍由电控完成。相对角反馈不是电控回传全局位姿，也不是新增定位算法。
+- 没有可用相对角反馈时，必须先证实转轴与 B 重合，或另行确认改变控制参考点并扩大碰撞轮廓。不得默认为偏移为零，也不得偷偷把 ≤10 cm 的验收点改成雷达位置。
+
+以上事实未确认，允许继续离线算法与回放工作，不放行实车自动运动。若需新增固件反馈字段或更改既有接口，在实施前展示具体字段与影响范围并确认。
+
+### 6.3 小陀螺碰撞轮廓
+
+首版使用围绕 B 的保守圆形扫掠包络，包含底盘、外伸部件及云台运动覆盖范围；半径现场测量。这样规划平移路径时不必让小陀螺追随路径朝向。下发平移速度，不用导航接管现有小陀螺角速度；到达只要求平移停稳，不把正常自旋误判为未到达。必要时制动/失联是否关闭自旋遵循已有急停契约并实测，不擅自改变电控模式。
+
+## 7. 地图与无 UWB 定位模式
+
+### 7.1 二维地图
+
+设计起点为 0.10 m/格、120×80 格；这是方案建议，不是已验收精度。地图尺寸来自实际元数据，禁止硬编码为 12×8 m。狭窄通道若离散误差过大，离线改为 0.05 m/格（240×160）；10 cm 停车精度不通过要求目标恰好落在格子中心实现，搜索连接与跟踪保留连续坐标。
+
+保存原始障碍底图、分辨率、原点、朝向、坐标锚点、文件哈希和是否已膨胀。来源可为按尺寸标注的虚拟图，或清理后的点云高度筛选结果。实际禁行区域与场地边界必须人工核对。点云无回波不等于自由空间；二值交付图中，未经确认的区域按不可通行处理。
+
+统一适配器内部使用 0=障碍、255=自由。ROS OccupancyGrid 的 0=自由、100=占用、-1=未知必须显式转码，不能混用 tdt-nav-kit 两个 setMap 重载的语义。Y 轴翻转只发生在图像 I/O 边界。
+
+物理障碍依据扫掠半径、定位/跟踪不确定度及制动需求生成唯一一份硬碰撞地图；避免在输入图和算法中重复膨胀。软代价场用于选更远离障碍的路线，不替代硬禁行区。
+
+### 7.2 三维先验可选、同一启动命令
+
+拟议统一入口：`ros2 launch tdt_navigation navigation.launch.py`。这是后续集成包接口，不是现有 T-DT 命令。
+
+- 三维地图路径未配置：关闭 prior_map，关闭 UWB，用已测量开局锚点启动；运行地图/回环按性能验证决定配置，但不默认丢掉完整定位能力。
+- 路径已配置且地图包有效：开启 prior_map，关闭 UWB，以开局位姿作为初始提示，经几何匹配验证后放行。
+- 路径已配置但损坏/坐标不一致：Fail-Fast，不悄悄降级；运行时先验匹配失败也不自动改成纯里程计继续行驶。
+- 无图场景用 startup_hint 建立坐标锚点，不依赖在回环开启时会被清零的 pure_odometry 原点配置。提示中的 body 必须是上一节定义的刚性参考系，不能混用真实底盘 frame。
+- 开局固定底盘不代表云台朝向固定；启动前需已知云台相对角或执行现有回零动作，才能设置正确的雷达/刚性参考系初始朝向。
+
+无先验图的回环能约束相对漂移，但不能自动消除初始场地锚点误差。无绝对来源的严重失位不保证自动恢复，保持停车状态直到有效定位恢复或在确定位置重新初始化。
+
+## 8. 实时障碍、规划与跟踪
+
+### 8.1 实时障碍层
+
+首选复用 `/frontend/frame` 的去畸变点云及同步位姿，避免重做一份 LIO。若密度不足以检测规定障碍，先调整必要的导出分辨率并测开销，再评估原始点云路径，不从显示用累计点云中识别车辆。
+
+按相对地面高度筛选与整车碰撞相关点；去掉自身回波。临时层和永久底图分离。使用有观测证据的空闲射线/当前可见区清除临时障碍；不得只因短期无回波或 TTL 到期就把遮挡区判为自由。TTL 只服务陈旧数据管理，数据断流须停车。遮挡持续时保留或标记保守不可通行，防止残影和漏障之间任意切换。
+
+更新时生成不可变的 `MapSnapshot`：版本、时间、坐标代次、元数据及合并后的硬碰撞栅格。搜索、化简和 MinimumSnap 的 SFC 地图使用同一快照；发布前额外在最新快照复核。观测时间每帧刷新，map_revision 仅在硬障碍内容或元数据变化时递增，不能每收到一帧就让规划失效。
+
+结果的目标版本、定位代次、全局不连续修正代次必须严格匹配；仅地图内容版本变新时，不无条件丢弃结果，而是在最新快照重新检查整条路径及最新 B 状态的连接，检查通过后重新认证为当前地图版本。新障碍进入执行路径或制动范围立即制动/重规划，不能等下次限频规划。复核与放行使用同一当前快照；更新竞态时短路重检，不阻塞控制循环。这样 10 Hz 观测不会使 2 Hz 规划永久饥饿。
+
+### 8.2 保留 T-DT 搜索与优化
+
+YAstar 寻路失败、目标越界/位于禁行区时不执行直线兜底。MinimumSnap 显式选择 OSQPCorridor、启用 `setStrictCollision(true)`，只接受 `success=true`、非空且有限的结果；即使失败返回非空点列也拒绝。安全走廊须使用当前合并障碍图，不能只包含静态底图。
+
+当前 MinimumSnap 公开 API 不暴露逐点时间/速度，且内部迭代可能插点、改变分段时间。首版将其输出作为平滑几何路径进行弧长跟踪，末端速度要求为零；不使用错误的 `index×dt` 作为真实时刻，不从未公开系数推造速度。若后续需要原始多项式导数，作为单独、需批准的接口扩展。
+
+路径段碰撞检查的空间采样间隔不大于半格，并检查点间线段；控制器沿路径限速和制动，不能只靠求解器 setMaxSpeed 保证 1 m/s。运动学参数通过实车标定。
+
+### 8.3 跟踪与重新规划
+
+新增的是必要轨迹执行控制层，不替换 T-DT 搜索/优化。首版采用沿弧长推进的前视参考点、位置比例反馈及速度前馈/制动限制；不加位置积分。参数从低速回放/台架调整，不能把最终目标直接作为唯一跟踪目标。
+
+合成地图速度按向量模长限幅 `hypot(vx,vy)≤1.0 m/s`，不是每轴各 1 m/s；同时施加标定后的加速度/制动上限。新轨迹从当前 B 位置/速度衔接，不能重复从静止起点生成造成跳变。优化失败则停车重试，不切回未经审查的另一套算法。
+
+无路状态保留目标、输出零平移，健康输入下以限频重试；新目标取消旧轨迹。实际验收目标为外部测量 ≤0.10 m。内部到达阈值必须更紧：从 0.10 m 中扣除定位、锚点和测量不确定度预算，得正值后才允许配置；建议首次以 0.03 m 调试，但它不是已证实能达到的精度。B 平移速度 ≤0.05 m/s 持续 0.5 s 为停稳建议条件。没有剩余误差预算就不能放行精度验收，不能让估计器认为到达代替外测。
+
+规划在独立受控工作线程或进程中执行，不阻塞控制循环。`setTL` 不保证 OSQP 单次调用硬截止；只有完成且通过版本检查的结果可执行，超期结果作废。接入库前检查其互斥锁调用链，使用只由规划工作器持有的实例与地图快照，避免跨线程重入。
+
+## 9. 电控接口与安全时效
+
+不另造一套私有串口协议；先检查并复用现有唯一串口出口、帧格式、校验与解包器。若协议不足，提出最小字段变更并在修改前确认。以下是逻辑契约，不宣称现有固件已有这些字段：
+
+| 内容 | 契约 |
+|---|---|
+| 平移指令 | B 点 map 系 vx、vy，单位 m/s；坐标标识不可省略 |
+| 姿态基准 | 电控必须持有与上位机同一 map 代次的底盘朝向；可由 map 系云台朝向加相对编码器角计算，不能只用没有地图零点的陀螺积分 |
+| 姿态同步 | 复用/扩展现有姿态通路传递 map 系云台朝向、采样时刻与代次；不是要求电控回传全局位姿 |
+| 时间 | 发送序号、输入测量时刻、有效期/失联处理；MCU 与主机时钟需标定，不能跨时钟直接相减 |
+| 有效性 | NaN/Inf、重复/乱序、过期、不同代次指令拒绝；通信丢失自主归零 |
+| 反馈 | 实际平移速度或用于验证的可测反馈、串口健康及小陀螺状态；若上位机需要偏移补偿，再复用相对角/角速度反馈 |
+
+不能只有 vx、vy 两个数却假设电控已经知道地图朝向。定位回环/重定位改变 map→odom 时，姿态与速度必须按同一版本更新。首次设计取单次全局修正超过 0.03 m 或 0.5° 为不连续修正门槛（设计建议，须在 G0 按误差预算核定）；触发集成层 frame_revision，归零并使旧观测/轨迹/朝向提交失效，待双方基准一致再重新规划。进程重启/epoch 变化/时间回退无条件执行同样过程。
+
+小于该门槛的正常修正不强制停车：从保留的 odom 系证据重新投影临时障碍，使用当前 B 状态和最新图复核路径，下一指令与朝向基准原子提交。尚未获得空闲清除证据的占用必须保留可变换的 odom 证据；不能仅因原始点云超出短时缓存而删除占用。证据不足时保守变换旧占用区域并计入格子覆盖余量，或停车重新建立观测，禁止把缓存淘汰解释成自由空间。固件若不能保证同一提交版本，则在接口补齐前不放行这种更新，不能使用“先发朝向、晚一帧发速度”的无保护组合。小修正仍计入累计定位误差，阈值不是允许持续积累偏差的豁免。
+
+双侧看门狗：上位机关键数据失效后下一控制周期输出零并禁止继续追旧路径；MCU 无新有效命令时主动归零。归零指令的发送时限和机械完全停稳时间分开测量。
+
+## 10. RK3588 预算与优化顺序
+
+下表是首次基准配置建议，不是已经跑通的数据，也不改变自瞄现有性能要求：
+
+| 模块 | 初始安排 |
+|---|---|
+| 自瞄 | 保持现有配置，先测 SEARCH/TRACKING/切换/射击的最坏工况 |
+| ZLIO | 保持完整时间同步与 IMU 传播；先限制线程并测量，不靠降低输出频率假装减少计算 |
+| 后端 | 有图匹配、无图回环分别测量；恢复并行先从 1–2 工作者试起，避免默认大量候选抢占 |
+| 障碍更新 | 目标 10 Hz；只处理规定范围和必要点密度 |
+| 搜索与优化 | 事件触发，正常重规划上限 2 Hz；受阻先制动，不为限频继续行驶 |
+| 跟踪/指令 | 目标 50 Hz，独立于规划；不靠后台求解返回才能发送零速度 |
+| 可视化 | 板上关闭 RViz、累计显示点云及不需要的发布 |
+| 地图工具 | 全部离线运行；板上仅保留运行所需地图与诊断 |
+
+初始软件时效建议：B 位姿年龄 ≤50 ms；有效激光校正/障碍观测年龄 ≤200 ms；MCU 命令看门狗 ≤100 ms。最终数值须结合真实扫描周期、时钟误差和刹停试验在 G0/G2 固化；若达不到，禁止未经分析直接放宽。
+
+速度按可见自由距离和实测减速度限制，预留“端到端感知/调度/通信延迟内行进距离 + 制动距离 + 几何/定位不确定度”。因此 1 m/s 是上限，不保证任何窄道或遮挡处均以 1 m/s 行驶。
+
+优化顺序：删除无用发布/复制 → 控制点云范围与密度 → 限制 OpenMP/TBB/求解器并发 → 事件触发与快照复用 → 依据实测核心拓扑考虑亲和性 → 最后评估降低速度/后台频率。不能牺牲障碍覆盖、定位可信检查或用无限 TTL 换低负载。NPU 不会自动加速这些 CPU 定位与优化算法。
+
+自瞄验收预算优先继承现有明确指标；若没有指标，先建立基线与可重复测量误差，和负责人固化允许预算后才进入实车导航。不能擅自将“延迟增加 5%”当成用户同意，也不能通过调低自瞄帧率通过并行验收。
+
+## 11. bag 与地图生产
+
+提供“诊断录制”和“建图全量录制”操作清单，不默认比赛全程 `ros2 bag record -a`。保留记录全部话题的能力，但必须将其 I/O、序列化和磁盘峰值开销纳入共存测试。
+
+地图重建必要数据至少包括：原始 Livox 点云（含逐点时间）、原始 IMU、`/tf`、`/tf_static`、所需 `/clock`、前端原子帧/会话/预测、后端定位与状态、外部目标、地图元数据、最终平移指令与可用底盘反馈。还保存软件 SHA、参数、Livox 驱动设置、外参、场地锚点、时间标定、话题类型/QoS 与丢包统计。只记录 pose 或最终速度无法可靠重建三维图。
+
+使用 rosbag2 现有存储插件，先检测 MCAP 插件可用性，再确定 profile；不无依据更换压缩格式。每次录制后短回放验证数据可解码、逐点时间保留、TF 静态信息完整、回放时钟一致，再执行离线重建。
+
+离线流程：原始 bag → T-DT 回放建图 → 保存完整运行地图包 → 动态残影清理与 CloudCompare 精修 → 生成先验地图包/描述子 → 与二维底图锚点配准 → 有图定位回放验收。构建出的三维图不是直接替换 PNG，必须检查二者坐标一致性。
+
+## 12. 故障状态与验收
+
+集成状态：`WAITING`（依赖不齐）、`READY`、`MOVING`、`BLOCKED`（健康但无路）、`ARRIVED`、`FAULT`（输入/定位/通信异常）。异常优先于目标任务。`BLOCKED` 在新障碍观测或限频重试时可恢复；`FAULT` 不能因旧缓存重新出现就自动解除，必须完成输入新鲜度与同代次一致性检查。
+
+验收矩阵必须包含以下各项，记录 passed/failed/not-run，不把回放等同于实车：
+
+| 工况 | 必须证明 |
+|---|---|
+| 无先验、有先验 | 同一命令/对外接口，实际模式可见；坏图拒绝启动 |
+| 整局时长运行 | 重复往返仍满足外部测量 ≤0.10 m；不只测短直线 |
+| 底盘旋转、云台稳定/独立扫转 | B 点不随杠杆臂假运动，地图速度方向正确 |
+| 新障碍、堵死、移开、遮挡 | 绕行或停车，无遮挡清除证据，恢复后路线正确 |
+| 目标越界/不可达/取消/替换 | 不穿越禁行区，不执行旧目标结果 |
+| 定位失信、断流、TF陈旧、串口断开 | 按时撤销运动，MCU 独立归零 |
+| 包半帧/粘包、乱序、NaN/Inf | 不误解码，不形成非有限或超限速度 |
+| 定位跳变/代次改变 | 旧地图观测、规划结果与朝向失效，不瞬间反向冲车 |
+| 连续运行与录 bag | 自瞄满足原要求；测 P50/P95/P99/最大延迟、频率、温度、内存与丢帧 |
+
+首版障碍验收边界（实施建议，需随本设计评审）：固定禁行底图覆盖全部已知机械不可通过地形；实时障碍至少覆盖现场机器人车体及同尺寸测试物的静止堵路、进入通道后停住、横穿与迎面接近。首次运动障碍测试速度分档至 1 m/s，不能据此声称覆盖速度更高的比赛敌车；后续用场地实测最大接近速度扩大包络。低矮静态挡板的最低高度按机械不可跨越清单逐项验收；不把这些物体交给统一 10 cm 高度截断。
+
+实时检测范围建议至少 3 m，并始终大于实测最坏相对接近速度下的延迟行进距离、制动距离和不确定度之和；达不到就降低允许平移速度。突然从制动范围内出现的物体不能保证不碰撞，必须记录可见性、出现距离和相对速度。遮挡方向或雷达近距盲区没有有效自由空间证据时，禁止朝该方向无保护移动；不承诺靠单个雷达观察到被车体遮住的所有空间。
+
+场地静态几何与实际转速数据属于 G0 的测量交付物；满足当前软件测试不代表狭窄通道、坑洞、强遮挡及比赛碰撞已验证。动态障碍的未来运动预测不在首版承诺中，靠观测、重规划与保守制动满足上述明确包络。
+
+## 13. 设计审查记录
+
+已完成一次独立 builder check，修订：地图观测频率与规划版本饥饿、同一前端 epoch 内的全局修正、地图 origin yaw 策略、运动障碍验收包络，以及内部到达阈值的误差预算。独立审查不是算法/实车测试，也不代表这些建议参数已经由用户确认。
+
+## 14. 实施前必须解除的事实门槛
+
+这些是需要调查的现有设备事实，不要求用户重新回答已确认需求：
+
+1. 恢复本地仓库访问，保存本地改动，核对分支与自瞄、串口协议版本。
+2. 读取 RK3588 内存、系统/ROS、CPU 拓扑、散热、实际自瞄预算与高负载数据。
+3. 测量 B 点、转轴、雷达外参、整车扫掠尺寸和制动能力，核对云台相对角反馈。
+4. 确认 MCU 如何获得同一地图坐标朝向，以及复用哪些已有报文字段。
+5. 确认接入层是否已有可复用实现；不存在时才按实施计划提出新包目录。
+
+G0 结果将确定实现参数，不会把未知尺寸、固件字段或性能写成已经验证的事实。若某项硬件缺失改变已选方案，先报告具体缺口，不擅自更换算法、添加设备或降低验收要求。
+
+FILE src/tdt_navigation/docs/2026-12-08-tdt-navigation-plan.md
+# T-DT 无 UWB 定位导航 Implementation Plan
+
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. 本文只规划；不因阅读本文件而启动 ROS、接管底盘、安装依赖或修改固件。
+
+**Goal:** 在自瞄优先的 RK3588 上接入 T-DT 定位、路径搜索和轨迹优化，使用必备二维地图及可选三维先验图，支持小陀螺下的 1 m/s 上限平移、动态绕障和停稳后 ≤10 cm 的到达精度。
+
+**Architecture:** 保留 ZLIO 与 T-DT 后端；以独立接入层把传感器状态转换为明确底盘控制点、生成一致障碍快照、调用 tdt-nav-kit 并跟踪结果。输出 map 系 vx/vy，由既有电控链路转换到车体系；定位不可信、输入失效或无路时停止平移。
+
+**Tech Stack:** Ubuntu/ROS 2 Humble 作为上游兼容基线（设备实际版本在 G0 核对）；C++17、ament/colcon、Eigen、PCL、GTSAM 4.2.x、OSQP/OsqpEigen 固定兼容版本、rclcpp、tf2、标准 ROS 消息、gtest、launch_testing、rosbag2。
+
+**Spec:** [T-DT 无 UWB 哨兵定位与导航设计说明](2026-12-08-tdt-navigation-design.md)。先读设计再执行，用户确认的要求优先于本文调试建议。
+
+## Global Constraints
+
+- 不使用 UWB；必备二维通行地图，可选三维先验定位地图，同一命令启动。
+- 使用 T-DT 定位、搜索和轨迹优化算法；不以 COD/Nav2 算法替换。
+- MID-360 随云台 Yaw、不随 Pitch；底盘支持小陀螺。
+- 下发的是控制点 B 的 map 系 vx/vy，电控负责速度方向转换；不要求电控回传全局位姿。
+- 首版最大平移速度暂定 1 m/s，按向量模长约束；停稳后外部测量目标误差 ≤0.10 m。
+- 接收外部目标，自动绕行；无路停车并重试；不包含比赛策略或自瞄改造。
+- RK3588 自瞄性能优先；不通过降低自瞄要求或关闭安全检查来达标。
+- 不新增未经确认的仓库目录、不修改未经确认的主入口/接口/头文件；不覆盖现有串口出口。
+- 现阶段本地仓库不可访问。下文新包文件是拟议落点，不是现有文件；确认目录与接口后才允许创建。
+- 本规划不等于已授权运动试验；软件/回放先行，实车试验在具备急停、隔离和现场操作条件下另行安排。
+
+## Review Focus
+
+1. 云台旋转导致雷达平移/速度而底盘未动：必须测并补偿杠杆臂，测试归入 Task 2。
+2. 地图图像 Y 轴、OccupancyGrid 与 T-DT 二值语义不同：转换后目标和障碍位置一致，测试归入 Task 3。
+3. 搜索器和优化器使用不同障碍版本：拒绝不一致/过期结果，测试归入 Task 5。
+4. map 修正、前端重启或时间回退后还在下发旧坐标速度：同代次状态/姿态/命令绑定，测试归入 Task 7。
+5. 无先验图漂移、自瞄最坏负载、bag 写入峰值掩盖在平均性能里：用外部测量与尾延迟分别验收，测试归入 Task 9。
+
+---
+
+## 1. 文件落点与责任
+
+### 1.1 已核对的上游文件
+
+| 仓库/文件 | 作用 | 变更策略 |
+|---|---|---|
+| Z-Localization `config/lio.yaml` | 前端采样/匹配/安装配置 | 保留作者模板；用场地配置覆盖，不直接覆盖作者标定值 |
+| `config/backend.yaml` | 后端模式、UWB、开局提示、输出 | 通过继承/覆盖配置，UWB 必须关闭 |
+| `src/bringup/launch/bringup.launch.py` | 原定位组合入口 | 新入口包含它；不先改原入口 |
+| `src/frontend/apps/node.cpp`、`apps/ros.cpp` | 前端状态、点云和速度输出 | 只读取/适配；非必要不修改 |
+| `src/backend/apps/publisher_state.cpp`、`src/backend/src/body.cpp` | 固定刚体参考点输出 | 不把它误当动态底盘外参接口 |
+| tdt-nav-kit `src/YAstar/*` | 搜索与地图 | 固定版本引入；首版不改公共头文件 |
+| `src/MinimumSnapOsqp/*` | SFC/轨迹优化 | 配置严格碰撞；补齐外层结果审查 |
+
+### 1.2 拟议集成包（先核对现有工程，复用已有实现）
+
+若本地无合适导航包，拟在 ROS 工作区 `src/tdt_navigation/` 集成。此目录及以下子目录都需在实现前按用户 AGENTS.md 确认；本轮不创建。
+
+| 拟议文件 | 单一职责 |
+|---|---|
+| `package.xml`、`CMakeLists.txt` | ROS 包与上游算法链接；算法源从固定 checkout 引入，不复制成另一套分叉 |
+| `include/tdt_navigation/types.hpp` | 内部有时间和版本的值类型；不构造新串口协议 |
+| `src/core/reference_point.cpp` | 刚体/动态参考点与速度杠杆臂补偿 |
+| `src/core/grid_map.cpp` | 二值语义、坐标转换、硬障碍膨胀 |
+| `src/core/obstacles.cpp` | 同步去畸变点云到临时层，观测清除与快照 |
+| `src/core/planner.cpp` | 受控调用 T-DT 搜索、MinimumSnap、版本审查 |
+| `src/core/tracker.cpp` | 沿弧长跟踪、向量限速、到达判定 |
+| `src/core/supervisor.cpp` | 就绪、阻塞、故障、代次切换与运动门控 |
+| `src/io/ros_inputs.cpp` | ROS/QoS/状态文本/时间/TF 接入 |
+| `src/io/map_loader.cpp` | 图像和 YAML 元数据验证；调用已有库读取 |
+| `src/io/command_bridge.cpp` | 对接现有通信节点的逻辑契约，不另开第二串口 |
+| `src/app/navigation_node.cpp` | 精简组装、回调和规划工作器调度 |
+| `config/navigation.yaml`、`config/site.yaml` | 算法建议参数和经测量场地/设备配置 |
+| `launch/navigation.launch.py` | 单入口、模式解析、依赖启动 |
+| `test/reference_point_test.cpp`、`grid_map_test.cpp`、`obstacles_test.cpp` | 对应纯逻辑验证 |
+| `test/planner_test.cpp`、`tracker_test.cpp`、`supervisor_test.cpp` | 实际算法与调度边界验证 |
+| `test/test_navigation_launch.py`、`test/test_command_bridge.py` | 启动/消息/失效的 ROS 测试 |
+
+所有新增 core 声明使用同目录 include 对应头文件；此处列出的名称为设计接口，不冒充现有 API。若本地已有包/类型，G0 制作逐项映射后沿用，不为匹配本文文件名重构现有工程。
+
+## 2. 内部接口契约
+
+下列类型均在拟议 `types.hpp` 定义，使用 `Vec2=Eigen::Vector2d`，时间为同一已标定单调时间域的纳秒。外部 ROS header 时间先经 io 层校验/映射；不可混用系统时间和 MCU uptime。
+
+| 类型 | 字段 |
+|---|---|
+| `Version` | `localization_epoch:uint64`、`frame_revision:uint64`、`map_revision:uint64`、`goal_revision:uint64`；frame_revision 是集成层在全局坐标发生不连续修正时递增的代次，不等于每次普通预测的序号 |
+| `LocalizationSample` | `stamp_ns:int64`、`T_map_imu:Isometry3d`、`linear_imu:Vector3d`、`angular_imu:Vector3d`、`pose_trusted:bool`、`epoch/frame_revision:uint64` |
+| `JointSample` | `stamp_ns:int64`、`yaw_chassis_from_gimbal:double`、`yaw_rate:double`、`valid:bool`；仅在偏移补偿需要时启用 |
+| `BaseState` | `stamp_ns:int64`、`position_map:Vec2`、`velocity_map:Vec2`、`epoch/frame_revision:uint64`、`trusted:bool` |
+| `MapSnapshot` | `stamp_ns:int64`、`localization_epoch/frame_revision/map_revision:uint64`、`width/height:uint32`、`resolution_m:double`、`origin_map:Vec2`、行主序 0/255 栅格；目标版本在规划开始时另行捕获 |
+| `Goal` | `position_map:Vec2`、`revision:uint64`；仅接收 frame=map 的有限平面目标 |
+| `PlanResult` | `version:Version`、`created_ns:int64`、`path_map:vector<Vec2>`、`success:bool`、`reason:string` |
+| `MapVelocity` | `stamp_ns:int64`、`epoch/frame_revision:uint64`、`vx/vy:double`、`valid:bool` |
+| `NavState` | `WAITING/READY/MOVING/BLOCKED/ARRIVED/FAULT` |
+
+辅助参数与运行类型同样在 `types.hpp` 定义，避免后续任务自行猜接口：
+
+| 类型 | 字段/约束 |
+|---|---|
+| `SiteCalibration` | `T_imu_G:Isometry3d`（IMU 到云台转轴参考系）、`p_G_B_in_B:Vector3d`（G 到 B 的位移，以 B 表达）、`coaxial:bool`、`swept_radius_m:double`、`uncertainty_margin_m:double`、`brake_decel_min_mps2:double`、`initial_T_map_G:Isometry3d`、`joint_max_age_ns:int64`；都来自 G0 实测，有限且物理量合法 |
+| `MapFiles` | `image_path:string`、`metadata_path:string`、`expected_hash:string`；元数据必须有 resolution、origin、frame、inflation 状态；首版只接收与 map 轴对齐、origin yaw=0 的图，其他图先离线转换 |
+| `SynchronizedCloud` | `stamp_ns:int64`、`T_map_imu:Isometry3d`、`points_imu:vector<Vector3d>`、`sensor_origin_map:Vector3d`、`epoch/frame_revision:uint64`；同一次实际观测，禁止拼接不同时刻状态 |
+| `ObservationEvidence` | `observed_free_cells:vector<uint32>`、`visible_cells:vector<uint32>`、`source_stamp_ns:int64`、`valid:bool`；来自当前同步扫描的保守射线，不覆盖底图禁行 |
+| `PlannerLimits` | `max_speed_mps:double=1.0`、`max_accel_mps2:double`、`work_budget_ns:int64`、`max_output_age_ns:int64`、`collision_step_m:double`；加速度由 G0 固化，collision_step≤resolution/2 |
+| `TrackingLimits` | `max_speed_mps:double=1.0`、`max_accel_mps2:double`、`brake_decel_mps2:double`、`lookahead_m:double`、`kp_per_s:double`、`max_pose_age_ns:int64`、`goal_tolerance_m:double`（必须小于外测 0.10 m，扣除误差预算后填写，首次建议 0.03 m）、`arrival_speed_mps:double=0.05`、`arrival_hold_ns:int64=500000000`；平滑/前视参数通过 Task 6 固化 |
+| `ArrivalHistory` | `within_limits_since_ns:optional<int64>`、`goal_revision:uint64`、`epoch/frame_revision:uint64`；任一条件失效立即清空计时 |
+| `RuntimeInputs` | `base:optional<BaseState>`、`map:shared_ptr<const MapSnapshot>`、`goal:optional<Goal>`、`plan:optional<PlanResult>`、`obstacle_age_ns:int64`、`heading_ready:bool`、`communication_healthy:bool`、`cancel_requested:bool`、`configuration_valid:bool` |
+| `SupervisorDecision` | `state:NavState`、`motion_allowed:bool`、`replan_requested:bool`、`reason:string`；任何关键输入错误时 motion_allowed=false |
+
+配置错误抛出带字段名的异常并退出；运行数据错误返回不可信/失败结果并由 supervisor 归零。`JointSample.yaw_chassis_from_gimbal` 明确定义为把 G 轴旋转到 B 表达的 R_B_G 的偏航角，故 `yaw_map_B=yaw_map_G−yaw_B_G`；用 90° 实例测试符号。Clock 映射、自瞄预算属于 io/评测配置，不让纯几何函数读系统时钟。
+
+拟议外部逻辑端点：`/navigation/goal`（PoseStamped）、`/navigation/cancel`（Trigger）、`/navigation/path`（Path）、`/navigation/cmd_vel_map`（TwistStamped，frame=map）、`/navigation/status`（DiagnosticArray）。若已有等效端点优先复用。Twist 的 angular 分量不被桥接为新的自旋指令；底盘自旋仍由既有电控管理。epoch、朝向和通信时效通过现有桥接状态通路协调；如缺失需确认最小接口扩展，不声称 TwistStamped 自带 epoch。
+
+## 3. 阶段任务与独立验收门槛
+
+### Task 0：G0 设备调查与可执行配置基线
+
+**Files:** 读取上游与目标设备的现有配置/通信代码；交付拟议 `config/site.yaml` 和调查记录，未知值不填零。
+
+**Interfaces:** 产出后续任务依赖的 `SiteCalibration`：B 参考点、刚体外参/相对角来源、扫掠半径、时间映射、制动下界、地图锚点、固件速度/朝向契约、自瞄预算及最低数据频率。
+
+- [ ] 恢复本地 checkout 访问，读取本地 AGENTS.md、分支、remote、dirty diff，固定两上游 SHA；不拉取覆盖用户修改。
+- [ ] 只读记录 RK3588 RAM、OS/ROS、CPU 拓扑、频率/温度、相机/雷达与存储路径。读取自瞄与通信节点的现有源码和协议，不要求用户重复描述可查事实。
+- [ ] 取得 MID-360 安装尺寸、云台转轴/底盘中心关系、相对角和时间反馈；固化 map 轴方向、开局 B 位姿及云台初始角来源。
+- [ ] 在现场授权条件下测底盘最大自旋工况、平移制动能力、整车扫掠轮廓；没有测量则相关运动验收保持未放行。
+- [ ] 核对现有自瞄硬指标；没有指标时记录可重复基线，与负责人固化预算，不自行放宽。记录静止/持续跟踪/切换与热机数据。
+- [ ] 确认拟议目录、ROS 端点、既有头文件和固件字段变更范围；按 AGENTS.md 获得实现前确认。
+- [ ] 验收：所有关键配置有测量/源码来源；缺任一关键值程序拒绝运动。若设备缺少必要姿态信息，报告具体最小改动，不假装只发送两浮点数就可完成世界系转换。
+
+**边界：**G0 不承诺耗时天数，不以不存在的源码路径作为已检查证据。配置记录经复核后单独提交；不提交设备凭据。
+
+### Task 1：上游构建与纯算法基准
+
+**Files:** 拟议 `CMakeLists.txt`、`package.xml`、`test/planner_test.cpp`；只读取固定版本 tdt-nav-kit 源码。
+
+**Interfaces:** 形成可链接的内部 `tdt_nav_algorithms` target，包含原始 YAstar、KinodynamicAstar、MinimumSnap、SfcSquare；不运行图片 GUI 示例作为导航服务。
+
+- [ ] 写实际算法测试：120×80 栅格、已知墙与缺口，断言返回路径所有线段位于可行区；堵死缺口后必须无解。
+- [ ] 在尚未接入算法 target 时运行该测试，确认因缺少链接目标而失败；接入固定源码及依赖后运行相同测试通过。
+- [ ] 验证两上游依赖兼容，不把 README 上的单机平均耗时当 RK3588 结果；对同一地图记录搜索与优化的 P50/P95/P99/最大值。
+- [ ] 构建安装后用独立小消费者链接导出 target，防止只在源码树内成功。
+- [ ] 验收：真实算法可构建、可独立链接、可无解退出，保留版本/编译参数/耗时；只提交本阶段集成与测试。
+
+### Task 2：定位与控制参考点适配
+
+**Files:** 拟议 `types.hpp`、`reference_point.cpp`、`ros_inputs.cpp`、`test/reference_point_test.cpp`；场地定位覆盖配置。复用 Z-Localization 原生话题。
+
+**Interfaces:** `BaseState makeBaseState(const LocalizationSample&, const std::optional<JointSample>&, const SiteCalibration&)`；纯函数，不发布电机指令。
+
+- [ ] 先写回归：B 固定、云台转一周且 IMU 存在安装偏移，输出 B 位置不动、线速度为零；数值合成误差断言 ≤1e-6 m/m·s⁻¹。
+- [ ] 加入底盘转、云台稳和两者同时转的已知运动，校验位置、速度与符号；相对角缺失/过期且非同轴时必须返回不可信。
+- [ ] 运行测试确认未补偿时失败，再按刚体旋转与杠杆臂速度实现；sensor 系 twist 先转 map，不直接重命名 frame_id。
+- [ ] 用上游 `startup_hint` 解析无图开局锚点及有图提示，覆盖云台开局相对角不为零的情形；不把固定 body 外参冒充动态 base_link。前端进程身份/epoch、后端状态与位姿时间须关联验证；仅 latched 状态 NORMAL 不足以放行。全局不连续修正阈值由 G0 误差预算固化，触发 frame_revision 更新与停车重规划。
+- [ ] 在 bag 回放检验同步去畸变点云/位姿一致、会话 epoch/pose revision 可检测；保留原生 TF 单一发布者。
+- [ ] 验收：旋转测试不存在假平移，状态不可信时不输出可用 B 状态；独立提交适配层，不改 T-DT 解算核心。
+
+### Task 3：静态二值地图与连续目标坐标
+
+**Files:** 拟议 `grid_map.cpp`、`map_loader.cpp`、`test/grid_map_test.cpp`、场地地图元数据。
+
+**Interfaces:** `MapSnapshot loadStaticGrid(const MapFiles&, const SiteCalibration&)`；`MapSnapshot buildHardGrid(const MapSnapshot&, double swept_radius_m, double uncertainty_margin_m)`。
+
+- [ ] 写 3×2 非对称地图夹具，断言左上/右下障碍投到正确 map 坐标；测试 origin 非零、0.05/0.10 分辨率及行列转换。
+- [ ] 断言图像 0/255 和 ROS 0/100/-1 显式转换；未知在二值规划图中不可通行，不允许语义倒置。
+- [ ] 测试非法尺寸/像素数/分辨率/原点、NaN/Inf、目标在边界外和障碍中均拒绝；不悄悄 clamp 到边界。
+- [ ] 实现元数据验证和唯一硬膨胀路径；测试“窄道小于车体扫掠直径被关闭”，并断言不会因二次加载重复膨胀。
+- [ ] 目标保留连续 map 坐标；在 10 cm 图中测试非栅格中心目标的终点连接，不能为了便于搜索把停车目标移到格子中心。首版地图 origin yaw 非零则明确拒绝；目标不包含停车朝向要求，外部目标 orientation 不接管自旋。
+- [ ] 验收：地图与场地至少三个不共线锚点对齐；静态图不完整或关键参数缺失就拒绝启动。单独提交。
+
+### Task 4：实时障碍与版本化快照
+
+**Files:** 拟议 `obstacles.cpp`、`test/obstacles_test.cpp`、`ros_inputs.cpp`。
+
+**Interfaces:** `MapSnapshot updateObstacles(const MapSnapshot& static_map, const SynchronizedCloud&, const ObservationEvidence&, int64_t now_ns)`。
+
+- [ ] 用真实处理函数输入地面、墙、车体自身、低挡板、临时车和非有限点；断言只留下需碰撞处理的点，自身过滤不清除真实外部障碍。
+- [ ] 测试同一云台观测在不同 yaw 下投影到相同世界障碍；禁止用最新 TF 投影较旧点云。
+- [ ] 测临时车离开且射线确认空闲时解除临时层；被遮挡/未观测时保守保留，不因 TTL 独自变自由；静态禁行区永不被清除。
+- [ ] 测消息断流与时间回退，分别产生不健康状态与新版本；定位 epoch/frame_revision 改变清理旧观测缓存；同一 epoch 内正常小修正重投影 odom 占用证据。增加“障碍被遮挡、原始点云已超出短时缓存、随后发生小修正”的测试，仍须保守占用或停车，不能误清障碍。
+- [ ] 实现不可变快照并记录来源时间、定位 epoch/frame_revision、map revision；相同障碍内容仅更新时间，不增加内容 revision；点云新鲜度检查先于规划放行。
+- [ ] 验收：添加、保留、清除障碍均可解释其观测依据；不启动第二套里程计。单独提交。
+
+### Task 5：T-DT 搜索、优化及发布前审查
+
+**Files:** 拟议 `planner.cpp`、`test/planner_test.cpp`。
+
+**Interfaces:** `PlanResult plan(const BaseState&, const Goal&, const MapSnapshot&, const PlannerLimits&)`；一个工作器独占算法实例。
+
+- [ ] 在静态可行图中加入挡路的动态车，测试搜索、SFC 和 MinimumSnap 都绕开它；逐段复核图与输出轨迹。
+- [ ] 把同一个合并硬障碍数组交给搜索/化简与优化器，显式 OSQPCorridor、严格碰撞；测试优化失败但点列非空也不执行。
+- [ ] 用实际算法制造无路/超迭代等失败；对结果校验器单测额外覆盖 NaN/Inf、空结果、越界、目标/地图/epoch 不匹配。只对调度使用受控工作器，不 Mock 搜索本身声称验证算法。
+- [ ] 规划期间更新目标或定位 epoch/frame_revision，旧结果即便完成也必须拒绝。仅地图内容变化时，在最新图上复核路径和当前 B 到路径的安全连接，通过后重新认证为最新版本；持续 10 Hz 观测且一次规划 >100 ms 时仍能产生可执行路线。新障碍进入轨迹或制动范围必须立即制动，不能等下一次 2 Hz 规划。检查上游互斥锁避免重入与主循环等待。
+- [ ] 配置计算预算，记录真实完成时间；`setTL` 只作软预算，过期结果不得使用，不宣称能在 OSQP 内硬中断。
+- [ ] 首版将 MinimumSnap 输出明确包装为几何路径，不生成伪时间/速度；必要时合并重复点并检查每条连续线段，间隔不大于半格。
+- [ ] 验收：实际动态障碍进入两级规划；全部失败保持停止，未实现未经批准的直线兜底或算法替换。单独提交。
+
+### Task 6：几何轨迹跟踪与平移停稳
+
+**Files:** 拟议 `tracker.cpp`、`test/tracker_test.cpp`。
+
+**Interfaces:** `MapVelocity track(const PlanResult&, const BaseState&, const TrackingLimits&, int64_t now_ns)`；`bool arrived(const Goal&, const BaseState&, const ArrivalHistory&)`。
+
+- [ ] 测直线、折线、平滑弯道、重复点和零长度段；前视进度不倒退/跳到自交路径另一支，终点不会被不断越过。
+- [ ] 断言任何输入下有效速度有限且 `hypot(vx,vy)≤1.0`；特别覆盖对角线，不能每轴 1 m/s 导致总速超限。
+- [ ] 以 G0 制动数据实现到终点/障碍的减速与加减速限制；近障停止可绕过平滑器的常规缓变，但实际制动仍由已测动力学限制。
+- [ ] 测换轨时从当前速度衔接；规划失效、位姿过期、NaN/Inf 均输出零/invalid，不继续旧路径。
+- [ ] 测到点仍高速通过不算 ARRIVED；B 平移速度 ≤0.05 m/s、位置误差 ≤已分配的内部阈值持续 0.5 s 才通过内部判据；底盘自旋角速度不影响平移停稳判定。测试模拟定位偏差叠加后仍执行外测 ≤0.10 m 判据，不把内部阈值直接设置为 0.10 m。
+- [ ] 用带真实速度/制动限制的运动模型仿真验证控制收敛，再在现场授权下从低速验证；仿真结果不替代外部定位精度验收。单独提交。
+
+### Task 7：单入口、状态机与电控桥接
+
+**Files:** 拟议 `supervisor.cpp`、`command_bridge.cpp`、`navigation_node.cpp`、`navigation.launch.py`、对应三个测试文件。
+
+**Interfaces:** `SupervisorDecision step(const RuntimeInputs&, int64_t now_ns)` 返回 NavState、运动放行与重规划请求；桥接器消费 MapVelocity 和同代次地图朝向信息。
+
+- [ ] 写启动测试：相同入口在未配置三维图时选择无先验模式，有有效图选择先验模式，坏路径/坏地图报错退出；UWB 输入不参与解算。
+- [ ] 用真实上游配置解析验证 startup_hint、prior_map、loop 的有效配置，不只断言 launch 参数字符串；不无意继承作者场地坐标和外参。
+- [ ] 状态测试覆盖未就绪不移动、健康有路移动、堵死停车限频重试、解除阻塞后重规划、取消与新目标打断。
+- [ ] 用虚拟时钟/带超时条件等待测试定位/点云/姿态/通信陈旧、时间回退和 epoch 改变；同一 epoch 内全局修正超过设计门槛时必须增加 frame_revision 并归零，小修正则重投影障碍并原子同步朝向/速度；下一控制周期撤销异常指令，旧规划结果不能复活。
+- [ ] 按已批准协议复用唯一串口出口。测试粘包、半包、CRC 错误、乱序、重复和非有限字段；MCU 看门狗需台架实证，不能用主机 mock 代替。
+- [ ] 台架测试 map +X/+Y 指令在底盘 0°/90°/180°/270°及连续自旋时方向一致；同步云台 map yaw 与相对编码器基准。协议不够时停止接线工作并提交具体变更，软件可继续离线验证。
+- [ ] 验收：只输出 map 系平移速度，不额外写自旋指令；坏数据归零、健康无路重试、任一过程重启不执行旧状态。单独提交。
+
+### Task 8：bag 录制、回放及三维先验地图生产
+
+**Files:** 复用现有 `config`/测试/文档目录补录制清单与验证记录；不改 T-DT 地图工具算法。
+
+**Interfaces:** 输入原始 bag、版本/标定元数据；输出经过清理并与二维 map 对齐的 T-DT 完整先验地图包。
+
+- [ ] 核对 rosbag2 存储/MCAP 插件，按设计清单录原始 Livox 点云、IMU、TF 与关键状态；保存参数/SHA，不只录 pose。
+- [ ] 录短包后用 `ros2 bag info` 和实际回放验证类型、时间戳、静态 TF、逐点时间、消息数量和丢失统计。
+- [ ] 按上游 README 回放建图、保存完整地图包，离线清理动态残影，生成描述子；不把单个显示 PCD 当完整先验包。
+- [ ] 使用已知锚点对齐三维先验图和二维规划图；改坐标后同步配置，禁止两套独立原点。
+- [ ] 相同目标/轨迹分别回放有/无先验模式，检查修正、故障、重置代次和命令失效行为；用同一数据测计算成本。
+- [ ] 验收：bag 可重放、先验图可加载，诊断录制/全量录制的 CPU、磁盘、丢帧分别有记录。单独提交文档与必要工具配置。
+
+### Task 9：RK3588 联合优化与整系统验收
+
+**Files:** `config/navigation.yaml`、`config/site.yaml` 与验证报告；所有变更保留实验前后参数和结果。
+
+**Interfaces:** 输出每工况 passed/failed/not-run，附软件版本、配置哈希、指标与原始记录；没有达标就不声称完成。
+
+- [ ] 按同一自瞄场景依次测：仅自瞄 → 加前端 → 加后端 → 加障碍 → 加搜索/优化/控制 → 加录 bag，确定真正瓶颈。
+- [ ] 先关可视化/冗余发布和复制，再调整线程/点密度/后台频率；每轮只改一类参数，比较定位误差、障碍检测和自瞄尾延迟。
+- [ ] 对有/无三维图 × 底盘不转/自旋 × 云台稳定/扫转 × 可通行/临时堵路/完全堵死建立矩阵；动态测试覆盖机器人同尺寸测试物静止、横穿、迎面，速度分档至 1 m/s，记录相对接近速度、首次可见距离与刹停余量。3 m 建议检测范围、最低障碍高度与盲区方向限速按设计验证；未测更高速度不宣称已覆盖比赛全工况。无安全条件的组合标 not-run。
+- [ ] 每种正常到达模式至少完成 10 次不同方向/距离目标；外部测量 B 点到目标距离每次 ≤0.10 m，不能只检查内部 estimated error。包含非格子中心目标。
+- [ ] 连续测试时长至少 30 min，且包含不少于实际整局时长的重复往返；比较冷机和热机、自瞄追踪/切换峰值、录制峰值。测试时间为设计建议，实际更长赛程按更长覆盖。
+- [ ] 校核 1 m/s 上限、50 Hz 指令目标和基于制动距离的限速；实测刹停距离及命令撤销时限。无需强行在所有道路跑满 1 m/s。
+- [ ] 对每种故障记录“检测时刻→归零指令→MCU实际执行→平移停稳”时间，不用一条零速度日志证明已经停住。
+- [ ] 按 G0 固化自瞄预算判定共存；若不满足先限速并保留功能完整。仍不能同时达标则报告算力缺口，独立导航设备是后续选项，不自动采购/改变部署。
+- [ ] 完成一次全分支审查：检查源算法/启动/接口是否越权修改；验证通过后按用户选择集成，不自动推送、发布或运动。
+
+## 4. 编译与测试入口
+
+以下为集成包实现后的目标命令，本轮未运行、未声称已存在该包：
+
+```bash
+# 在已配置的 Ubuntu/ROS 2 工作区
+colcon build --symlink-install --packages-up-to tdt_navigation
+source install/setup.bash
+colcon test --packages-select tdt_navigation --event-handlers console_direct+
+colcon test-result --verbose
+
+# 统一入口，模式从有效场地配置解析
+ros2 launch tdt_navigation navigation.launch.py
+
+# bag 自检
+ros2 bag info /absolute/path/to/recording
+```
+
+C++ 核心测试通过 `ament_cmake_gtest` 注册，ROS 接入测试使用 `launch_testing`。在 T-DT 前后端修改发生时，再追加对应上游测试；不因适配包测试通过而宣称上游全部测试已通过。上位机串口 parser 若复用现有实现，应运行其原有通信测试而非复制测试后绕过真实 parser。
+
+每阶段仅运行适用证明：配置/纯算法用单测与独立消费者，时间与故障用受控时钟，真实传感器用 bag，串口看门狗与性能用目标硬件；不在业务主干加入 `if(is_test)` 或替换被测算法来构造通过结果。
+
+## 5. 交付与当前状态
+
+交付应包含：固定上游版本、场地/设备配置、可复现构建与启动、二/三维地图坐标说明、电控接口契约、bag 清单、分阶段测试记录和最终共存报告。许可证按两个固定上游及依赖实际文本核对，不只依赖 README 标题。
+
+当前已完成：需求确认、固定公开源码审查、设计与任务计划。未完成：本地 checkout 核对、新包/接口批准、实现、编译、bag 回放、台架和 RK3588 实车验收。任务完成状态以复核到的证据更新，不能把规划文件写完当作导航完成。
+
+FILE src/tdt_navigation/docs/bag-and-acceptance.md
+# Bag evidence and hardware gates
+
+Historical bags were inspected read-only, with no ROS publication. The short `mid360_live_20261107` bag has 103 CustomMsg clouds and 2069 IMU messages over about 10.34 s. The scene bag has 672 clouds and 13434 IMUs over about 67.16 s. These recordings only contain raw lidar/IMU, not TF/session/backend/commands; they do not establish the full navigation interface or field alignment. Keep them as input evidence, not full-system acceptance.
+
+`evidence/bag-input-report.json` is a full decode of the short bag. Median scan span is about 100.25 ms, point count 19968, raw acceleration norm 0.994. Point counts match the array length; header and timebase agree; IMU and scan starts strictly increase. 102 of 103 scans have both IMU time boundaries covered; maximum observed IMU gap is 19.62 ms. Boundary coverage alone does not establish dewarping quality, and this old bag does not prove the current physical installation or time synchronization.
+
+## Recording commands (run only with the appropriate sensors/nodes)
+
+Use SQLite3, which is verified installed; MCAP is optional and must be detected before choosing it. Record raw input for reconstruction, and the frontend/backend evidence for synchronization diagnosis. Set a new output directory each time and measure disk/load before long recording.
+
+```bash
+cd ~/Project/RoboMaster/rm_nav/workspaces/z-localization
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+ros2 topic list -t
+ros2 bag record -s sqlite3 -o evidence/navigation_diagnostic \
+  --qos-profile-overrides-path src/tdt_navigation/config/bag_qos.yaml \
+  /livox/lidar /livox/imu /tf /tf_static \
+  /frontend/frame /frontend/odometry /frontend/session \
+  /localization/odometry /backend_node/localization_state
+```
+
+The diagnostic list above contains real upstream endpoints. Add the actual goal, map metadata, bridge status and final command endpoints only after Task 7 defines and deploys them. Do not assume the unimplemented navigation endpoints already exist. Preserve config files, calibration, source SHAs, topic/QoS dumps, storage-plugin versions and a map hash with every bag. Record `/clock` when present. Full `-a` recording is a separate measured I/O workload, not the default.
+
+```bash
+ros2 bag info evidence/navigation_diagnostic
+python3 src/tdt_navigation/tools/check_bag.py evidence/navigation_diagnostic \
+  --output evidence/navigation_diagnostic-input-report.json
+```
+
+## Offline replay and map production
+
+Do not run a real driver in replay. Use an isolated ROS domain with `/clock` and `use_sim_time:=true` for every consumer. Existing localization replay entry, in an isolated shell:
+
+```bash
+export ROS_DOMAIN_ID=71
+source /opt/ros/humble/setup.bash
+source ~/Project/RoboMaster/rm_nav/workspaces/z-localization/install/setup.bash
+cd ~/Project/RoboMaster/rm_nav/workspaces/z-localization
+ros2 launch bringup bringup.launch.py driver:=false use_sim_time:=true \
+  backend_config:="$PWD/config/nanopi_mapping.yaml" rviz:=false
+```
+
+In a second shell with the same environment/domain:
+
+```bash
+ros2 bag play evidence/navigation_diagnostic --clock
+```
+
+This old local mapping config outputs the uncalibrated IMU reference, not a calibrated chassis center; it is suitable only for sensor/LIO replay. Do not infer a field anchor or vehicle acceptance from it. Before saving a new map, set a distinct `trajectory.save_directory` in an explicit backend override to preserve the existing map. Stop odometry, call the existing save service, then validate the complete map bundle using the upstream tools documented in `src/backend/README.md` and `src/backend/tools/`. A display `map.pcd` alone is not a complete prior map.
+
+Dynamic artifact removal, descriptor rebuild and 2D/3D map alignment require scene geometry and three measured non-collinear anchors. The stored map bundle has not been registered to the future 2D field map. Do not treat the two origins as interchangeable.
+
+## Pending acceptance
+
+Tasks 0,2–9 retain their hardware/ROS execution gates. Missing: calibrated IMU→Yaw-axis rotation/translation, actual 2D map and anchors/start pose, obstacle height/self filtering, uncertainty/error budget, MCU map-yaw/velocity/expiry agreement, clock mapping, firmware watchdog, vision baseline and accepted co-load limits. User supplied coaxial geometry, 0.35 m radius and 4 m/s² deceleration; these still need physical acceptance at the intended load/surface/spin rate.
+
+Required measurements remain: scalar/vector 1 m/s limit; at least ten externally measured arrivals per mode ≤0.10 m; all map/no-map × chassis/gimbal rotation × obstacle cases; 30-minute/whole-match thermal and vision co-load runs; and detection→zero command→MCU execution→physical stop timing. No automatic movement, servo actuation, firmware modification or live performance run was performed in this software stage.
+
+FILE src/tdt_navigation/docs/bridge-gap.md
+# SP25 navigation interface gate
+
+Observed source: `rm_vision/sp_vision_25/io/gimbal/gimbal.hpp`, commit a20a728 plus existing local changes.
+`VisionToGimbal` is 37 bytes: SP header, mode, eight float fields and CRC16. The fields control aiming/search; none is chassis navigation velocity. `GimbalToVision` has attitude and angular velocity but no navigation epoch acknowledgement, acquisition timestamp or MCU clock mapping. A field named `yaw` is not evidence of map alignment.
+
+The existing SP25 Gimbal instance owns the serial port. A navigation adapter must use that existing owner. This package has not modified its headers, writer, parser, aiming modes, startup chain or firmware. The chenjun experimental v2 protocol is not deployed and is not a substitute.
+
+Before implementing a bridge, approve the following contract with the firmware maintainer and identify the current firmware implementation:
+
+| Logical field | Proposed type | Meaning |
+|---|---|---|
+| sequence | uint32 | wrap-aware command order; duplicates cannot extend validity |
+| frontend_instance | uint64 | process/session identity, distinct from epoch |
+| localization_epoch | uint64 | source reset generation |
+| frame_revision | uint64 | discontinuous map correction generation |
+| measurement_mcu_tick | uint32 | measurement time mapped to agreed MCU clock, with wrap handling |
+| validity_ms | uint16 | expiry relative to that measurement; not arrival of a duplicate |
+| gimbal_yaw_map_rad | float32 | actual map orientation for the same revision as velocity |
+| vx_map, vy_map | float32 each | chassis-center map velocity, metres/second |
+| valid | uint8 | explicit motion revocation; finite values are still mandatory |
+
+This is a proposed 47-byte logical payload, not an approved wire frame. The owner must atomically submit orientation and velocity for one revision. Existing framing/CRC, feedback/ACK, reset handshake and watchdog remain to be agreed; do not overload aim fields or open another serial port. The MCU must combine map gimbal yaw with its actual relative encoder angle to derive map chassis yaw. Coaxial mounting removes the positional lever-arm requirement for encoder feedback on the host; it does not provide map yaw on the MCU.
+
+Affected future code is limited to the SP25 serial owner's approved interface/writer/parser and one navigation bridge. It needs firmware agreement plus host parser tests and physical watchdog/direction tests. The plan and user AGENTS.md require confirmation before changing these existing interfaces. No such modification was made here.
+
+FILE src/tdt_navigation/include/tdt_navigation/core.hpp
+#pragma once
+#include "tdt_navigation/types.hpp"
+namespace tdt_navigation {
+BaseState makeBaseState(const LocalizationSample&,const std::optional<JointSample>&,const SiteCalibration&);
+void validateGrid(const MapSnapshot&);
+MapSnapshot fromImage(uint32_t,uint32_t,double,Vec2,const std::vector<uint8_t>&);
+MapSnapshot fromOccupancy(uint32_t,uint32_t,double,Vec2,const std::vector<int8_t>&);
+MapSnapshot buildHardGrid(const MapSnapshot&,double radius,double margin);
+bool pointFree(const MapSnapshot&,const Vec2&);
+bool segmentFree(const MapSnapshot&,const Vec2&,const Vec2&);
+}
+
+FILE src/tdt_navigation/include/tdt_navigation/obstacles.hpp
+#pragma once
+#include "tdt_navigation/core.hpp"
+#include <array>
+#include <map>
+namespace tdt_navigation {
+struct SynchronizedCloud {
+  Time stamp_ns=0; Version version;
+  Eigen::Isometry3d T_odom_imu=Eigen::Isometry3d::Identity(),T_map_odom=Eigen::Isometry3d::Identity();
+  Vec3 base_odom=Vec3::Constant(unknown);
+  std::vector<Vec3> points_imu;
+};
+struct ObstacleLimits {
+  double ground_z,min_height,max_height,self_radius,max_range,evidence_resolution,radius,margin;
+  Time max_age_ns; size_t max_evidence_cells;
+};
+// One owner; returned snapshots are values and can be shared as const by callers.
+class ObstacleLayer {
+ public:
+  ObstacleLayer(MapSnapshot,ObstacleLimits);
+  MapSnapshot update(const SynchronizedCloud&,Time now);
+  MapSnapshot snapshot(Time now) const;
+ private:
+  MapSnapshot static_,last_; ObstacleLimits limits_; Time last_stamp_=0;
+  std::map<std::array<int64_t,3>,Vec3> occupied_odom_;
+};
+}
+
+FILE src/tdt_navigation/include/tdt_navigation/planner.hpp
+#pragma once
+#include "tdt_navigation/core.hpp"
+namespace tdt_navigation {
+struct PlannerLimits {
+  double max_speed,max_acc,budget_s,corridor_range;int iterations;double sample_dt,simplify_m;Time result_age_ns;
+};
+PlanResult plan(const BaseState&,const Goal&,const MapSnapshot&,const PlannerLimits&,Time now);
+bool certify(PlanResult&,const BaseState&,const Goal&,const MapSnapshot&,Time now,Time max_age);
+}
+
+FILE src/tdt_navigation/include/tdt_navigation/ros_inputs.hpp
+#pragma once
+#include "tdt_navigation/core.hpp"
+#include <nav_msgs/msg/odometry.hpp>
+#include <localization_interfaces/msg/frontend_odometry.hpp>
+#include <localization_interfaces/msg/frontend_session.hpp>
+namespace tdt_navigation {
+struct BackendStatus {
+  std::string status;bool pose_trusted=false,tf_frozen=true,tf_published=false;
+  uint64_t epoch=0,generation=0,pose_revision=0;Time stamp_ns=0;
+};
+struct InputFrames {std::string map,odom,imu;};
+BackendStatus parseBackendStatus(const std::string&);
+LocalizationSample associateInputs(const nav_msgs::msg::Odometry&,
+    const localization_interfaces::msg::FrontendOdometry&,
+    const localization_interfaces::msg::FrontendSession&,const BackendStatus&,Time now,Time age,const InputFrames&);
+}
+
+FILE src/tdt_navigation/include/tdt_navigation/supervisor.hpp
+#pragma once
+#include "tdt_navigation/planner.hpp"
+namespace tdt_navigation {
+struct SupervisorLimits {Time pose_age,cloud_age,bridge_age,replan_period,plan_age;double braking,latency_s;};
+struct RuntimeInputs {
+  Time now=0,cloud_stamp=0,bridge_stamp=0;BaseState base;MapSnapshot map;
+  std::optional<Goal> goal;std::optional<PlanResult> completed;
+  bool bridge_ready=false;Version orientation_version;
+};
+struct SupervisorDecision {NavState state=NavState::WAITING;bool motion_allowed=false,request_plan=false;std::string reason;};
+class Supervisor {
+ public:
+  explicit Supervisor(SupervisorLimits);
+  SupervisorDecision step(const RuntimeInputs&);
+  const std::optional<PlanResult>& activePlan()const{return plan_;}
+ private:
+  SupervisorLimits limits_;Time previous_=0,last_request_=0;std::optional<PlanResult> plan_;uint64_t goal_=0;
+};
+}
+
+FILE src/tdt_navigation/include/tdt_navigation/tracker.hpp
+#pragma once
+#include "tdt_navigation/core.hpp"
+namespace tdt_navigation {
+struct TrackingLimits {
+  double max_speed,max_acc,braking,lookahead,position_gain,position_tolerance,settled_speed,settled_s;
+  double localization_error,anchor_error,measurement_error;
+  Time pose_age_ns,plan_age_ns;
+};
+void validateTracking(const TrackingLimits&);
+class Tracker {
+ public:
+  MapVelocity track(const PlanResult&,const BaseState&,const TrackingLimits&,Time now);
+ private:
+  Time last_time_=0;size_t segment_=0;double progress_=0;Version version_;
+  std::vector<Vec2> path_; Vec2 previous_=Vec2::Zero();
+};
+struct ArrivalHistory { Time since=0,last=0;Version version;uint64_t goal=0; };
+bool arrived(const Goal&,const BaseState&,const TrackingLimits&,ArrivalHistory&,Time now);
+}
+
+FILE src/tdt_navigation/include/tdt_navigation/types.hpp
+#pragma once
+#include <Eigen/Geometry>
+#include <cstdint>
+#include <limits>
+#include <optional>
+#include <string>
+#include <vector>
+
+namespace tdt_navigation {
+using Vec2 = Eigen::Vector2d;
+using Vec3 = Eigen::Vector3d;
+using Time = int64_t;
+constexpr double unknown = std::numeric_limits<double>::quiet_NaN();
+struct Version {
+  uint64_t instance_id=0, localization_epoch=0, frame_revision=0, map_revision=0, goal_revision=0;
+};
+struct LocalizationSample {
+  Time stamp_ns=0;
+  Eigen::Isometry3d T_map_imu=Eigen::Isometry3d::Identity();
+  Vec3 linear_imu=Vec3::Constant(unknown), angular_imu=Vec3::Constant(unknown);
+  bool pose_trusted=false;
+  Version version;
+};
+struct JointSample { Time stamp_ns; double yaw_chassis_from_gimbal, yaw_rate; bool valid; };
+struct SiteCalibration {
+  Eigen::Matrix3d R_gimbal_imu=Eigen::Matrix3d::Constant(unknown);
+  Vec3 imu_to_axis_imu=Vec3::Constant(unknown);
+  Vec3 axis_to_base_chassis=Vec3::Constant(unknown);
+  Time joint_tolerance_ns=0;
+};
+struct BaseState {
+  Time stamp_ns=0; Vec2 position_map=Vec2::Constant(unknown), velocity_map=Vec2::Constant(unknown);
+  Version version; bool trusted=false;
+};
+struct MapSnapshot {
+  Time stamp_ns=0; Version version;
+  uint32_t width=0,height=0; double resolution_m=unknown; Vec2 origin_map=Vec2::Constant(unknown);
+  std::vector<uint8_t> cells;
+  bool inflated=false, healthy=false;
+};
+struct Goal { Vec2 position_map; uint64_t revision; };
+struct PlanResult {
+  Version version; Time created_ns=0; std::vector<Vec2> path_map;
+  bool success=false; std::string reason;
+};
+struct MapVelocity {
+  Time stamp_ns=0; Version version; double vx=0,vy=0; bool valid=false;
+};
+enum class NavState { WAITING,READY,MOVING,BLOCKED,ARRIVED,FAULT };
+inline bool sameFrame(const Version& a,const Version& b) {
+  return a.instance_id==b.instance_id && a.localization_epoch==b.localization_epoch && a.frame_revision==b.frame_revision;
+}
+inline bool fresh(Time now,Time stamp,Time age) { return stamp>0 && age>0 && now>=stamp && now-stamp<=age; }
+}
+
+FILE src/tdt_navigation/package.xml
+<?xml version="1.0"?>
+<package format="3">
+  <name>tdt_navigation</name><version>0.1.0</version>
+  <description>T-DT navigation integration with explicit map, time and motion gates.</description>
+  <maintainer email="gaoyuheng123@users.noreply.github.com">gaoyuheng123</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>eigen</depend><depend>libopencv-dev</depend><depend>yaml-cpp</depend>
+  <exec_depend>python3-opencv</exec_depend><exec_depend>python3-yaml</exec_depend>
+  <exec_depend>rosbag2_py</exec_depend><exec_depend>rosidl_runtime_py</exec_depend>
+  <depend>rclcpp</depend><depend>nav_msgs</depend><depend>geometry_msgs</depend>
+  <depend>sensor_msgs</depend><depend>std_msgs</depend><depend>std_srvs</depend>
+  <depend>localization_interfaces</depend><depend>tf2_ros</depend>
+  <exec_depend>launch_ros</exec_depend><exec_depend>bringup</exec_depend>
+  <test_depend>ament_cmake_gtest</test_depend><test_depend>ament_cmake_pytest</test_depend>
+  <test_depend>launch_testing_ament_cmake</test_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>
+
+FILE src/tdt_navigation/src/core/grid_map.cpp
+#include "tdt_navigation/core.hpp"
+#include <algorithm>
+#include <cmath>
+#include <stdexcept>
+
+namespace tdt_navigation {
+void validateGrid(const MapSnapshot& m) {
+  if(m.width==0 || m.height==0 || uint64_t(m.width)*m.height>1000000 ||
+     m.cells.size()!=uint64_t(m.width)*m.height || !std::isfinite(m.resolution_m) || m.resolution_m<=0 ||
+     !m.origin_map.allFinite() || !std::all_of(m.cells.begin(),m.cells.end(),[](auto c){return c==0||c==255;}))
+    throw std::invalid_argument("invalid binary map dimensions, resolution, origin or cells");
+}
+MapSnapshot fromImage(uint32_t w,uint32_t h,double res,Vec2 origin,const std::vector<uint8_t>& pixels) {
+  MapSnapshot m; m.width=w;m.height=h;m.resolution_m=res;m.origin_map=origin;m.cells=pixels;
+  validateGrid(m);
+  for(uint32_t y=0;y<h;++y) std::copy_n(pixels.begin()+(h-1-y)*w,w,m.cells.begin()+y*w);
+  m.healthy=true;return m;
+}
+MapSnapshot fromOccupancy(uint32_t w,uint32_t h,double res,Vec2 origin,const std::vector<int8_t>& data) {
+  MapSnapshot m;m.width=w;m.height=h;m.resolution_m=res;m.origin_map=origin;
+  m.cells.reserve(data.size());
+  for(auto x:data) {
+    if(x< -1 || x>100) throw std::invalid_argument("invalid OccupancyGrid value");
+    m.cells.push_back(x==0?255:0);
+  }
+  validateGrid(m);m.healthy=true;return m;
+}
+MapSnapshot buildHardGrid(const MapSnapshot& raw,double radius,double margin) {
+  validateGrid(raw);
+  if(raw.inflated || !std::isfinite(radius)||!std::isfinite(margin)||radius<0||margin<0)
+    throw std::invalid_argument("inflation requires raw map and finite nonnegative radii");
+  MapSnapshot out=raw;
+  const double r=radius+margin;
+  if(r/raw.resolution_m>std::max(raw.width,raw.height)) {
+    std::fill(out.cells.begin(),out.cells.end(),0);out.inflated=true;return out;
+  }
+  const int n=std::ceil(r/raw.resolution_m+1);
+  for(int y=0;y<int(raw.height);++y) for(int x=0;x<int(raw.width);++x) {
+    const double edge=std::min({x+.5,y+.5,raw.width-x-.5,raw.height-y-.5})*raw.resolution_m;
+    if(edge<=r) out.cells[y*raw.width+x]=0;
+    if(raw.cells[y*raw.width+x]!=0) continue;
+    for(int dy=-n;dy<=n;++dy) for(int dx=-n;dx<=n;++dx) {
+      int xx=x+dx,yy=y+dy;
+      if(xx<0||yy<0||xx>=int(raw.width)||yy>=int(raw.height)) continue;
+      // Cell-square coverage, not just center-to-center distance.
+      if(std::hypot(std::max(0.,std::abs(dx)-1.),std::max(0.,std::abs(dy)-1.))*raw.resolution_m<=r)
+        out.cells[yy*raw.width+xx]=0;
+    }
+  }
+  out.inflated=true;
+  return out;
+}
+namespace {
+bool cellFree(const MapSnapshot& m,int x,int y) {
+  return x>=0 && y>=0 && x<int(m.width)&&y<int(m.height)&&m.cells[size_t(y)*m.width+x]==255;
+}
+bool validMetadata(const MapSnapshot& m) {
+  return m.width && m.height && m.cells.size()==uint64_t(m.width)*m.height &&
+    std::isfinite(m.resolution_m)&&m.resolution_m>0&&m.origin_map.allFinite();
+}
+}
+bool pointFree(const MapSnapshot& m,const Vec2& p) {
+  if(!validMetadata(m)||!p.allFinite())return false;
+  const Vec2 u=(p-m.origin_map)/m.resolution_m;
+  if(u.x()<0||u.y()<0||u.x()>=m.width||u.y()>=m.height)return false;
+  return cellFree(m,std::floor(u.x()),std::floor(u.y()));
+}
+bool segmentFree(const MapSnapshot& m,const Vec2& a,const Vec2& b) {
+  if(!pointFree(m,a)||!pointFree(m,b))return false;
+  const Vec2 u=(a-m.origin_map)/m.resolution_m,v=(b-m.origin_map)/m.resolution_m,d=v-u;
+  int x=std::floor(u.x()),y=std::floor(u.y()),ex=std::floor(v.x()),ey=std::floor(v.y());
+  const int sx=(d.x()>0)-(d.x()<0),sy=(d.y()>0)-(d.y()<0);
+  const double inf=std::numeric_limits<double>::infinity();
+  double tx=sx?((sx>0?x+1:x)-u.x())/d.x():inf;
+  double ty=sy?((sy>0?y+1:y)-u.y())/d.y():inf;
+  const double dx=sx?std::abs(1/d.x()):inf,dy=sy?std::abs(1/d.y()):inf;
+  for(uint64_t n=0;n<=uint64_t(m.width)+m.height+2;++n) {
+    if(!cellFree(m,x,y))return false;
+    if(x==ex&&y==ey)return true;
+    if(std::abs(tx-ty)<1e-12) {
+      if(!cellFree(m,x+sx,y)||!cellFree(m,x,y+sy))return false;
+      x+=sx;y+=sy;tx+=dx;ty+=dy;
+    } else if(tx<ty) {x+=sx;tx+=dx;} else {y+=sy;ty+=dy;}
+  }
+  return false;
+}
+}
+
+FILE src/tdt_navigation/src/core/obstacles.cpp
+#include "tdt_navigation/obstacles.hpp"
+#include <algorithm>
+#include <cmath>
+#include <stdexcept>
+namespace tdt_navigation {
+ObstacleLayer::ObstacleLayer(MapSnapshot m,ObstacleLimits l):static_(std::move(m)),limits_(l) {
+  validateGrid(static_);
+  for(double value:{l.ground_z,l.min_height,l.max_height,l.self_radius,l.max_range,l.evidence_resolution,l.radius,l.margin})
+    if(!std::isfinite(value))throw std::invalid_argument("unknown obstacle geometry");
+  if(static_.inflated||l.max_height<=l.min_height||l.self_radius<0||l.max_range<=l.self_radius||
+     l.evidence_resolution<=0||l.radius<0||l.margin<0||l.max_age_ns<=0||l.max_evidence_cells==0)
+    throw std::invalid_argument("invalid obstacle limits or already inflated static map");
+  last_=buildHardGrid(static_,l.radius,l.margin);last_.healthy=false;
+}
+MapSnapshot ObstacleLayer::snapshot(Time now) const {
+  auto out=last_;out.healthy=last_.healthy&&fresh(now,last_stamp_,limits_.max_age_ns);return out;
+}
+MapSnapshot ObstacleLayer::update(const SynchronizedCloud& c,Time now) {
+  if(!sameFrame(c.version,last_.version)) { occupied_odom_.clear();last_stamp_=0; }
+  if(!fresh(now,c.stamp_ns,limits_.max_age_ns)||c.stamp_ns<=last_stamp_||
+     !c.T_map_odom.matrix().allFinite()||!c.T_odom_imu.matrix().allFinite()||!c.base_odom.allFinite()) {
+    last_.healthy=false;return snapshot(now);
+  }
+  const Vec3 origin=c.T_odom_imu.translation();
+  std::vector<Vec3> hits;
+  for(const auto& p:c.points_imu) {
+    if(!p.allFinite()||p.norm()>limits_.max_range)continue;
+    Vec3 odom=c.T_odom_imu*p;
+    if((odom-c.base_odom).head<2>().norm()<limits_.self_radius)continue;
+    const double h=(c.T_map_odom*odom).z()-limits_.ground_z;
+    // Only rays in the configured collision-height band can clear obstacles.
+    if(h<limits_.min_height||h>limits_.max_height)continue;
+    hits.push_back(odom);
+  }
+  // Existing evidence survives occlusion and arbitrary elapsed time. Only a
+  // measured ray that passes the old occupied voxel can revoke that evidence.
+  for(const auto& end:hits) {
+    Vec3 ray=end-origin;const double len=ray.norm();if(len<=limits_.evidence_resolution)continue;
+    ray/=len;
+    for(auto it=occupied_odom_.begin();it!=occupied_odom_.end();) {
+      Vec3 offset=it->second-origin;double distance=offset.dot(ray);
+      if(distance>limits_.self_radius && distance<len-limits_.evidence_resolution &&
+         (offset-distance*ray).norm()<limits_.evidence_resolution*.25)
+        it=occupied_odom_.erase(it);
+      else ++it;
+    }
+  }
+  for(const auto& p:hits) {
+    std::array<int64_t,3> key;
+    for(int k=0;k<3;++k)key[k]=std::floor(p[k]/limits_.evidence_resolution);
+    if(occupied_odom_.find(key)==occupied_odom_.end()&&occupied_odom_.size()>=limits_.max_evidence_cells) {
+      last_.healthy=false;return snapshot(now); // retain evidence, never evict to free space
+    }
+    occupied_odom_[key]=p;
+  }
+  MapSnapshot merged=static_;
+  for(const auto& entry:occupied_odom_) {
+    Vec2 p=(c.T_map_odom*entry.second).head<2>();
+    // Reproject retained odom evidence, conservatively covering its voxel extent.
+    const double extent=limits_.evidence_resolution*std::sqrt(2.);
+    Vec2 lo=(p-Vec2::Constant(extent)-merged.origin_map)/merged.resolution_m;
+    Vec2 hi=(p+Vec2::Constant(extent)-merged.origin_map)/merged.resolution_m;
+    int minx=std::max(0,int(std::floor(lo.x()))),maxx=std::min(int(merged.width)-1,int(std::floor(hi.x())));
+    int miny=std::max(0,int(std::floor(lo.y()))),maxy=std::min(int(merged.height)-1,int(std::floor(hi.y())));
+    for(int y=miny;y<=maxy;++y)for(int x=minx;x<=maxx;++x)merged.cells[y*merged.width+x]=0;
+  }
+  auto out=buildHardGrid(merged,limits_.radius,limits_.margin);
+  out.version=c.version;
+  out.version.map_revision=last_.version.map_revision+(out.cells!=last_.cells||!sameFrame(c.version,last_.version));
+  out.stamp_ns=c.stamp_ns;out.healthy=true;last_=out;last_stamp_=c.stamp_ns;
+  return out;
+}
+}
+
+FILE src/tdt_navigation/src/core/planner.cpp
+#include "tdt_navigation/planner.hpp"
+#include "yastar.hpp"
+#include "minimumSnap.hpp"
+#include <chrono>
+#include <cmath>
+namespace tdt_navigation {
+bool certify(PlanResult& p,const BaseState& b,const Goal& g,const MapSnapshot& m,Time now,Time age) {
+  if(!p.success||!b.trusted||!m.healthy||!b.position_map.allFinite()||!b.velocity_map.allFinite()||
+     !g.position_map.allFinite()||!sameFrame(p.version,b.version)||!sameFrame(p.version,m.version)||
+     p.version.goal_revision!=g.revision||!fresh(now,p.created_ns,age)||p.path_map.size()<2||
+     (p.path_map.back()-g.position_map).norm()>1e-5)return false;
+  if(!segmentFree(m,b.position_map,p.path_map.front()))return false;
+  for(size_t i=1;i<p.path_map.size();++i)
+    if(!segmentFree(m,p.path_map[i-1],p.path_map[i]))return false;
+  p.version.map_revision=m.version.map_revision;return true;
+}
+PlanResult plan(const BaseState& b,const Goal& g,const MapSnapshot& m,const PlannerLimits& l,Time now) {
+  PlanResult p;p.created_ns=now;p.version=m.version;p.version.goal_revision=g.revision;
+  p.reason="invalid input, limits, version or endpoints";
+  for(double x:{l.max_speed,l.max_acc,l.budget_s,l.corridor_range,l.sample_dt,l.simplify_m})
+    if(!std::isfinite(x)||x<=0)return p;
+  if(l.max_speed>1||l.iterations<=0||l.iterations>100||l.result_age_ns<=0||!b.trusted||!b.velocity_map.allFinite()||
+     !m.healthy||!sameFrame(b.version,m.version)||!pointFree(m,b.position_map)||!pointFree(m,g.position_map))return p;
+  validateGrid(m);
+  const auto begin=std::chrono::steady_clock::now();
+  // All library coordinates are local to this snapshot. The final continuous
+  // map-frame endpoints and every segment are checked by the integration layer.
+  YAstar search(m.width,m.height,m.resolution_m,0,0);
+  search.setCostWeight(1);
+  search.setMap(m.width,m.height,const_cast<uint8_t*>(m.cells.data()));
+  auto raw=search.search((b.position_map-m.origin_map).cast<float>(),(g.position_map-m.origin_map).cast<float>());
+  if(raw.size()<2) {p.reason="T-DT search: no route";return p;}
+  auto path=search.simplifyPath(raw,l.simplify_m);
+  if(path.size()<2){p.reason="T-DT simplification: no route";return p;}
+  path.front()=(b.position_map-m.origin_map).cast<float>();
+  path.back()=(g.position_map-m.origin_map).cast<float>();
+  MinimumSnap optimizer;MinimumSnap::Map cells(m.height,m.width);
+  std::copy(m.cells.begin(),m.cells.end(),cells.data());
+  optimizer.setMap(cells,m.resolution_m,0,0);optimizer.setStrictCollision(true);
+  optimizer.setTL(l.budget_s);optimizer.setDt(l.sample_dt);
+  MinimumSnap::SolveInput input;input.setBackend(MinimumSnap::Backend::OSQPCorridor);
+  input.setPath(path);input.setInitVel(b.velocity_map.cast<float>());
+  input.setMaxSpeed(l.max_speed);input.setMaxAcc(l.max_acc);
+  input.setMaxCorridorRange(l.corridor_range);input.setCollisionCheckIter(l.iterations);
+  auto output=optimizer.solve(input);
+  double elapsed=std::chrono::duration<double>(std::chrono::steady_clock::now()-begin).count();
+  if(elapsed>l.budget_s){p.reason="planning budget exceeded; completed result discarded";return p;}
+  if(!output.success||output.path.size()<2){p.reason="T-DT OSQPCorridor failed: "+std::to_string(int(output.failure));return p;}
+  for(const auto& v:output.path)p.path_map.push_back(v.cast<double>()+m.origin_map);
+  p.path_map.front()=b.position_map;p.path_map.back()=g.position_map;
+  p.success=true;
+  if(!certify(p,b,g,m,now,l.result_age_ns)){p.success=false;p.reason="continuous trajectory collision/version check failed";return p;}
+  p.reason="T-DT OSQPCorridor geometry certified";return p;
+}
+}
+
+FILE src/tdt_navigation/src/core/reference_point.cpp
+#include "tdt_navigation/core.hpp"
+#include <cmath>
+
+namespace tdt_navigation {
+BaseState makeBaseState(const LocalizationSample& l,const std::optional<JointSample>& j,const SiteCalibration& c) {
+  BaseState b; b.stamp_ns=l.stamp_ns;b.version=l.version;
+  const auto& R=l.T_map_imu.linear();
+  auto rotation=[](const Eigen::Matrix3d& m) {
+    return m.allFinite() && (m.transpose()*m-Eigen::Matrix3d::Identity()).norm()<1e-6 && std::abs(m.determinant()-1)<1e-6;
+  };
+  if(!l.pose_trusted || l.stamp_ns<=0 || !l.T_map_imu.matrix().allFinite() || !rotation(R) ||
+     !rotation(c.R_gimbal_imu) || !c.imu_to_axis_imu.allFinite() || !c.axis_to_base_chassis.allFinite() ||
+     !l.linear_imu.allFinite() || !l.angular_imu.allFinite()) return b;
+  const Vec3 r_axis=R*c.imu_to_axis_imu;
+  Vec3 p=l.T_map_imu.translation()+r_axis;
+  const Vec3 omega=R*l.angular_imu;
+  Vec3 v=R*l.linear_imu+omega.cross(r_axis);
+  if(c.axis_to_base_chassis.norm()>0) {
+    if(!j || !j->valid || !std::isfinite(j->yaw_chassis_from_gimbal) || !std::isfinite(j->yaw_rate) ||
+       c.joint_tolerance_ns<=0 || std::abs(static_cast<long double>(j->stamp_ns)-l.stamp_ns)>c.joint_tolerance_ns) return b;
+    const Eigen::Matrix3d R_map_chassis=R*c.R_gimbal_imu.transpose()*
+      Eigen::AngleAxisd(-j->yaw_chassis_from_gimbal,Vec3::UnitZ()).toRotationMatrix();
+    const Vec3 r_base=R_map_chassis*c.axis_to_base_chassis;
+    p+=r_base;
+    v+=(omega-R_map_chassis*Vec3::UnitZ()*j->yaw_rate).cross(r_base);
+  }
+  b.position_map=p.head<2>();b.velocity_map=v.head<2>();b.trusted=p.allFinite()&&v.allFinite();
+  return b;
+}
+}
+
+FILE src/tdt_navigation/src/core/supervisor.cpp
+#include "tdt_navigation/supervisor.hpp"
+#include <cmath>
+#include <stdexcept>
+namespace tdt_navigation {
+Supervisor::Supervisor(SupervisorLimits l):limits_(l) {
+  if(l.pose_age<=0||l.cloud_age<=0||l.bridge_age<=0||l.replan_period<=0||l.plan_age<=0||
+     !std::isfinite(l.braking)||l.braking<=0||!std::isfinite(l.latency_s)||l.latency_s<0)
+    throw std::invalid_argument("invalid supervisor timing/braking limits");
+}
+SupervisorDecision Supervisor::step(const RuntimeInputs& i) {
+  SupervisorDecision d;
+  const bool backwards=previous_&&i.now<previous_;previous_=i.now;
+  if(backwards||!i.base.trusted||!i.base.position_map.allFinite()||!i.base.velocity_map.allFinite()||
+     !fresh(i.now,i.base.stamp_ns,limits_.pose_age)||!fresh(i.now,i.cloud_stamp,limits_.cloud_age)||
+     !i.map.healthy||!sameFrame(i.base.version,i.map.version)||!i.bridge_ready||
+     !fresh(i.now,i.bridge_stamp,limits_.bridge_age)||!sameFrame(i.base.version,i.orientation_version)) {
+    plan_.reset();last_request_=0;d.state=NavState::FAULT;d.reason="input, clock, coordinate or bridge untrusted";return d;
+  }
+  if(!i.goal){plan_.reset();goal_=0;d.state=NavState::READY;d.reason="no goal";return d;}
+  if(goal_!=i.goal->revision){plan_.reset();last_request_=0;goal_=i.goal->revision;}
+  if(!pointFree(i.map,i.goal->position_map)||!pointFree(i.map,i.base.position_map)) {
+    plan_.reset();d.state=NavState::BLOCKED;d.reason="goal or base not in free space";return d;
+  }
+  if(i.completed) {
+    auto result=*i.completed;
+    if(certify(result,i.base,*i.goal,i.map,i.now,limits_.plan_age))plan_=std::move(result);
+    else plan_.reset();
+  }
+  if(plan_&&!certify(*plan_,i.base,*i.goal,i.map,i.now,limits_.plan_age))plan_.reset();
+  double speed=i.base.velocity_map.norm();
+  if(speed>0) {
+    const double distance=speed*limits_.latency_s+speed*speed/(2*limits_.braking);
+    const Vec2 stop=i.base.position_map+i.base.velocity_map*(distance/speed);
+    if(!segmentFree(i.map,i.base.position_map,stop)) {
+      plan_.reset();d.state=NavState::BLOCKED;d.reason="obstacle in stopping corridor";
+      if(!last_request_||i.now-last_request_>=limits_.replan_period){last_request_=i.now;d.request_plan=true;}
+      return d;
+    }
+  }
+  d.motion_allowed=plan_.has_value();d.state=plan_?NavState::MOVING:NavState::BLOCKED;
+  if(!last_request_||i.now-last_request_>=limits_.replan_period){last_request_=i.now;d.request_plan=true;}
+  d.reason=plan_?"current geometry certified":"waiting for certified T-DT route";return d;
+}
+}
+
+FILE src/tdt_navigation/src/core/tracker.cpp
+#include "tdt_navigation/tracker.hpp"
+#include <algorithm>
+#include <cmath>
+#include <stdexcept>
+namespace tdt_navigation {
+void validateTracking(const TrackingLimits& l) {
+  for(double x:{l.max_speed,l.max_acc,l.braking,l.lookahead,l.position_gain,l.position_tolerance,l.settled_speed,l.settled_s})
+    if(!std::isfinite(x)||x<=0)throw std::invalid_argument("tracking limits must be finite and positive");
+  for(double x:{l.localization_error,l.anchor_error,l.measurement_error})
+    if(!std::isfinite(x)||x<0)throw std::invalid_argument("unknown or invalid error budget");
+  if(l.max_speed>1||l.position_tolerance+l.localization_error+l.anchor_error+l.measurement_error>.10||
+     l.pose_age_ns<=0||l.plan_age_ns<=0)throw std::invalid_argument("tracking speed/error/time budget violated");
+}
+MapVelocity Tracker::track(const PlanResult& p,const BaseState& b,const TrackingLimits& l,Time now) {
+  validateTracking(l);MapVelocity out;out.stamp_ns=now;out.version=b.version;
+  if(!p.success||!b.trusted||!sameFrame(p.version,b.version)||!fresh(now,b.stamp_ns,l.pose_age_ns)||
+     !fresh(now,p.created_ns,l.plan_age_ns)||!b.position_map.allFinite()||!b.velocity_map.allFinite()||p.path_map.size()<2||
+     (last_time_&&now<=last_time_)) {last_time_=0;return out;}
+  for(const auto& x:p.path_map)if(!x.allFinite()){last_time_=0;return out;}
+  bool changed=!sameFrame(version_,p.version)||version_.goal_revision!=p.version.goal_revision||path_.size()!=p.path_map.size();
+  if(!changed)for(size_t i=0;i<path_.size();++i)if(path_[i]!=p.path_map[i]){changed=true;break;}
+  if(changed){path_=p.path_map;segment_=0;progress_=0;previous_=b.velocity_map;version_=p.version;}
+  const double dt=last_time_?(now-last_time_)*1e-9:0;last_time_=now;
+  if(dt>l.pose_age_ns*1e-9){last_time_=0;return out;}
+  // Walk forward only along the current branch, never nearest-point over the
+  // whole path (which could jump to a later branch at a self intersection).
+  while(segment_+1<path_.size()) {
+    Vec2 d=path_[segment_+1]-path_[segment_];double len=d.norm();
+    if(len<1e-9){++segment_;progress_=0;continue;}
+    progress_=std::max(progress_,std::clamp((b.position_map-path_[segment_]).dot(d)/len,0.,len));
+    if(progress_>=len-1e-9 && segment_+2<path_.size()){++segment_;progress_=0;continue;}
+    break;
+  }
+  if(segment_+1>=path_.size()){out.valid=true;return out;}
+  Vec2 delta=path_[segment_+1]-path_[segment_];double len=delta.norm();
+  Vec2 projection=path_[segment_]+delta*(len>0?progress_/len:0.);
+  double remaining=std::max(0.,len-progress_);
+  for(size_t i=segment_+2;i<path_.size();++i)remaining+=(path_[i]-path_[i-1]).norm();
+  Vec2 target=projection;double ahead=l.lookahead;
+  for(size_t i=segment_;i+1<path_.size();++i) {
+    Vec2 from=i==segment_?projection:path_[i];Vec2 diff=path_[i+1]-from;double n=diff.norm();
+    if(n>ahead){target=from+diff*(ahead/n);ahead=0;break;}
+    target=path_[i+1];ahead-=n;
+  }
+  const double goal_distance=(path_.back()-b.position_map).norm();
+  double cap=std::min(l.max_speed,std::sqrt(2*l.braking*std::max(remaining,goal_distance)));
+  Vec2 desired=Vec2::Zero(),dir=target-b.position_map;
+  if(remaining<l.lookahead)desired=l.position_gain*(path_.back()-b.position_map);
+  else if(dir.norm()>1e-9)desired=cap*dir.normalized()+l.position_gain*(projection-b.position_map);
+  if(goal_distance<=l.position_tolerance*.5)desired.setZero();
+  if(desired.norm()>cap)desired*=cap/desired.norm();
+  Vec2 change=desired-previous_;
+  double acc=desired.norm()<previous_.norm()?l.braking:l.max_acc;
+  if(change.norm()>acc*dt && change.norm()>0)change*=acc*dt/change.norm();
+  Vec2 velocity=previous_+change;
+  if(velocity.norm()>l.max_speed)velocity*=l.max_speed/velocity.norm();
+  previous_=velocity;out.vx=velocity.x();out.vy=velocity.y();out.valid=true;return out;
+}
+bool arrived(const Goal& g,const BaseState& b,const TrackingLimits& l,ArrivalHistory& h,Time now) {
+  validateTracking(l);
+  if(!sameFrame(h.version,b.version)||h.goal!=g.revision||now<h.last){h={};h.version=b.version;h.goal=g.revision;}
+  h.last=now;
+  if(!b.trusted||!fresh(now,b.stamp_ns,l.pose_age_ns)||!b.position_map.allFinite()||!b.velocity_map.allFinite()||
+     !g.position_map.allFinite()||(b.position_map-g.position_map).norm()>l.position_tolerance||b.velocity_map.norm()>l.settled_speed) {
+    h.since=0;return false;
+  }
+  if(h.since==0)h.since=now;
+  return now>=h.since && (now-h.since)*1e-9>=l.settled_s;
+}
+}
+
+FILE src/tdt_navigation/src/io/ros_inputs.cpp
+#include "tdt_navigation/ros_inputs.hpp"
+#include <charconv>
+#include <map>
+#include <stdexcept>
+namespace tdt_navigation {
+BackendStatus parseBackendStatus(const std::string& text) {
+  std::map<std::string,std::string> fields;
+  for(size_t start=0;start<text.size();) {
+    auto end=text.find(';',start);if(end==std::string::npos)end=text.size();
+    auto eq=text.find('=',start);
+    if(eq==std::string::npos||eq>=end||!fields.emplace(text.substr(start,eq-start),text.substr(eq+1,end-eq-1)).second)
+      throw std::invalid_argument("malformed/duplicate backend state field");
+    start=end+1;
+  }
+  auto get=[&](const char* name)->std::string {
+    auto it=fields.find(name);if(it==fields.end())throw std::invalid_argument(std::string("missing state field: ")+name);return it->second;
+  };
+  auto boolean=[&](const char* name){auto v=get(name);if(v!="true"&&v!="false")throw std::invalid_argument("invalid state boolean");return v=="true";};
+  auto integer=[&](const char* name){auto v=get(name);uint64_t n;auto r=std::from_chars(v.data(),v.data()+v.size(),n);
+    if(r.ec!=std::errc()||r.ptr!=v.data()+v.size())throw std::invalid_argument("invalid state integer");return n;};
+  BackendStatus out;out.status=get("status");out.pose_trusted=boolean("pose_trusted");
+  out.tf_frozen=boolean("tf_frozen");out.tf_published=boolean("tf_published");
+  out.epoch=integer("epoch");out.generation=integer("generation");out.pose_revision=integer("pose_revision");
+  auto stamp=integer("stamp_ns");if(stamp>uint64_t(INT64_MAX))throw std::invalid_argument("backend time overflow");out.stamp_ns=stamp;
+  if(out.status!="INITIALIZING"&&out.status!="NORMAL"&&out.status!="OBS_DEGRADED"&&out.status!="SUSPECT"&&out.status!="LOST")
+    throw std::invalid_argument("unknown backend status");
+  if(out.pose_trusted!=(out.status=="NORMAL"||out.status=="OBS_DEGRADED"))throw std::invalid_argument("inconsistent backend trusted flag");
+  return out;
+}
+LocalizationSample associateInputs(const nav_msgs::msg::Odometry& o,
+    const localization_interfaces::msg::FrontendOdometry& p,
+    const localization_interfaces::msg::FrontendSession& s,const BackendStatus& state,Time now,Time age,const InputFrames& frames) {
+  LocalizationSample l;
+  auto stamp=[](const builtin_interfaces::msg::Time& t)->Time{return Time(t.sec)*1000000000+t.nanosec;};
+  l.stamp_ns=stamp(o.header.stamp);l.version.instance_id=s.instance_id;l.version.localization_epoch=s.epoch;
+  if(frames.map.empty()||frames.odom.empty()||frames.imu.empty()||o.header.frame_id!=frames.map||o.child_frame_id!=frames.imu||
+     p.odometry.header.frame_id!=frames.odom||p.odometry.child_frame_id!=frames.imu||o.header.stamp.nanosec>=1000000000||
+     p.odometry.header.stamp.nanosec>=1000000000||!fresh(now,l.stamp_ns,age)||l.stamp_ns!=stamp(p.odometry.header.stamp)||
+     state.stamp_ns!=l.stamp_ns||!state.pose_trusted||state.tf_frozen||!state.tf_published||s.failed||s.reset_required||
+     s.instance_id==0||s.instance_id!=p.instance_id||s.epoch!=p.epoch||s.epoch!=state.epoch)return l;
+  const auto& q=o.pose.pose.orientation;Eigen::Quaterniond rotation(q.w,q.x,q.y,q.z);
+  const auto& t=o.pose.pose.position;const auto& v=o.twist.twist.linear;const auto& w=o.twist.twist.angular;
+  l.T_map_imu.translation()=Vec3(t.x,t.y,t.z);l.linear_imu={v.x,v.y,v.z};l.angular_imu={w.x,w.y,w.z};
+  if(!rotation.coeffs().allFinite()||std::abs(rotation.norm()-1)>1e-6||!l.T_map_imu.translation().allFinite()||
+     !l.linear_imu.allFinite()||!l.angular_imu.allFinite())return l;
+  l.T_map_imu.linear()=rotation.normalized().toRotationMatrix();l.pose_trusted=true;return l;
+}
+}
+
+FILE src/tdt_navigation/test/algorithms_test.cpp
+#include <gtest/gtest.h>
+#include "yastar.hpp"
+#include "kinodynamicAstar.hpp"
+#include "minimumSnap.hpp"
+#include <chrono>
+
+TEST(TdtAlgorithms, WallGapAndSealedWall) {
+  std::vector<unsigned char> grid(120 * 80, 255);
+  for (int y = 0; y < 80; ++y)
+    if (y < 30 || y > 50) grid[y * 120 + 60] = 0;
+  YAstar search(120, 80, 0.1f, 0.f, 0.f);
+  search.setCostWeight(0.f);
+  search.setMap(120, 80, grid.data());
+  search.initCostMap();
+  auto path = search.search({2.f, 4.f}, {10.f, 4.f});
+  ASSERT_GT(path.size(), 1u);
+  for (size_t i = 1; i < path.size(); ++i) {
+    const int n = std::max(1, static_cast<int>(std::ceil((path[i]-path[i-1]).norm()/0.025)));
+    for (int k = 0; k <= n; ++k) {
+      auto p = (path[i-1] + (path[i]-path[i-1]) * (float(k)/n)).eval();
+      int x = std::floor(p.x()/0.1), y = std::floor(p.y()/0.1);
+      ASSERT_GE(x, 0); ASSERT_LT(x, 120); ASSERT_GE(y, 0); ASSERT_LT(y, 80);
+      ASSERT_EQ(grid[y*120+x], 255);
+    }
+  }
+  for (int y = 0; y < 80; ++y) grid[y*120+60] = 0;
+  search.setMap(120, 80, grid.data());
+  search.initCostMap();
+  auto failed = search.search({2.f, 4.f}, {10.f, 4.f});
+  // Upstream's documented failure sentinel is the start point, not an empty vector.
+  ASSERT_EQ(failed.size(), 1u);
+  EXPECT_GT((failed.back()-Eigen::Vector2f(10,4)).norm(), 1.f);
+}
+
+TEST(TdtAlgorithms, CorridorOptimizerActuallySolvesAndReportsFailure) {
+  MinimumSnap optimizer;
+  MinimumSnap::Map map = MinimumSnap::Map::Constant(80,120,255);
+  optimizer.setMap(map, 0.1f, 0.f, 0.f);
+  optimizer.setStrictCollision(true);
+  optimizer.setTL(1.0);
+  MinimumSnap::SolveInput input;
+  input.setBackend(MinimumSnap::Backend::OSQPCorridor);
+  input.setPath({{2,4},{4,4},{6,4}});
+  input.setMaxSpeed(1.0); input.setMaxAcc(1.0);
+  input.setMaxCorridorRange(1.0);
+  input.setInitVel({0,0});
+  auto result = optimizer.solve(input);
+  ASSERT_TRUE(result.success);
+  ASSERT_GT(result.path.size(), 1u);
+  for (auto& p : result.path) EXPECT_TRUE(p.allFinite());
+  for (size_t i=1; i<result.path.size(); ++i)
+    EXPECT_FALSE(optimizer.lineInObsticle(result.path[i-1],result.path[i]));
+  input.setCollisionCheckIter(0);
+  EXPECT_FALSE(optimizer.solve(input).success);
+  MinimumSnap::SolveInput empty;
+  EXPECT_FALSE(optimizer.solve(empty).success);
+}
+
+FILE src/tdt_navigation/test/consumer/CMakeLists.txt
+cmake_minimum_required(VERSION 3.16)
+project(tdt_navigation_consumer LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+find_package(tdt_navigation REQUIRED)
+add_executable(consumer main.cpp)
+target_link_libraries(consumer tdt_navigation::tdt_navigation_core tdt_navigation::tdt_nav_algorithms)
+
+FILE src/tdt_navigation/test/consumer/main.cpp
+#include <tdt_navigation/core.hpp>
+#include <yastar.hpp>
+#include <minimumSnap.hpp>
+int main() {
+  auto m=tdt_navigation::fromOccupancy(3,2,.1,{0,0},{0,100,0,0,0,0});
+  if(!tdt_navigation::pointFree(m,{.01,.01})||tdt_navigation::pointFree(m,{.11,.01}))return 1;
+  YAstar search(3,2,.1,0,0);search.setMap(3,2,m.cells.data());search.setCostWeight(1);
+  auto p=search.search({0,0},{.2,.1});
+  MinimumSnap solver;MinimumSnap::SolveInput empty;
+  return p.size()>1&&!solver.solve(empty).success?0:2;
+}
+
+FILE src/tdt_navigation/test/grid_map_test.cpp
+#include <gtest/gtest.h>
+#include "tdt_navigation/core.hpp"
+using namespace tdt_navigation;
+TEST(GridMap, AsymmetricImageAndOccupancySemantics) {
+  auto m=fromImage(3,2,.1,{1,2},{0,255,255,255,255,0});
+  EXPECT_EQ(m.cells,(std::vector<uint8_t>{255,255,0,0,255,255}));
+  EXPECT_FALSE(pointFree(m,{1.01,2.11})); EXPECT_FALSE(pointFree(m,{1.21,2.01}));
+  EXPECT_TRUE(pointFree(m,{1.01,2.01}));
+  auto r=fromOccupancy(3,2,.05,{-1,-2},{0,100,-1,0,0,0});
+  EXPECT_EQ(r.cells,(std::vector<uint8_t>{255,0,0,255,255,255}));
+  EXPECT_FALSE(pointFree(r,{-1.001,-2}));
+  EXPECT_FALSE(pointFree(r,{-1+3*.05,-2}));
+  EXPECT_FALSE(pointFree(r,{NAN,0}));
+  EXPECT_THROW(fromImage(3,2,0,{0,0},std::vector<uint8_t>(6,255)),std::invalid_argument);
+  EXPECT_THROW(fromImage(3,2,.1,{0,0},{255}),std::invalid_argument);
+  EXPECT_THROW(fromImage(3,2,.1,{NAN,0},std::vector<uint8_t>(6,255)),std::invalid_argument);
+  EXPECT_THROW(fromImage(3,2,.1,{0,0},std::vector<uint8_t>(6,127)),std::invalid_argument);
+}
+TEST(GridMap, OneInflationClosesNarrowCorridorAndMapBoundary) {
+  auto raw=fromOccupancy(20,20,.1,{0,0},std::vector<int8_t>(400,0));
+  for(int y=0;y<20;++y) { raw.cells[y*20+7]=0;raw.cells[y*20+12]=0; }
+  auto hard=buildHardGrid(raw,.25,.02);
+  EXPECT_FALSE(pointFree(hard,{1,1})); EXPECT_FALSE(pointFree(hard,{.01,.01}));
+  EXPECT_THROW(buildHardGrid(hard,.25,.02),std::invalid_argument);
+  EXPECT_TRUE(pointFree(raw,{1,1}));
+}
+TEST(GridMap, ContinuousSegmentSupercoverRejectsCornerCut) {
+  auto m=fromOccupancy(3,3,1,{0,0},std::vector<int8_t>(9,0));
+  m.cells[1]=0;
+  EXPECT_FALSE(segmentFree(m,{.5,.5},{1.5,1.5}));
+  EXPECT_TRUE(segmentFree(m,{.1,.1},{.1,2.9}));
+  EXPECT_FALSE(segmentFree(m,{-.1,.1},{.1,.1}));
+  EXPECT_FALSE(segmentFree(m,{.1,.1},{INFINITY,.1}));
+}
+
+FILE src/tdt_navigation/test/obstacles_test.cpp
+#include <gtest/gtest.h>
+#include "tdt_navigation/obstacles.hpp"
+using namespace tdt_navigation;
+static MapSnapshot field() { return fromOccupancy(120,80,.1,{0,0},std::vector<int8_t>(120*80,0)); }
+static SynchronizedCloud scan(Time t) {
+  SynchronizedCloud c; c.stamp_ns=t;c.version.instance_id=1;c.version.localization_epoch=1;
+  c.T_odom_imu=Eigen::Isometry3d::Identity();c.T_odom_imu.translation()=Vec3(1,4,0);
+  c.T_map_odom=Eigen::Isometry3d::Identity(); c.base_odom={1,4,0};return c;
+}
+static ObstacleLimits limits() { return {0,.15,1.5,.25,5,.1,.0,.0,1000000000,10000}; }
+TEST(Obstacles, OccupiedUntilObservedFreeAndStaticNeverCleared) {
+  auto map=field();map.cells[40*120+60]=0;
+  ObstacleLayer layer(map,limits());
+  auto c=scan(1000000000);c.points_imu={{2,0,.5},{.01,0,.5},{2,0,0},{NAN,0,0}};
+  auto a=layer.update(c,c.stamp_ns);
+  ASSERT_TRUE(a.healthy);EXPECT_FALSE(pointFree(a,{3.01,4.01}));
+  auto rev=a.version.map_revision;
+  c.stamp_ns+=100000000;c.points_imu={{2,0,.5}};
+  auto same=layer.update(c,c.stamp_ns); EXPECT_EQ(same.version.map_revision,rev);
+  c.stamp_ns+=100000000;c.points_imu.clear();
+  auto hidden=layer.update(c,c.stamp_ns);EXPECT_FALSE(pointFree(hidden,{3.01,4.01}));
+  // The clearing ray must pass through the former 3D hit, not below it.
+  c.stamp_ns+=100000000;c.points_imu={{4,0,1.0}};
+  auto cleared=layer.update(c,c.stamp_ns);EXPECT_TRUE(pointFree(cleared,{3.01,4.01}));
+  EXPECT_FALSE(pointFree(cleared,{6.01,4.01}));
+  EXPECT_FALSE(layer.snapshot(c.stamp_ns+2000000000).healthy);
+  EXPECT_FALSE(layer.update(c,c.stamp_ns-1).healthy);
+}
+TEST(Obstacles, YawProjectionReprojectionAndProcessIdentity) {
+  ObstacleLayer layer(field(),limits());
+  auto c=scan(1000000000);c.points_imu={{2,0,.5}};
+  auto a=layer.update(c,c.stamp_ns);
+  c.stamp_ns+=100000000;
+  c.T_odom_imu.linear()=Eigen::AngleAxisd(M_PI/2,Vec3::UnitZ()).toRotationMatrix();
+  c.points_imu={{0,-2,.5}};
+  auto b=layer.update(c,c.stamp_ns);EXPECT_FALSE(pointFree(b,{3.01,4.01}));
+  // No raw scan cache is needed to retain occluded occupancy across map correction.
+  c.stamp_ns+=100000000;c.points_imu.clear();c.T_map_odom.translation()=Vec3(1,0,0);
+  auto corrected=layer.update(c,c.stamp_ns);EXPECT_FALSE(pointFree(corrected,{4.01,4.01}));
+  c.stamp_ns+=100000000;c.version.instance_id=2;
+  auto reset=layer.update(c,c.stamp_ns);EXPECT_TRUE(pointFree(reset,{4.01,4.01}));
+  EXPECT_FALSE(layer.update(c,c.stamp_ns).healthy); // duplicate/non-increasing observation
+}
+
+FILE src/tdt_navigation/test/planner_test.cpp
+#include <gtest/gtest.h>
+#include "tdt_navigation/planner.hpp"
+using namespace tdt_navigation;
+static MapSnapshot field(bool sealed=false) {
+  auto m=fromOccupancy(120,80,.1,{-2,-3},std::vector<int8_t>(9600,0));
+  for(int y=0;y<80;++y)if(sealed||y<25||y>55)m.cells[y*120+60]=0;
+  m.version={1,2,3,4,0};m.stamp_ns=1000000000;return m;
+}
+static BaseState start() { BaseState s;s.stamp_ns=1000000000;s.position_map={0,1};s.velocity_map.setZero();s.trusted=true;s.version={1,2,3,0,0};return s; }
+static PlannerLimits limits(){return {1,1,1,1,8,.1,.05,1000000000};}
+TEST(Planner, ActualSearchAndOptimizerPreserveContinuousGoal) {
+  auto m=field();auto s=start();Goal g{{8.023,1.047},7};
+  auto p=plan(s,g,m,limits(),s.stamp_ns);
+  ASSERT_TRUE(p.success)<<p.reason;
+  EXPECT_LT((p.path_map.back()-g.position_map).norm(),1e-6);
+  EXPECT_LT((p.path_map.front()-s.position_map).norm(),1e-6);
+  for(size_t i=1;i<p.path_map.size();++i)ASSERT_TRUE(segmentFree(m,p.path_map[i-1],p.path_map[i]));
+  // A newly observed blocking car must reach both search and SFC/optimizer.
+  for(int y=34;y<46;++y)for(int x=35;x<45;++x)m.cells[y*120+x]=0;
+  auto detour=plan(s,g,m,limits(),s.stamp_ns);
+  ASSERT_TRUE(detour.success)<<detour.reason;
+  for(size_t i=1;i<detour.path_map.size();++i)ASSERT_TRUE(segmentFree(m,detour.path_map[i-1],detour.path_map[i]));
+  EXPECT_FALSE(plan(s,g,field(true),limits(),s.stamp_ns).success);
+}
+TEST(Planner, RejectInvalidResultsAndRecertifyOnlyMapChanges) {
+  auto s=start();auto m=field();Goal g{{8,1},7};
+  PlanResult p; p.success=true;p.version={1,2,3,1,7};p.created_ns=s.stamp_ns;
+  p.path_map={s.position_map,g.position_map};
+  ASSERT_TRUE(certify(p,s,g,m,s.stamp_ns,1000000000));
+  EXPECT_EQ(p.version.map_revision,m.version.map_revision);
+  auto changed=s;changed.version.instance_id++;
+  EXPECT_FALSE(certify(p,changed,g,m,s.stamp_ns,1000000000));
+  changed=s;changed.version.frame_revision++;
+  EXPECT_FALSE(certify(p,changed,g,m,s.stamp_ns,1000000000));
+  EXPECT_FALSE(certify(p,s,Goal{g.position_map,8},m,s.stamp_ns,1000000000));
+  EXPECT_FALSE(certify(p,s,g,m,s.stamp_ns+2000000000,1000000000));
+  p.success=false;EXPECT_FALSE(certify(p,s,g,m,s.stamp_ns,1000000000));
+  p.success=true;p.path_map[1].x()=NAN;EXPECT_FALSE(certify(p,s,g,m,s.stamp_ns,1000000000));
+  EXPECT_FALSE(plan(s,Goal{{INFINITY,0},7},m,limits(),s.stamp_ns).success);
+  EXPECT_FALSE(plan(s,Goal{{100,0},7},m,limits(),s.stamp_ns).success);
+  auto l=limits();l.iterations=0;EXPECT_FALSE(plan(s,g,m,l,s.stamp_ns).success);
+}
+
+FILE src/tdt_navigation/test/reference_point_test.cpp
+#include <gtest/gtest.h>
+#include "tdt_navigation/core.hpp"
+using namespace tdt_navigation;
+
+TEST(ReferencePoint, RotatingGimbalHasNoFalseBaseTranslation) {
+  SiteCalibration c;
+  c.R_gimbal_imu = Eigen::Matrix3d::Identity();
+  c.imu_to_axis_imu = {-.2,0,0};
+  c.axis_to_base_chassis = {.1,0,0};
+  c.joint_tolerance_ns = 1000000;
+  for (int i=0;i<=360;++i) {
+    double a=i*M_PI/180;
+    LocalizationSample l;
+    l.stamp_ns=1000000000; l.pose_trusted=true;
+    l.T_map_imu=Eigen::Isometry3d::Identity();
+    l.T_map_imu.linear()=Eigen::AngleAxisd(a,Eigen::Vector3d::UnitZ()).toRotationMatrix();
+    l.T_map_imu.translation()=Eigen::Vector3d(3,4,0)+l.T_map_imu.linear()*Eigen::Vector3d(.2,0,0);
+    l.angular_imu={0,0,1}; l.linear_imu={0,.2,0};
+    JointSample j{l.stamp_ns,a,1,true};
+    auto b=makeBaseState(l,j,c);
+    ASSERT_TRUE(b.trusted);
+    EXPECT_LT((b.position_map-Vec2(3.1,4)).norm(),1e-6);
+    EXPECT_LT(b.velocity_map.norm(),1e-6);
+  }
+}
+TEST(ReferencePoint, ChassisAndGimbalIndependentRotation) {
+  SiteCalibration c; c.R_gimbal_imu=Eigen::Matrix3d::Identity();
+  c.imu_to_axis_imu={-.2,0,0}; c.axis_to_base_chassis={.1,0,0}; c.joint_tolerance_ns=100;
+  for (double wc : {0.,1.,-2.}) for(double wg : {0.,1.,-1.}) {
+    LocalizationSample l; l.stamp_ns=1000;l.pose_trusted=true;
+    l.T_map_imu=Eigen::Isometry3d::Identity(); l.T_map_imu.translation()=Vec3(.2,0,0);
+    l.linear_imu={0,.2*wg,0}; l.angular_imu={0,0,wg};
+    auto b=makeBaseState(l,JointSample{1000,0,wg-wc,true},c);
+    ASSERT_TRUE(b.trusted); EXPECT_NEAR(b.velocity_map.y(),.1*wc,1e-6);
+  }
+  LocalizationSample l; l.stamp_ns=1000;l.pose_trusted=true;l.T_map_imu=Eigen::Isometry3d::Identity();
+  l.linear_imu.setZero(); l.angular_imu.setZero();
+  EXPECT_FALSE(makeBaseState(l,std::nullopt,c).trusted);
+  EXPECT_FALSE(makeBaseState(l,JointSample{0,0,0,true},c).trusted);
+  c.axis_to_base_chassis.setZero();
+  EXPECT_TRUE(makeBaseState(l,std::nullopt,c).trusted);
+  l.angular_imu.x()=NAN; EXPECT_FALSE(makeBaseState(l,std::nullopt,c).trusted);
+  c.R_gimbal_imu.setConstant(NAN); EXPECT_FALSE(makeBaseState(l,std::nullopt,c).trusted);
+}
+
+FILE src/tdt_navigation/test/ros_inputs_test.cpp
+#include <gtest/gtest.h>
+#include "tdt_navigation/ros_inputs.hpp"
+using namespace tdt_navigation;
+TEST(RosInputs, ExactStampedPredictionSessionAndStateMustAgree) {
+  nav_msgs::msg::Odometry odom;odom.header.frame_id="map";odom.child_frame_id="imu";
+  odom.header.stamp.sec=1;odom.pose.pose.orientation.w=1;
+  localization_interfaces::msg::FrontendOdometry prediction;prediction.instance_id=42;prediction.epoch=2;
+  prediction.odometry.header.stamp=odom.header.stamp;
+  prediction.odometry.header.frame_id="odom";prediction.odometry.child_frame_id="imu";
+  localization_interfaces::msg::FrontendSession session;session.instance_id=42;session.epoch=2;
+  auto status=parseBackendStatus("status=NORMAL;pose_trusted=true;tf_frozen=false;tf_published=true;epoch=2;generation=4;pose_revision=8;stamp_ns=1000000000;reason=ok");
+  InputFrames frames{"map","odom","imu"};
+  auto result=associateInputs(odom,prediction,session,status,1000000000,50000000,frames);
+  ASSERT_TRUE(result.pose_trusted);EXPECT_EQ(result.version.instance_id,42u);
+  session.instance_id++;
+  EXPECT_FALSE(associateInputs(odom,prediction,session,status,1000000000,50000000,frames).pose_trusted);
+  session.instance_id=42;session.failed=true;
+  EXPECT_FALSE(associateInputs(odom,prediction,session,status,1000000000,50000000,frames).pose_trusted);
+  session.failed=false;
+  EXPECT_FALSE(associateInputs(odom,prediction,session,status,1100000000,50000000,frames).pose_trusted);
+  odom.header.stamp.nanosec=1;
+  EXPECT_FALSE(associateInputs(odom,prediction,session,status,1000000001,50000000,frames).pose_trusted);
+  odom.header.stamp.nanosec=0;odom.pose.pose.orientation.w=0;
+  EXPECT_FALSE(associateInputs(odom,prediction,session,status,1000000000,50000000,frames).pose_trusted);
+  EXPECT_THROW(parseBackendStatus("pose_trusted=true"),std::invalid_argument);
+  EXPECT_THROW(parseBackendStatus("status=NORMAL;status=LOST"),std::invalid_argument);
+}
+
+FILE src/tdt_navigation/test/supervisor_test.cpp
+#include <gtest/gtest.h>
+#include "tdt_navigation/supervisor.hpp"
+using namespace tdt_navigation;
+static RuntimeInputs healthy() {
+  RuntimeInputs i;i.now=1000000000;i.base.stamp_ns=i.now;i.cloud_stamp=i.now;i.bridge_stamp=i.now;
+  i.base.position_map={1,1};i.base.velocity_map={0,0};i.base.trusted=true;i.base.version={1,2,3,0,0};
+  i.map=fromOccupancy(40,40,.1,{0,0},std::vector<int8_t>(1600,0));i.map.version=i.base.version;i.map.stamp_ns=i.now;
+  i.goal=Goal{{2,1},1};i.bridge_ready=true;i.orientation_version=i.base.version;
+  return i;
+}
+TEST(Supervisor, NoRouteRetainsGoalAndRateLimitsRetry) {
+  Supervisor s({50000000,200000000,100000000,500000000,1000000000,4,.1});auto i=healthy();
+  auto first=s.step(i);EXPECT_TRUE(first.request_plan);EXPECT_FALSE(first.motion_allowed);
+  i.completed=PlanResult{};
+  auto blocked=s.step(i);EXPECT_EQ(blocked.state,NavState::BLOCKED);EXPECT_FALSE(blocked.request_plan);
+  i.completed.reset();i.now+=500000000;i.base.stamp_ns=i.now;i.cloud_stamp=i.now;i.bridge_stamp=i.now;
+  EXPECT_TRUE(s.step(i).request_plan);
+}
+TEST(Supervisor, FreshInputsAtomicFrameAndImmediateCollisionGate) {
+  Supervisor s({50000000,200000000,100000000,500000000,1000000000,4,.1});auto i=healthy();
+  EXPECT_FALSE(s.step(i).motion_allowed);
+  PlanResult p;p.success=true;p.version=i.base.version;p.version.goal_revision=1;p.created_ns=i.now;p.path_map={{1,1},{2,1}};
+  i.completed=p;auto moving=s.step(i);ASSERT_TRUE(moving.motion_allowed);EXPECT_EQ(moving.state,NavState::MOVING);
+  i.completed.reset();i.map.version.map_revision++;
+  EXPECT_TRUE(s.step(i).motion_allowed); // observation/content changes alone cannot starve planning
+  i.map.cells[10*40+15]=0;
+  EXPECT_FALSE(s.step(i).motion_allowed); // immediate even before retry period
+  i.map.cells[10*40+15]=255;i.base.version.frame_revision++;
+  EXPECT_EQ(s.step(i).state,NavState::FAULT);
+  i.map.version=i.base.version;i.orientation_version=i.base.version;i.completed=p;
+  EXPECT_FALSE(s.step(i).motion_allowed); // old completed plan must never resurrect
+  i.cloud_stamp=i.now-200000001;EXPECT_EQ(s.step(i).state,NavState::FAULT);
+  i.cloud_stamp=i.now;i.bridge_ready=false;EXPECT_EQ(s.step(i).state,NavState::FAULT);
+  i.bridge_ready=true;i.goal.reset();EXPECT_FALSE(s.step(i).motion_allowed);
+}
+
+FILE src/tdt_navigation/test/test_site_config.py
+import copy
+import hashlib
+import importlib.util
+from pathlib import Path
+import tempfile
+import unittest
+import yaml
+
+spec=importlib.util.spec_from_file_location('site_config',Path(__file__).parents[1]/'tools'/'site_config.py')
+module=importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+
+class SiteConfigTest(unittest.TestCase):
+    def test_deployment_unknowns_are_listed_and_not_replaced(self):
+        path=Path(__file__).parents[1]/'config'/'site.yaml'
+        data=yaml.safe_load(path.read_text())
+        issues=module.audit_site(data,path.parent)
+        self.assertIn('calibration.rpy_gimbal_from_imu_deg',issues)
+        self.assertIn('calibration.imu_to_axis_imu_m',issues)
+        self.assertIn('map.metadata_file',issues)
+        self.assertIn('bridge.protocol_approved',issues)
+        self.assertEqual(data['calibration']['swept_radius_m'],.35)
+
+    def test_actual_map_decode_axis_binary_hash_and_bad_metadata(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);pgm=root/'map.pgm'
+            pgm.write_bytes(b'P5\n3 2\n255\n'+bytes([0,255,255,255,255,0]))
+            metadata={'image':'map.pgm','resolution':.1,'origin':[1,2,0],
+                      'already_inflated':False,'image_sha256':hashlib.sha256(pgm.read_bytes()).hexdigest()}
+            meta=root/'map.yaml';meta.write_text(yaml.safe_dump(metadata))
+            m=module.load_map(meta)
+            self.assertEqual(m['cells'],[255,255,0,0,255,255])
+            self.assertEqual((m['width'],m['height']),(3,2))
+            metadata['origin'][2]=.1;meta.write_text(yaml.safe_dump(metadata))
+            with self.assertRaises(ValueError):module.load_map(meta)
+            metadata['origin'][2]=0;metadata['image_sha256']='0'*64;meta.write_text(yaml.safe_dump(metadata))
+            with self.assertRaises(ValueError):module.load_map(meta)
+            metadata['image_sha256']=hashlib.sha256(pgm.read_bytes()).hexdigest()
+            metadata['already_inflated']=True;meta.write_text(yaml.safe_dump(metadata))
+            with self.assertRaises(ValueError):module.load_map(meta)
+    def test_duplicate_yaml_key_fails(self):
+        with tempfile.TemporaryDirectory() as td:
+            p=Path(td)/'site.yaml';p.write_text('map: 1\nmap: 2\n')
+            with self.assertRaises(ValueError):module.read_yaml(p)
+
+if __name__=='__main__':unittest.main()
+
+FILE src/tdt_navigation/test/tracker_test.cpp
+#include <gtest/gtest.h>
+#include "tdt_navigation/tracker.hpp"
+using namespace tdt_navigation;
+static TrackingLimits limits() {return {1,2,4,.3,2,.03,.05,.5,.02,.02,.02,50000000,2000000000};}
+static BaseState base() {BaseState b;b.position_map={0,0};b.velocity_map.setZero();b.trusted=true;b.version={1,1,1,0,1};b.stamp_ns=1000000000;return b;}
+static PlanResult path() {PlanResult p;p.success=true;p.version={1,1,1,0,1};p.created_ns=1000000000;p.path_map={{0,0},{0,0},{1,0},{1,1}};return p;}
+TEST(Tracker, SpeedVectorAccelerationAndStaleness) {
+  Tracker tracker;auto b=base();auto p=path();auto l=limits();
+  for(int i=0;i<20;++i) {
+    auto v=tracker.track(p,b,l,b.stamp_ns);
+    ASSERT_TRUE(v.valid);EXPECT_LE(std::hypot(v.vx,v.vy),1.0+1e-12);
+    EXPECT_LE((Vec2(v.vx,v.vy)-b.velocity_map).norm(),l.max_acc*.02+1e-10);
+    b.velocity_map={v.vx,v.vy};b.position_map+=b.velocity_map*.02;b.stamp_ns+=20000000;
+  }
+  EXPECT_FALSE(tracker.track(p,b,l,b.stamp_ns+50000001).valid);
+  p.success=false;EXPECT_FALSE(tracker.track(p,b,l,b.stamp_ns).valid);
+  p.success=true;b.velocity_map.x()=NAN;EXPECT_FALSE(tracker.track(p,b,l,b.stamp_ns).valid);
+  b=base();p=path();p.path_map={{0,0},{1,1}};
+  for(int i=0;i<50;++i){b.stamp_ns+=20000000;auto v=tracker.track(p,b,l,b.stamp_ns);EXPECT_LE(std::hypot(v.vx,v.vy),1.0+1e-12);}
+  l.position_tolerance=.1;EXPECT_THROW(tracker.track(p,b,l,b.stamp_ns),std::invalid_argument);
+}
+TEST(Tracker, BoundedModelConvergesAndTranslationMustSettle) {
+  Tracker tracker;ArrivalHistory history;auto b=base();auto p=path();auto l=limits();
+  Goal goal{{1,1},1};bool reached=false;
+  for(int i=0;i<2000;++i) {
+    p.created_ns=b.stamp_ns; // external recertification keeps the same geometric plan fresh
+    auto v=tracker.track(p,b,l,b.stamp_ns);ASSERT_TRUE(v.valid);
+    b.velocity_map={v.vx,v.vy};b.position_map+=b.velocity_map*.02;
+    if(arrived(goal,b,l,history,b.stamp_ns)){reached=true;break;}
+    b.stamp_ns+=20000000;
+  }
+  EXPECT_TRUE(reached);EXPECT_LE((b.position_map-goal.position_map).norm(),.03);
+  history={};b.position_map=goal.position_map;b.velocity_map={.2,0};
+  EXPECT_FALSE(arrived(goal,b,l,history,b.stamp_ns));
+  b.velocity_map.setZero();EXPECT_FALSE(arrived(goal,b,l,history,b.stamp_ns));
+  b.stamp_ns+=500000000;EXPECT_TRUE(arrived(goal,b,l,history,b.stamp_ns));
+  b.version.frame_revision++;EXPECT_FALSE(arrived(goal,b,l,history,b.stamp_ns));
+}
+
+FILE src/tdt_navigation/tools/algorithm_benchmark.cpp
+#include "yastar.hpp"
+#include "minimumSnap.hpp"
+#include <algorithm>
+#include <chrono>
+#include <cmath>
+#include <iostream>
+#include <vector>
+
+int main() {
+  using Clock=std::chrono::steady_clock;
+  std::vector<uint8_t> data(120*80,255);
+  for(int y=0;y<80;++y)if(y<25||y>55)data[y*120+60]=0;
+  std::vector<double> search_ms,optimizer_ms;
+  for(int run=-1;run<100;++run) {
+    YAstar search(120,80,.1,0,0);search.setCostWeight(1);search.setMap(120,80,data.data());
+    auto a=Clock::now();auto raw=search.search({2,4},{10,4});
+    if(raw.size()<2)return 1;
+    auto points=search.simplifyPath(raw,.05);auto b=Clock::now();
+    MinimumSnap snap;MinimumSnap::Map map(80,120);std::copy(data.begin(),data.end(),map.data());
+    snap.setMap(map,.1,0,0);snap.setStrictCollision(true);snap.setTL(.5);snap.setDt(.05);
+    MinimumSnap::SolveInput input;input.setBackend(MinimumSnap::Backend::OSQPCorridor);
+    input.setPath(points);input.setInitVel({0,0});input.setMaxSpeed(1);input.setMaxAcc(1);
+    input.setMaxCorridorRange(1);input.setCollisionCheckIter(8);
+    auto result=snap.solve(input);auto c=Clock::now();
+    if(!result.success||result.path.size()<2)return 2;
+    for(size_t i=1;i<result.path.size();++i)if(snap.lineInObsticle(result.path[i-1],result.path[i]))return 3;
+    if(run>=0){search_ms.push_back(std::chrono::duration<double,std::milli>(b-a).count());optimizer_ms.push_back(std::chrono::duration<double,std::milli>(c-b).count());}
+  }
+  std::cout<<"module,n,p50_ms,p95_ms,p99_ms,max_ms\n";
+  for(auto pair:{std::make_pair("search_and_simplify",search_ms),std::make_pair("OSQPCorridor",optimizer_ms)}) {
+    auto v=pair.second;std::sort(v.begin(),v.end());
+    auto q=[&](double p){return v.at(size_t(std::ceil(p*v.size()))-1);};
+    std::cout<<pair.first<<","<<v.size()<<","<<q(.5)<<","<<q(.95)<<","<<q(.99)<<","<<v.back()<<"\n";
+  }
+}
+
+FILE src/tdt_navigation/tools/build-dependencies.sh
+#!/usr/bin/env bash
+set -euo pipefail
+third_root="${1:?Usage: build-dependencies.sh /absolute/path/to/rm_nav/third_party}"
+[[ "$third_root" = /* ]] || { echo 'Require an absolute dependency directory' >&2; exit 2; }
+mkdir -p "$third_root"
+third_root="$(cd "$third_root" && pwd)"
+checkout() {
+  local directory="$1" tag="$2" expected="$3" url="$4"
+  if [[ ! -e "$third_root/$directory" ]]; then
+    git clone --depth 1 --branch "$tag" "$url" "$third_root/$directory"
+  fi
+  [[ "$(git -C "$third_root/$directory" rev-parse HEAD)" = "$expected" ]] || {
+    echo "Unexpected dependency version: $directory" >&2; exit 2;
+  }
+  git -C "$third_root/$directory" diff --exit-code HEAD -- . >/dev/null
+}
+checkout osqp-1.0.0 v1.0.0 236713ce9a56c182ac3230d52108f952afce1523 https://github.com/osqp/osqp.git
+checkout qdldl-0.1.8 v0.1.8 138fdac58b9cd1c4137ff1b99152c8108a6cff5b https://github.com/osqp/qdldl.git
+checkout osqp-eigen-0.11.0 v0.11.0 b79df5019192550215db28874ec6efa405671918 https://github.com/robotology/osqp-eigen.git
+prefix="$third_root/navigation-deps"
+cmake -S "$third_root/osqp-1.0.0" -B "$third_root/build-osqp" \
+  -DCMAKE_BUILD_TYPE=Release -DOSQP_BUILD_UNITTESTS=OFF -DOSQP_BUILD_DEMO_EXE=OFF \
+  -DFETCHCONTENT_SOURCE_DIR_QDLDL="$third_root/qdldl-0.1.8" -DCMAKE_INSTALL_PREFIX="$prefix"
+cmake --build "$third_root/build-osqp" --parallel 2
+cmake --install "$third_root/build-osqp"
+cmake -S "$third_root/osqp-eigen-0.11.0" -B "$third_root/build-osqp-eigen" \
+  -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DCMAKE_PREFIX_PATH="$prefix" \
+  -DCMAKE_INSTALL_PREFIX="$prefix" '-DCMAKE_INSTALL_RPATH=$ORIGIN' -DCMAKE_INSTALL_RPATH_USE_LINK_PATH=ON
+cmake --build "$third_root/build-osqp-eigen" --parallel 2
+cmake --install "$third_root/build-osqp-eigen"
+
+FILE src/tdt_navigation/tools/check_bag.py
+#!/usr/bin/env python3
+"""Read a bag without publishing ROS data; report raw Livox/IMU semantics."""
+import argparse
+import bisect
+import collections
+import json
+import math
+import statistics
+
+def inspect(path):
+    import rosbag2_py
+    from rclpy.serialization import deserialize_message
+    from rosidl_runtime_py.utilities import get_message
+    reader = rosbag2_py.SequentialReader()
+    reader.open(rosbag2_py.StorageOptions(uri=str(path), storage_id='sqlite3'),
+                rosbag2_py.ConverterOptions('', ''))
+    types = {t.name: get_message(t.type) for t in reader.get_all_topics_and_types()}
+    imu, scans, norms, tags = [], [], [], collections.Counter()
+    sizes, spans, offsets, counts = [], [], [], collections.Counter()
+    mismatches = 0
+    while reader.has_next():
+        topic, data, _ = reader.read_next()
+        if topic not in ('/livox/lidar', '/livox/imu'):
+            continue
+        m = deserialize_message(data, types[topic])
+        stamp = m.header.stamp.sec * 10**9 + m.header.stamp.nanosec
+        counts[topic] += 1
+        if topic == '/livox/imu':
+            imu.append(stamp)
+            a = m.linear_acceleration
+            norms.append(math.sqrt(a.x*a.x+a.y*a.y+a.z*a.z))
+        else:
+            ts = [p.offset_time for p in m.points]
+            mismatches += int(m.point_num != len(m.points))
+            sizes.append(len(m.points))
+            spans.append((max(ts)-min(ts)) if ts else 0)
+            offsets.append(stamp-int(m.timebase))
+            scans.append((int(m.timebase)+min(ts),int(m.timebase)+max(ts)) if ts else (stamp,stamp))
+            tags.update(p.tag for p in m.points)
+    def stats(values):
+        return {'min':min(values),'median':statistics.median(values),'max':max(values)} if values else None
+    imu_gaps = [b-a for a,b in zip(imu,imu[1:])]
+    scan_gaps = [b[0]-a[0] for a,b in zip(scans,scans[1:])]
+    coverage = sum(bool(imu) and imu[0]<=a and imu[-1]>=b for a,b in scans)
+    coverage_gaps=[]
+    for start,end in scans:
+        lo=max(0,bisect.bisect_right(imu,start)-1)
+        hi=min(len(imu)-1,bisect.bisect_left(imu,end))
+        if hi>lo:coverage_gaps.append(max(imu_gaps[lo:hi]))
+    return {'bag':str(path),'counts':dict(counts),'point_count':stats(sizes),
+            'point_num_mismatch':mismatches,'tag_counts':dict(tags),'scan_span_ns':stats(spans),
+            'header_minus_timebase_ns':stats(offsets),'imu_acceleration_norm_raw':stats(norms),
+            'imu_interval_ns':stats(imu_gaps),'scan_interval_ns':stats(scan_gaps),
+            'imu_nonincreasing':sum(x<=0 for x in imu_gaps),
+            'scan_nonincreasing':sum(x<=0 for x in scan_gaps),
+            'scans_with_imu_boundary_coverage':coverage,'scan_count':len(scans),
+            'max_imu_gap_inside_scans_ns':max(coverage_gaps) if coverage_gaps else None,
+            'scope':'offline decode only; no ROS publication, static-IMU assumption or motion validation'}
+
+if __name__ == '__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('bag');parser.add_argument('--output');args=parser.parse_args()
+    report=json.dumps(inspect(args.bag),indent=2,allow_nan=False)
+    if args.output:
+        from pathlib import Path
+        Path(args.output).write_text(report+'\n',encoding='utf-8')
+    else:print(report)
+
+FILE src/tdt_navigation/tools/site_config.py
+#!/usr/bin/env python3
+"""Audit deployment evidence and binary map files; never start ROS or send commands."""
+import argparse
+import hashlib
+import json
+import math
+from pathlib import Path
+import yaml
+
+class UniqueLoader(yaml.SafeLoader):
+    pass
+
+def _mapping(loader,node,deep=False):
+    result={}
+    for key_node,value_node in node.value:
+        key=loader.construct_object(key_node,deep=deep)
+        if key in result:raise ValueError(f'duplicate YAML key: {key}')
+        result[key]=loader.construct_object(value_node,deep=deep)
+    return result
+UniqueLoader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG,_mapping)
+
+def read_yaml(path):
+    data=yaml.load(Path(path).read_text(encoding='utf-8'),Loader=UniqueLoader)
+    if not isinstance(data,dict):raise ValueError('configuration must be a mapping')
+    return data
+
+def finite(x):
+    return isinstance(x,(float,int)) and not isinstance(x,bool) and math.isfinite(x)
+
+def load_map(metadata_file):
+    import cv2
+    path=Path(metadata_file).resolve();meta=read_yaml(path)
+    res=meta.get('resolution');origin=meta.get('origin')
+    if not finite(res) or res<=0:raise ValueError('map resolution must be finite and positive')
+    if not isinstance(origin,list) or len(origin)!=3 or not all(map(finite,origin)) or origin[2]!=0:
+        raise ValueError('map origin must be finite [x,y,0]; rotated map images are unsupported')
+    if meta.get('already_inflated') is not False:raise ValueError('require explicitly uninflated obstacle map')
+    if not isinstance(meta.get('image'),str) or not meta['image']:raise ValueError('map image path missing')
+    image=(path.parent/meta['image']).resolve()
+    digest=hashlib.sha256(image.read_bytes()).hexdigest()
+    if meta.get('image_sha256')!=digest:raise ValueError('map image SHA256 mismatch/missing')
+    pixels=cv2.imread(str(image),cv2.IMREAD_UNCHANGED)
+    if pixels is None or pixels.ndim!=2 or str(pixels.dtype)!='uint8' or pixels.size==0 or pixels.size>1000000:
+        raise ValueError('require single-channel uint8 map of 1..1000000 cells')
+    if not bool(((pixels==0)|(pixels==255)).all()):raise ValueError('binary image must contain only 0 and 255')
+    return {'width':int(pixels.shape[1]),'height':int(pixels.shape[0]),'resolution_m':res,
+            'origin_map':origin[:2],'cells':pixels[::-1,:].reshape(-1).tolist(),'image_sha256':digest}
+
+def audit_site(data,root):
+    issues=[]
+    def get(path):
+        value=data
+        for key in path.split('.'):
+            if not isinstance(value,dict):return None
+            value=value.get(key)
+        return value
+    def require(path,predicate):
+        if not predicate(get(path)):issues.append(path)
+    require('schema_version',lambda x:x==1)
+    for name in ('map','odom','imu','rigid_reference'):
+        require('frames.'+name,lambda x:isinstance(x,str) and bool(x))
+    for name in ('rpy_gimbal_from_imu_deg','imu_to_axis_imu_m','axis_to_base_chassis_m'):
+        require('calibration.'+name,lambda x:isinstance(x,list) and len(x)==3 and all(map(finite,x)))
+    for name in ('swept_radius_m','braking_lower_bound_mps2','obstacle_max_height_m'):
+        require('calibration.'+name,lambda x:finite(x) and x>0)
+    for name in ('uncertainty_margin_m','self_filter_radius_m'):
+        require('calibration.'+name,lambda x:finite(x) and x>=0)
+    for name in ('ground_z_map_m','obstacle_min_height_m'):
+        require('calibration.'+name,finite)
+    low=get('calibration.obstacle_min_height_m');high=get('calibration.obstacle_max_height_m')
+    if finite(low) and finite(high) and high<=low:issues.append('calibration.obstacle_height_order')
+    require('startup.axis_position_map_m',lambda x:isinstance(x,list) and len(x)==3 and all(map(finite,x)))
+    require('startup.gimbal_yaw_map_deg',finite)
+    require('startup.initial_gimbal_angle_source',lambda x:isinstance(x,str) and bool(x))
+    require('timing.host_lidar_time_verified',lambda x:x is True)
+    require('timing.mcu_clock_mapping',lambda x:isinstance(x,str) and bool(x))
+    for name in ('localization','startup_anchor','external_measurement'):
+        require('error_budget_m.'+name,lambda x:finite(x) and x>=0)
+    require('bridge.protocol_approved',lambda x:x is True)
+    require('bridge.firmware_navigation_contract',lambda x:isinstance(x,str) and bool(x))
+    for name in ('baseline_report','accepted_limits'):
+        require('vision_budget.'+name,lambda x:isinstance(x,str) and bool(x))
+    mapfile=get('map.metadata_file')
+    if not isinstance(mapfile,str) or not mapfile:issues.append('map.metadata_file')
+    else:
+        try:load_map(Path(root)/mapfile)
+        except (OSError,ValueError,KeyError,yaml.YAMLError) as e:issues.append('map.metadata_file: '+str(e))
+    anchors=get('map.anchors')
+    if not isinstance(anchors,list) or len(anchors)<3:
+        issues.append('map.anchors')
+    else:
+        try:
+            points=[a['map_xy_m'] for a in anchors]
+            if any(len(p)!=2 or not all(map(finite,p)) for p in points):raise ValueError('invalid anchor coordinates')
+            if not any(abs((b[0]-points[0][0])*(c[1]-points[0][1])-(b[1]-points[0][1])*(c[0]-points[0][0]))>1e-6
+                       for b in points[1:] for c in points[2:]):raise ValueError('anchors are collinear')
+            if any(not isinstance(a.get('field_mark'),str) or not a['field_mark'] for a in anchors):raise ValueError('missing field mark')
+        except (TypeError,KeyError,ValueError) as e:issues.append('map.anchors: '+str(e))
+    prior=get('prior_map.directory')
+    if prior is not None:
+        if not isinstance(prior,str) or not prior:issues.append('prior_map.directory')
+        else:
+            p=Path(root)/prior
+            if not all((p/f).is_file() for f in ('keyframes.txt','sc_descriptors.bin')) or not (p/'clouds').is_dir():
+                issues.append('prior_map.directory: invalid T-DT map bundle')
+    return issues
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('site');args=parser.parse_args()
+    path=Path(args.site);issues=audit_site(read_yaml(path),path.resolve().parent)
+    print(json.dumps({'ready_for_integration_review':not issues,'unresolved':issues,
+                      'scope':'configuration audit only; no hardware/firmware approval'},indent=2))
+    raise SystemExit(2 if issues else 0)

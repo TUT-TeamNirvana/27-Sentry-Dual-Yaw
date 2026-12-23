@@ -1,0 +1,20 @@
+{
+  "serial": "041062620116",
+  "negotiated_mbps": 5000,
+  "usb_device": "6-1",
+  "device_number": 3,
+  "config_binary_and_library_unchanged": true,
+  "result": "initialization failed before valid capture",
+  "operation": "CameraSetTriggerMode",
+  "SDK_status": -52,
+  "SDK_status_name": "CAMERA_STATUS_U3V_CONTROL_ERROR",
+  "internal_BulkIn_log_status": -7,
+  "FPS": null,
+  "exit": {
+    "exit_code": 1,
+    "failure_reason": null,
+    "wall_seconds": 10.931280681000317,
+    "success": false
+  },
+  "new_kernel_messages": ""
+}

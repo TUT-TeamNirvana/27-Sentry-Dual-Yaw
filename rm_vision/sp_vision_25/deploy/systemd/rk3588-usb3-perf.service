@@ -1,0 +1,11 @@
+[Unit]
+Description=Lock RK3588 DDR/CPU performance and xHCI IRQ affinity for USB 3.0 industrial cameras
+After=local-fs.target systemd-udev-settle.service cpufrequtils.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/rk3588-usb3-perf.sh
+
+[Install]
+WantedBy=multi-user.target

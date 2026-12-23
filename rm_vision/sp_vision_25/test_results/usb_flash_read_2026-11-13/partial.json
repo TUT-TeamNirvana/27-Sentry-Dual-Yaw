@@ -1,0 +1,66 @@
+{
+  "device": "/dev/sda",
+  "serial": "0498763175851895",
+  "capacity_bytes": 61865984000,
+  "negotiated_mbps": 5000,
+  "method": "dd O_DIRECT read-only, 4MiB blocks, 512MiB at start/middle/end; no page-cache drop or device writes",
+  "reads": [
+    {
+      "region": "start",
+      "command": [
+        "dd",
+        "if=/dev/sda",
+        "of=/dev/null",
+        "bs=4M",
+        "count=128",
+        "skip=0",
+        "iflag=direct",
+        "status=progress"
+      ],
+      "offset_bytes": 0,
+      "expected_bytes": 536870912,
+      "exit_code": 0,
+      "elapsed_seconds": 16.81348081499982,
+      "MB_per_second": 31.930979545951068,
+      "MiB_per_second": 30.451755090666836
+    },
+    {
+      "region": "middle",
+      "command": [
+        "dd",
+        "if=/dev/sda",
+        "of=/dev/null",
+        "bs=4M",
+        "count=128",
+        "skip=7311",
+        "iflag=direct",
+        "status=progress"
+      ],
+      "offset_bytes": 30664556544,
+      "expected_bytes": 536870912,
+      "exit_code": 0,
+      "elapsed_seconds": 5.09684059600022,
+      "MB_per_second": 105.33405977446363,
+      "MiB_per_second": 100.45438744970667
+    },
+    {
+      "region": "end",
+      "command": [
+        "dd",
+        "if=/dev/sda",
+        "of=/dev/null",
+        "bs=4M",
+        "count=128",
+        "skip=14622",
+        "iflag=direct",
+        "status=progress"
+      ],
+      "offset_bytes": 61329113088,
+      "expected_bytes": 536870912,
+      "exit_code": 0,
+      "elapsed_seconds": 4.899166950999643,
+      "MB_per_second": 109.58412264159624,
+      "MiB_per_second": 104.50756324920296
+    }
+  ]
+}

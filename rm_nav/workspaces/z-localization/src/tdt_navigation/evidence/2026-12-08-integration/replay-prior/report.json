@@ -1,0 +1,55 @@
+{
+  "scope": "real sensor bag through upstream localization; no field-map alignment/physical navigation acceptance",
+  "bag": "/home/pi/Project/RoboMaster/rm_nav/workspaces/z-localization/evidence/scene_20261107_164025",
+  "mode": "localization",
+  "counts": {
+    "states": 763,
+    "predictions": 12681,
+    "frames": 1004,
+    "map_odometry": 12540,
+    "map_odom_tf": 989
+  },
+  "statuses": {
+    "INITIALIZING": 1,
+    "NORMAL": 762
+  },
+  "identity": [
+    [
+      9874587234457204684,
+      0,
+      false,
+      false
+    ]
+  ],
+  "rates": {
+    "predictions": {
+      "n": 12681,
+      "sensor_hz": 200.0138089723002,
+      "nonincreasing": 0
+    },
+    "frames": {
+      "n": 1004,
+      "sensor_hz": 15.745753630231397,
+      "nonincreasing": 0
+    },
+    "map_odometry": {
+      "n": 12540,
+      "sensor_hz": 200.01121272843963,
+      "nonincreasing": 0
+    }
+  },
+  "exact_frame_tf_state_matches": 659,
+  "trusted_lidar_updated_matches": 659,
+  "errors": [],
+  "first_map_pose": [
+    0.9790967299113674,
+    -0.5275771552815617,
+    -0.02500919856764222
+  ],
+  "last_map_pose": [
+    0.502536856884713,
+    0.5916499064008316,
+    -0.44468939186021084
+  ],
+  "passed": true
+}

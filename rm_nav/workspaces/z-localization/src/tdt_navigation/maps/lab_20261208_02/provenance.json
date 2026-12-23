@@ -1,0 +1,129 @@
+{
+  "source_map_pcd": "pcd/lab_20261208_02/map.pcd",
+  "source_map_pcd_sha256": "64fb1cb62b16dec57a2030bc499927cba73b85e10d11e18f0be5dfd0b0b520b6",
+  "source_keyframes_sha256": "18a12e708b31f43c264b63f495b89166f8556624179db45b2005d37a273ab671",
+  "resolution_m": 0.05,
+  "origin_map": [
+    -17.0,
+    -10.0,
+    0.0
+  ],
+  "size_wh": [
+    410,
+    410
+  ],
+  "max_dist_to_keyframe_m": 6.0,
+  "imu_height_above_ground_m": 0.3692,
+  "ground_rel_height_range_m": [
+    -0.12,
+    0.12
+  ],
+  "obstacle_rel_height_range_m": [
+    0.15,
+    0.75
+  ],
+  "ground_dilate_radius_m": 0.15,
+  "keyframe_free_radius_m": 0.25,
+  "obstacle_seal_note": "3x3 morphological close + raw obstacle cells (no vehicle-radius inflation)",
+  "unknown_is_blocked": true,
+  "semantics": "lab 2D planning slice from pcd/lab_20261208_02/map.pcd (same map frame)",
+  "cleanup_20261222": {
+    "input_sha256": "0422a09e9b8e79e5235ff4d23a34083e76373ab505aec76dd506a98b87872247",
+    "output_sha256": "02f3e1fdd84d82f17c3151c41b7bfe37e8f2026948d747024429fbbefc9e0106",
+    "removed_cells": 262,
+    "components_xy_m_cells": [
+      [
+        -7.275,
+        -5.975,
+        5
+      ],
+      [
+        -7.34,
+        -5.76,
+        10
+      ],
+      [
+        -7.55,
+        -5.46,
+        40
+      ],
+      [
+        -6.075,
+        -5.325,
+        5
+      ],
+      [
+        -4.675,
+        -1.975,
+        5
+      ],
+      [
+        0.075,
+        -1.075,
+        5
+      ],
+      [
+        -1.525,
+        -0.757,
+        11
+      ],
+      [
+        -3.025,
+        -0.675,
+        5
+      ],
+      [
+        -0.831,
+        1.125,
+        18
+      ],
+      [
+        -3.541,
+        1.967,
+        53
+      ],
+      [
+        -1.671,
+        2.396,
+        39
+      ],
+      [
+        -2.461,
+        2.664,
+        35
+      ],
+      [
+        -2.107,
+        2.525,
+        11
+      ],
+      [
+        -1.925,
+        2.805,
+        15
+      ],
+      [
+        -13.425,
+        6.425,
+        5
+      ]
+    ],
+    "criteria": "Interior 8-connected blocked components only. Every cell has projected ground support, nearby floor in >=3 frames and estimated beam traversals without nearby hit in >=4 frames. At most 4 nearby hit frames within 5 consecutive keyframes per component. Transient classification inferred, preview only."
+  },
+  "manual_cleanup_01": {
+    "input_sha256": "02f3e1fdd84d82f17c3151c41b7bfe37e8f2026948d747024429fbbefc9e0106",
+    "output_sha256": "3c7906751a64c416e116663639244f0423c93ea2a95f8dccaf4f49e1cfd2c440",
+    "removed_cells": 131,
+    "grid_xy_inclusive_from_lower_left": [
+      [
+        195,
+        290
+      ],
+      [
+        213,
+        305
+      ]
+    ],
+    "note": "User-selected screenshot region. Repeated returns present. Preview only, physical clearance unverified."
+  }
+}

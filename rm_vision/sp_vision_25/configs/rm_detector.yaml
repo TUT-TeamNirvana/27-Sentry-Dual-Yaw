@@ -1,0 +1,23 @@
+# Traditional armor detector + MLP number classifier ported from chenjunnn/rm_auto_aim (f244d0e).
+# Expects BGR (CV_8UC3) input from both main camera (Hik/MindVision) and RK3588 USB cameras.
+# Can be used standalone or embedded under a top-level `rm_detector:` block in sentry/standard YAMLs.
+
+rm_detector:
+  binary_thres: 80
+  detect_color: red # red/blue or 0/1 (0=red, 1=blue)
+  light:
+    min_ratio: 0.1
+    max_ratio: 0.4
+    max_angle: 40.0
+  armor:
+    min_light_ratio: 0.7
+    min_small_center_distance: 0.8
+    max_small_center_distance: 3.2
+    min_large_center_distance: 3.2
+    max_large_center_distance: 5.5
+    max_angle: 35.0
+  model_path: assets/rm_detector/mlp.onnx
+  label_path: assets/rm_detector/label.txt
+  classifier_threshold: 0.8
+  ignore_classes:
+    - negative

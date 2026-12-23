@@ -1,0 +1,20 @@
+{
+  "power_cycle_reenumeration_confirmed": true,
+  "old_usb_device_number": 3,
+  "new_usb_device_number": 4,
+  "serial": "041062620116",
+  "negotiated_mbps": 5000,
+  "same_binary_config_sdk": true,
+  "SDK_error": -52,
+  "SDK_error_name": "CAMERA_STATUS_U3V_CONTROL_ERROR",
+  "operation": "CameraSetTriggerMode",
+  "exit": {
+    "exit_code": 1,
+    "failure_reason": null,
+    "wall_seconds": 10.502996472000632,
+    "success": false
+  },
+  "FPS": null,
+  "phase": "initialization before image capture",
+  "new_kernel_messages": ""
+}

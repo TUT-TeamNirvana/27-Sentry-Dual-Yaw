@@ -1,0 +1,19 @@
+{
+  "command": [
+    "timeout",
+    "35s",
+    "build/camera-linux-test/pipeline_bench",
+    "software",
+    "15",
+    "10",
+    "1600",
+    "1300",
+    "test_results/rk3588_usb_2026-11-11/runs/single40_software_pipeline",
+    "/dev/video40"
+  ],
+  "cwd": "/home/pi/Project/RoboMaster/rm_vision/projects/sp_vision_25",
+  "start_wall": "2026-11-11T21:44:14.686399+08:00",
+  "cpu_percent_definition": "100 percent equals one CPU core; total capacity is 800 percent",
+  "sample_period_seconds": 1,
+  "clock_ticks_per_second": 100
+}

@@ -1,0 +1,2 @@
+# Daheng Imaging MER-230-168U3C, serial NE0190040015. USB3 Vision SDK device, not a V4L2 node.
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="2ba2", ATTR{idProduct}=="4d55", ATTR{serial}=="NE0190040015", SYMLINK+="daheng_camera", GROUP="video", MODE="0666", TAG+="uaccess"

@@ -1,0 +1,38 @@
+{
+  "requested_BGR888": {
+    "control_return": -6,
+    "meaning": "MPP_ERR_VALUE",
+    "verified": false
+  },
+  "requested_RGB888": {
+    "control_return": 0,
+    "width": 1600,
+    "height": 1300,
+    "stride_bytes": 4800,
+    "vertical_stride": 1312,
+    "error": 0,
+    "discard": 0,
+    "MAE_raw_interpreted_as_BGR": 21.916790064102564,
+    "MAE_after_RGB_to_BGR": 0.17712115384615384
+  },
+  "requested_BGRA8888": {
+    "control_return": -6
+  },
+  "trace": {
+    "bgr888": {
+      "MPP_ioctls": 27,
+      "RGA_opens": 0
+    },
+    "rgb888": {
+      "MPP_ioctls": 30,
+      "RGA_opens": 0
+    },
+    "bgra8888": {
+      "MPP_ioctls": 27,
+      "RGA_opens": 0
+    }
+  },
+  "mpp_library_sha256": "b4dc03caf752ec4ac72012d9a179183b7b8c6754041d840a035e273ee2ad062c",
+  "source_jpeg_sha256": "e5068471b0674caf21e5372239f2c6cf422034e95ac32b1a323fa52450f5985d",
+  "scope": "One saved camera JPEG; no live cameras, no four-stream performance or endurance verification; production decoder unchanged."
+}

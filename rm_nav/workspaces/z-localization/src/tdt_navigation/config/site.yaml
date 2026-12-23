@@ -1,0 +1,49 @@
+# Deployment record. null is unknown and must fail motion preflight.
+# IMU calibration updated 2026-12-18. Other supplied values date from 2026-12-08.
+schema_version: 1
+profile: deployment
+alignment:
+  translation_m: null
+  rpy_deg: null
+vision: sp_vision_25
+frames: {map: map, odom: odom, imu: imu, rigid_reference: gimbal_axis}
+calibration:
+  # R_gimbal_imu = Rz(yaw) Ry(pitch) Rx(roll), degrees.
+  # Yaw inferred from the left-facing connector. Forward travel check pending.
+  rpy_gimbal_from_imu_deg: [44.60, -0.29, -90.0]
+  # Vector IMU origin -> Yaw axis, expressed in IMU coordinates, metres.
+  # Mean of both rotation fits, with zero height offset in the gimbal frame.
+  imu_to_axis_imu_m: [-0.01140, 0.06218, -0.06126]
+  # User confirms Yaw axis and chassis control center are coaxial.
+  axis_to_base_chassis_m: [0.0, 0.0, 0.0]
+  swept_radius_m: 0.35
+  braking_lower_bound_mps2: 4.0
+  uncertainty_margin_m: null
+  ground_z_map_m: null
+  obstacle_min_height_m: null
+  obstacle_max_height_m: null
+  self_filter_radius_m: null
+map:
+  metadata_file: null
+  # Three measured, non-collinear map<->venue anchors must accompany the map.
+  anchors: null
+startup:
+  axis_position_map_m: null
+  gimbal_yaw_map_deg: null
+  initial_gimbal_angle_source: null
+prior_map:
+  directory: null
+timing:
+  host_lidar_time_verified: false
+  mcu_clock_mapping: null  # NV1 -> host_unix_ns; NV1_RX_TTL (71ea039+) -> mcu_rx_mono_us
+error_budget_m:
+  localization: null
+  startup_anchor: null
+  external_measurement: null
+bridge:
+  # Pair NV1+host_unix_ns (synced MCU clock) or NV1_RX_TTL+mcu_rx_mono_us (USB RX-end TTL).
+  protocol_approved: false
+  firmware_navigation_contract: null
+vision_budget:
+  baseline_report: null
+  accepted_limits: null

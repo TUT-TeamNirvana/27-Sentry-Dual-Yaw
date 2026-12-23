@@ -1,0 +1,11 @@
+{
+  "io/camera.cpp": "19203b815e3209cd3f81aff11c5dcf64ac48d036ed92dc619f645a4c84a0a6d7",
+  "io/CMakeLists.txt": "b744ba45174d4ae6fd8ed4b4ae95a9215719d9cf775dd9bbbbd248bb1feb7cdf",
+  "io/mindvision/mindvision.cpp": "9680d19e3d53125d819b4b4dc9b64c2a59bc9f4b00fdaee402b1b8bfc3444fbb",
+  "io/mindvision/mindvision.hpp": "352f41fad672bd733f0a74ac787009dcc6df2ed805bd80388c9731254aa9a400",
+  "configs/camera.yaml": "a2fe5940c65cb56b0747406344401259603547d4e17ce81745e05d04cf5c396a",
+  "configs/uav.yaml": "0ca625be5fca757c9ebe32cda84c72a7fcbc5fecddb763e6003c9b3794a42807",
+  "configs/example.yaml": "dd351ab449641a3c30b51b6e5ba6da2d903c899aa1c5d680f7b10d50482e9f6e",
+  "io/mindvision/lib/arm64/libMVSDK.so": "bd5ac933fa3772d0cab855584f105740ef70960d96f3b82d0a3d12411d7e392f",
+  "io/mindvision/lib/amd64/libMVSDK.so": "0396a8572f18be560b0c795d65841701a5fba0917614aa5f34436914f00307f7"
+}

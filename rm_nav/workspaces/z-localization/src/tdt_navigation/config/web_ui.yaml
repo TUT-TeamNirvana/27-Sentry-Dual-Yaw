@@ -1,0 +1,18 @@
+# LAN Web Goal UI configuration.
+# Priority: CLI / launch overrides > this file.
+# Navigation topics come from runtime.yaml; 2D map comes from site_file or map_file.
+server:
+  host: "0.0.0.0"
+  port: 8088
+  max_request_bytes: 8192
+  cancel_timeout_s: 2.0
+ui:
+  poll_interval_ms: 200
+  pose_stale_s: 1.0
+  status_stale_s: 2.0
+pose:
+  # Primary map-frame odometry published by backend_node.
+  localization_odometry_topic: /localization/odometry
+  # Fallback when backend_node is absent (e.g. offline synthetic preview):
+  # combine /tf (map->odom) + /frontend/odometry (odom->imu) if available.
+  enable_tf_frontend_fallback: true

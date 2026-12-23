@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>tdt_navigation</name><version>0.1.0</version>
+  <description>T-DT navigation integration with explicit map, time and motion gates.</description>
+  <maintainer email="gaoyuheng123@users.noreply.github.com">gaoyuheng123</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>eigen</depend><depend>libopencv-dev</depend><depend>yaml-cpp</depend>
+  <exec_depend>python3-opencv</exec_depend><exec_depend>python3-yaml</exec_depend>
+  <exec_depend>rosbag2_py</exec_depend><exec_depend>rosidl_runtime_py</exec_depend>
+  <depend>rclcpp</depend><depend>nav_msgs</depend><depend>geometry_msgs</depend>
+  <depend>sensor_msgs</depend><depend>std_msgs</depend><depend>std_srvs</depend>
+  <depend>tf2_msgs</depend><depend>localization_interfaces</depend><depend>tf2_ros</depend>
+  <exec_depend>launch_ros</exec_depend><exec_depend>bringup</exec_depend>
+  <test_depend>ament_cmake_gtest</test_depend><test_depend>ament_cmake_pytest</test_depend>
+  <test_depend>launch_testing_ament_cmake</test_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

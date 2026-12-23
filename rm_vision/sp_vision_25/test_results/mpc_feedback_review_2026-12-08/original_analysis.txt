@@ -1,0 +1,47 @@
+=== CONFIG SUMMARY (test_results/mpc_feedback_review_2026-12-08/config_snapshot.yaml) ===
+  max_yaw_acc=55.0, Q_yaw=['2e6', 0], max_pitch_acc=20.0, Q_pitch=['1.0e6', 0], delay(hi/lo)=0.03/0.03s
+
+=== 1. VISION PIPELINE HEALTH ===
+  frames=2801, duration=19.99s, fps(med/mean)=140.2/140.1 Hz, armor_detect_rate=79.5%
+  detect_ms(p50/p95)=3.59/4.19, track_ms(p50/p95)=0.76/0.90, img_age_ms(p50/p95)=5.72/6.95
+  tracker_states={'detecting': 9, 'tracking': 2219, 'temp_lost': 512, 'lost': 61}
+
+=== 2. EKF & MOTION STATS ===
+  has_target_frames=2740/2801, dist(p50)=1.11m, |w|(p50/p95/std)=3.41/8.06/2.54 rad/s, speed(p50/p95)=0.12/0.36 m/s, r(p50)=0.239m
+  segment_split: stationary/slow=514 frames, moving/spin=2226 frames
+
+=== 3. CAMERA-IN-THE-LOOP BORE ERROR (obs_gimbal during tracking) ===
+  [ALL] N=2219: bore_yaw(mean±std, p95|abs|)=-0.64°±7.13° (17.17°), bore_pitch=+0.54°±1.39° (3.34°)
+  [STATIONARY] N=412: bore_yaw(mean±std, p95|abs|)=-0.35°±1.50° (2.34°), bore_pitch=+0.13°±0.58° (1.11°)
+  [MOVING] N=1807: bore_yaw(mean±std, p95|abs|)=-0.71°±7.86° (17.93°), bore_pitch=+0.64°±1.50° (3.48°)
+
+=== 4. REAL MPC -> GIMBAL CLOSED-LOOP TRACKING ===
+  total_ctrl_records=1999, feedback_modes=[1], control_active=97.8%, cmd_fire_max=0
+
+  [ALL_ACTIVE] N=1856, span=18.99s, target_age(p50/p95)=9.4/13.0 ms, fire%=72.6%
+    yaw  : pt_rmse=3.22° | gp_rmse=6.29° (p95=14.76°, max=22.90°, bias=-0.36°) | gp_aligned=3.97° @ lag=84ms
+           gt_rmse=7.38° (p95=16.61°) | acc_p95=55.1/55 sat=22.8% | gv/pv=4.15/3.93 rad/s | fire: gt_rmse=6.49° hit=52.9%
+    pitch: pt_rmse=0.47° | gp_rmse=0.98° (p95=1.97°, max=4.64°, bias=+0.17°) | gp_aligned=0.83° @ lag=36ms
+           gt_rmse=1.11° (p95=2.44°) | acc_p95=7.9/20 sat=0.0% | gv/pv=0.94/0.67 rad/s | fire: gt_rmse=1.04° hit=95.0%
+    combined_fire: both_hit%=52.2%, lag_comp_both_hit%=56.6%
+
+  [STATIONARY_SLOW] N=268, span=18.56s, target_age(p50/p95)=9.4/12.9 ms, fire%=96.3%
+    yaw  : pt_rmse=0.89° | gp_rmse=2.17° (p95=2.76°, max=12.13°, bias=-0.03°) | gp_aligned=1.15° @ lag=52ms
+           gt_rmse=2.49° (p95=2.79°) | acc_p95=38.3/55 sat=0.4% | gv/pv=3.21/3.19 rad/s | fire: gt_rmse=2.06° hit=93.4%
+    pitch: pt_rmse=0.05° | gp_rmse=0.82° (p95=1.24°, max=2.93°, bias=+0.55°) | gp_aligned=0.53° @ lag=200ms
+           gt_rmse=0.81° (p95=1.18°) | acc_p95=2.3/20 sat=0.0% | gv/pv=0.37/0.40 rad/s | fire: gt_rmse=0.81° hit=96.5%
+    combined_fire: both_hit%=90.3%, lag_comp_both_hit%=94.2%
+
+  [MOVING_SPIN] N=1588, span=18.30s, target_age(p50/p95)=9.4/13.0 ms, fire%=68.6%
+    yaw  : pt_rmse=3.46° | gp_rmse=6.74° (p95=15.16°, max=22.90°, bias=-0.42°) | gp_aligned=4.53° @ lag=84ms
+           gt_rmse=7.91° (p95=17.24°) | acc_p95=55.2/55 sat=26.6% | gv/pv=4.15/3.93 rad/s | fire: gt_rmse=7.14° hit=43.3%
+    pitch: pt_rmse=0.51° | gp_rmse=1.00° (p95=2.00°, max=4.64°, bias=+0.11°) | gp_aligned=0.85° @ lag=34ms
+           gt_rmse=1.15° (p95=2.50°) | acc_p95=8.0/20 sat=0.0% | gv/pv=0.94/0.67 rad/s | fire: gt_rmse=1.08° hit=94.7%
+    combined_fire: both_hit%=43.2%, lag_comp_both_hit%=47.7%
+
+=== 5. EVIDENCE-BASED DIAGNOSIS ===
+  1. Stationary/slow segment shows yaw jitter (gp_rmse=2.17°, gv_max=3.21 rad/s); consider lowering low_speed_delay_time (currently 0.03s) or Q_yaw.
+  2. Yaw acceleration saturates (26.6% >= 98% of 55.0); raise max_yaw_acc or soften Q_yaw.
+  3. Yaw aligned tracking RMSE is 4.53°; consider softer Q_yaw or check IMU/odom lag.
+  4. Measured yaw closed-loop lag=84 ms (high_speed_delay_time=30 ms).
+  5. Pitch shows overshoot/ringing (gp_aligned=0.85°); soften Q_pitch.

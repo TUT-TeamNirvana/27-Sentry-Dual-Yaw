@@ -1,0 +1,26 @@
+{
+  "label": "software_A1",
+  "backend": "software",
+  "seconds": 130,
+  "payload": 512,
+  "fps": 10,
+  "width": 1600,
+  "height": 1300,
+  "ports": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "trace": false,
+  "capture_path": "experimental libuvc/libusb",
+  "timestamp_source": "libuvc CLOCK_MONOTONIC complete-frame time; excludes earlier exposure and USB transfer",
+  "source_sha256": "ffde4aabf99a9516ec4eb2ac94dd05bc2481d4b22b17613c777abf99f0fa10fb",
+  "binary_sha256": "a48f69ce339a6cb78880fabf15504a8658d7f31d64bca71af1b7391fafa7acaa",
+  "consumer": "synchronous BGR layout validation; no detector",
+  "pool_size": 3,
+  "input_capacity_bytes": 8388608,
+  "decode_timeout_ms": 100,
+  "exposure_and_quality": "unchanged",
+  "cpu_percent_definition": "100 percent equals one core; 800 percent equals eight-core machine"
+}

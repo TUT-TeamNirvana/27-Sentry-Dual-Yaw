@@ -1,0 +1,16 @@
+{
+  "command": [
+    "g++",
+    "-O2",
+    "-std=c++17",
+    "-Iio/mindvision/include",
+    "test_results/mindvision_tongji_2026-11-13/sdk_same_settings.cpp",
+    "-L/home/pi/Project/RoboMaster/rm_vision/sp_vision_25/io/mindvision/lib/arm64",
+    "-Wl,-rpath,/home/pi/Project/RoboMaster/rm_vision/sp_vision_25/io/mindvision/lib/arm64",
+    "-lMVSDK",
+    "-o",
+    "build/mindvision-tongji/sdk_same_settings"
+  ],
+  "exit_code": 0,
+  "output": ""
+}

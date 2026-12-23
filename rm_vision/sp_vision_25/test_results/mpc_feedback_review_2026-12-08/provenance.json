@@ -1,0 +1,14 @@
+{
+  "git_head": "a20a728406347333cbed2055d50042db4b4d1472",
+  "source_sha256": {
+    "scripts/analyze_auto_aim_feedback.py": "ad72a58a0ecea5f4905ef8b0b2708d99d6d51b3a49e507d9b4cc2a52dd7ca6f5",
+    "tests/auto_aim_feedback_test.cpp": "f3f567ef7206438059b7946fceb6e455f7ed1e015b22397d00c9a6ba1b212894",
+    "tasks/auto_aim/planner/planner.cpp": "2e1669d52eee11d140d52fcaa8bcda7a4efca3b305ab1d3c852aafafdb12143b",
+    "configs/rk3588_sentry.yaml": "e1d8a5e7f0e77345ce7bdcde35d0b3d0ffb7e405e9e853b75c49873b50250543"
+  },
+  "analysis_command": "python3 scripts/analyze_auto_aim_feedback.py /tmp/auto_aim_feedback.jsonl --config configs/rk3588_sentry.yaml",
+  "analysis_exit_code": 0,
+  "new_hardware_run": false,
+  "production_configuration_changed": false,
+  "capture_configuration_embedded_in_log": false
+}

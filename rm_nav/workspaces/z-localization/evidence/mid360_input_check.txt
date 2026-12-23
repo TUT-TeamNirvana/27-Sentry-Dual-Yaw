@@ -1,0 +1,12 @@
+cloud_count 103 imu_count 2069
+point_count_range 19776 20160
+point_num_all_match True
+offset_max_ns_range 99949558 100570554
+header_minus_timebase_ns_range 0 0
+cloud_period_s_median_max 0.099997261 0.10032547800000001
+imu_period_s_median_max 0.005003774000000001 0.019622493
+cloud_monotonic True
+imu_monotonic True
+imu_accel_norm_min_median_max 0.9833333587512131 0.9939463280712296 1.0081547409349572
+imu_gyro_norm_min_median_max 0.03419899731466027 0.04512752534852667 0.05441513753136544
+cloud_intervals_covered_by_imu_envelope 102 / 103

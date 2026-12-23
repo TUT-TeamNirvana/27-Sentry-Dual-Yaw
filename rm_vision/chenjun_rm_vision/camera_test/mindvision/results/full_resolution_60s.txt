@@ -1,0 +1,1 @@
+count=0 width=0 height=0 step=0 bytes=0 encoding= frame_id= invalid=0 changed_samples=0 camera_info_count=0 info_size=0x0 info_fx=0

@@ -1,0 +1,27 @@
+{
+  "duration_s": 15.000235298999996,
+  "lidar": {
+    "received": 150,
+    "arrival_hz": 10.000103778258142,
+    "sensor_stamp_hz": 10.00021418445317,
+    "nonincreasing": 0,
+    "interval_ms": {
+      "min": 99.376677,
+      "median": 99.98276,
+      "max": 100.629968
+    }
+  },
+  "imu": {
+    "received": 3001,
+    "arrival_hz": 200.00618065766182,
+    "sensor_stamp_hz": 200.00599008606696,
+    "nonincreasing": 0,
+    "interval_ms": {
+      "min": 3.794875,
+      "median": 4.979480000000001,
+      "max": 6.100209
+    }
+  },
+  "median_point_num": 19968.0,
+  "method": "raw CDR subscriptions; current Humble serializer layout verified against generated CustomMsg before measurement"
+}

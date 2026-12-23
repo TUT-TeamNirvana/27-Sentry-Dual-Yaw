@@ -1,0 +1,25 @@
+{
+  "device": "/dev/sda",
+  "serial": "0498763175851895",
+  "USB_path": "6-1",
+  "negotiated_mbps": 5000,
+  "duration_seconds": 600.0,
+  "capacity_bytes": 61865984000,
+  "block_bytes": 4194304,
+  "read_bytes": 268435456,
+  "region_block_offsets": [
+    [
+      "start",
+      0
+    ],
+    [
+      "middle",
+      7343
+    ],
+    [
+      "end",
+      14686
+    ]
+  ],
+  "mode": "read-only O_DIRECT -> sha256sum, unmounted; measured throughput includes SHA256 and pipe overhead"
+}

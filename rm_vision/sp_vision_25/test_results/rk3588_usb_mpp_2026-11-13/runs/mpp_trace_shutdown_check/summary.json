@@ -1,0 +1,473 @@
+{
+  "run": "mpp_trace_shutdown_check",
+  "backend": "mpp",
+  "warmup_s_excluded": 0,
+  "formal_duration_s": 15,
+  "config": {
+    "label": "mpp_trace_shutdown_check",
+    "backend": "mpp",
+    "seconds": 15,
+    "payload": 512,
+    "fps": 10,
+    "width": 1600,
+    "height": 1300,
+    "ports": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "trace": true,
+    "capture_path": "experimental libuvc/libusb",
+    "timestamp_source": "libuvc CLOCK_MONOTONIC complete-frame time; excludes earlier exposure and USB transfer",
+    "source_sha256": "ffde4aabf99a9516ec4eb2ac94dd05bc2481d4b22b17613c777abf99f0fa10fb",
+    "binary_sha256": "a48f69ce339a6cb78880fabf15504a8658d7f31d64bca71af1b7391fafa7acaa",
+    "consumer": "synchronous BGR layout validation; no detector",
+    "pool_size": 3,
+    "input_capacity_bytes": 8388608,
+    "decode_timeout_ms": 100,
+    "exposure_and_quality": "unchanged",
+    "cpu_percent_definition": "100 percent equals one core; 800 percent equals eight-core machine"
+  },
+  "case_result": {
+    "capture_exit": 0,
+    "restoration": [
+      {
+        "port": 1,
+        "command": [
+          "/home/pi/Project/RoboMaster/rm_vision/projects/sp_vision_25/build/camera-linux-test/uvc_probe",
+          "1",
+          "--attach-driver"
+        ],
+        "exit_code": 0
+      },
+      {
+        "port": 2,
+        "command": [
+          "/home/pi/Project/RoboMaster/rm_vision/projects/sp_vision_25/build/camera-linux-test/uvc_probe",
+          "2",
+          "--attach-driver"
+        ],
+        "exit_code": 0
+      },
+      {
+        "port": 3,
+        "command": [
+          "/home/pi/Project/RoboMaster/rm_vision/projects/sp_vision_25/build/camera-linux-test/uvc_probe",
+          "3",
+          "--attach-driver"
+        ],
+        "exit_code": 0
+      },
+      {
+        "port": 4,
+        "command": [
+          "/home/pi/Project/RoboMaster/rm_vision/projects/sp_vision_25/build/camera-linux-test/uvc_probe",
+          "4",
+          "--attach-driver"
+        ],
+        "exit_code": 0
+      }
+    ],
+    "udevadm_settle_exit": 0,
+    "overall_exit": 0
+  },
+  "ports": {
+    "1": {
+      "frames": 150,
+      "BGR_fps": 10.0,
+      "jpeg_MB_s": 1.1517898666666666,
+      "jpeg_Mbit_s": 9.214318933333333,
+      "mean_JPEG_bytes": 115178.98666666666,
+      "max_JPEG_bytes": 115520,
+      "sequence_gap_events": 0,
+      "missing_sequence_indices": 0,
+      "decode_us": {
+        "count": 150,
+        "mean": 5640.433333333333,
+        "p50": 5545.5,
+        "p95": 6428.65,
+        "max": 7438
+      },
+      "mpp_us": {
+        "count": 150,
+        "mean": 3420.3733333333334,
+        "p50": 3315.0,
+        "p95": 4116.099999999999,
+        "max": 4631
+      },
+      "rga_us": {
+        "count": 150,
+        "mean": 2211.8733333333334,
+        "p50": 2195.0,
+        "p95": 2439.1499999999996,
+        "max": 2796
+      },
+      "consumer_age_us": {
+        "count": 150,
+        "mean": 6057.466666666666,
+        "p50": 5952.0,
+        "p95": 6910.599999999999,
+        "max": 8588
+      },
+      "callback_to_consume_us": {
+        "count": 150,
+        "mean": 5682.94,
+        "p50": 5582.0,
+        "p95": 6530.449999999999,
+        "max": 7497
+      },
+      "callback_thread_tids": [
+        7625
+      ],
+      "BGR_strides": [
+        4800
+      ],
+      "dimensions": [
+        [
+          1600,
+          1300
+        ]
+      ],
+      "mpp_and_rga_positive_frames": 150,
+      "jpeg_byte_share": 0.3204333167523351
+    },
+    "2": {
+      "frames": 150,
+      "BGR_fps": 10.0,
+      "jpeg_MB_s": 0.7241642666666667,
+      "jpeg_Mbit_s": 5.793314133333333,
+      "mean_JPEG_bytes": 72416.42666666667,
+      "max_JPEG_bytes": 72640,
+      "sequence_gap_events": 0,
+      "missing_sequence_indices": 0,
+      "decode_us": {
+        "count": 150,
+        "mean": 5557.593333333333,
+        "p50": 5526.0,
+        "p95": 6343.999999999998,
+        "max": 7460
+      },
+      "mpp_us": {
+        "count": 150,
+        "mean": 3371.98,
+        "p50": 3326.5,
+        "p95": 4108.9,
+        "max": 4902
+      },
+      "rga_us": {
+        "count": 150,
+        "mean": 2178.4666666666667,
+        "p50": 2152.0,
+        "p95": 2408.95,
+        "max": 2704
+      },
+      "consumer_age_us": {
+        "count": 150,
+        "mean": 5945.333333333333,
+        "p50": 5932.5,
+        "p95": 6870.4,
+        "max": 7767
+      },
+      "callback_to_consume_us": {
+        "count": 150,
+        "mean": 5584.8133333333335,
+        "p50": 5550.0,
+        "p95": 6369.0999999999985,
+        "max": 7485
+      },
+      "callback_thread_tids": [
+        7626
+      ],
+      "BGR_strides": [
+        4800
+      ],
+      "dimensions": [
+        [
+          1600,
+          1300
+        ]
+      ],
+      "mpp_and_rga_positive_frames": 150,
+      "jpeg_byte_share": 0.20146587893942444
+    },
+    "3": {
+      "frames": 150,
+      "BGR_fps": 10.0,
+      "jpeg_MB_s": 0.8993778666666667,
+      "jpeg_Mbit_s": 7.195022933333334,
+      "mean_JPEG_bytes": 89937.78666666667,
+      "max_JPEG_bytes": 90148,
+      "sequence_gap_events": 0,
+      "missing_sequence_indices": 0,
+      "decode_us": {
+        "count": 150,
+        "mean": 5503.36,
+        "p50": 5490.5,
+        "p95": 6183.199999999999,
+        "max": 6530
+      },
+      "mpp_us": {
+        "count": 150,
+        "mean": 3328.1866666666665,
+        "p50": 3299.0,
+        "p95": 3902.2,
+        "max": 4264
+      },
+      "rga_us": {
+        "count": 150,
+        "mean": 2168.34,
+        "p50": 2155.0,
+        "p95": 2340.5,
+        "max": 2597
+      },
+      "consumer_age_us": {
+        "count": 150,
+        "mean": 6036.2266666666665,
+        "p50": 5905.0,
+        "p95": 6693.5,
+        "max": 27830
+      },
+      "callback_to_consume_us": {
+        "count": 150,
+        "mean": 5534.386666666666,
+        "p50": 5516.0,
+        "p95": 6221.5999999999985,
+        "max": 6552
+      },
+      "callback_thread_tids": [
+        7627
+      ],
+      "BGR_strides": [
+        4800
+      ],
+      "dimensions": [
+        [
+          1600,
+          1300
+        ]
+      ],
+      "mpp_and_rga_positive_frames": 150,
+      "jpeg_byte_share": 0.2502111202485889
+    },
+    "4": {
+      "frames": 148,
+      "BGR_fps": 9.866666666666667,
+      "jpeg_MB_s": 0.819144,
+      "jpeg_Mbit_s": 6.553152,
+      "mean_JPEG_bytes": 83021.35135135135,
+      "max_JPEG_bytes": 83784,
+      "sequence_gap_events": 1,
+      "missing_sequence_indices": 1,
+      "decode_us": {
+        "count": 148,
+        "mean": 5419.898648648648,
+        "p50": 5345.0,
+        "p95": 6012.75,
+        "max": 6941
+      },
+      "mpp_us": {
+        "count": 148,
+        "mean": 3274.7972972972975,
+        "p50": 3220.5,
+        "p95": 3833.4500000000003,
+        "max": 4640
+      },
+      "rga_us": {
+        "count": 148,
+        "mean": 2138.554054054054,
+        "p50": 2120.0,
+        "p95": 2313.85,
+        "max": 2539
+      },
+      "consumer_age_us": {
+        "count": 148,
+        "mean": 6023.5878378378375,
+        "p50": 5672.5,
+        "p95": 6566.550000000001,
+        "max": 44045
+      },
+      "callback_to_consume_us": {
+        "count": 148,
+        "mean": 5448.601351351352,
+        "p50": 5380.0,
+        "p95": 6039.4,
+        "max": 7127
+      },
+      "callback_thread_tids": [
+        7630
+      ],
+      "BGR_strides": [
+        4800
+      ],
+      "dimensions": [
+        [
+          1600,
+          1300
+        ]
+      ],
+      "mpp_and_rga_positive_frames": 148,
+      "jpeg_byte_share": 0.22788968405965151
+    }
+  },
+  "total_JPEG_MB_s": 3.5944760000000002,
+  "counters_including_warmup": [
+    {
+      "port": "1",
+      "frames": "159",
+      "valid": "159",
+      "invalid": "0",
+      "pool_empty": "0",
+      "start_result": "0",
+      "error": ""
+    },
+    {
+      "port": "2",
+      "frames": "157",
+      "valid": "157",
+      "invalid": "0",
+      "pool_empty": "0",
+      "start_result": "0",
+      "error": ""
+    },
+    {
+      "port": "3",
+      "frames": "157",
+      "valid": "157",
+      "invalid": "0",
+      "pool_empty": "0",
+      "start_result": "0",
+      "error": ""
+    },
+    {
+      "port": "4",
+      "frames": "157",
+      "valid": "157",
+      "invalid": "0",
+      "pool_empty": "0",
+      "start_result": "0",
+      "error": ""
+    }
+  ],
+  "maximum_overlapping_decode_calls": 2,
+  "resource_samples": 14,
+  "process_cpu_percent": {
+    "count": 14,
+    "mean": 31.379517142247632,
+    "p50": 29.2652516681215,
+    "p95": 44.0439781846453,
+    "max": 64.35967707440864
+  },
+  "RSS_KiB": {
+    "count": 14,
+    "mean": 61774.57142857143,
+    "p50": 61904.0,
+    "p95": 63224.0,
+    "max": 63224
+  },
+  "RSS_first_KiB": 59808,
+  "RSS_last_KiB": 63224,
+  "temperature_max_millic": 31461,
+  "observed_alternates": {
+    "1": [
+      "1"
+    ],
+    "2": [
+      "1"
+    ],
+    "3": [
+      "1"
+    ],
+    "4": [
+      "1"
+    ]
+  },
+  "per_core_load_percent": {
+    "cpu": {
+      "count": 14,
+      "mean": 15.862230373706725,
+      "p50": 15.536627574591694,
+      "p95": 18.229673932427055,
+      "max": 20.787207872078717
+    },
+    "cpu0": {
+      "count": 14,
+      "mean": 25.54698347081347,
+      "p50": 24.29906542056075,
+      "p95": 33.66421568627451,
+      "max": 37.254901960784316
+    },
+    "cpu1": {
+      "count": 14,
+      "mean": 14.35760456273427,
+      "p50": 12.770833333333332,
+      "p95": 22.649999999999995,
+      "max": 25.71428571428571
+    },
+    "cpu2": {
+      "count": 14,
+      "mean": 16.41538633706143,
+      "p50": 13.914206459282745,
+      "p95": 28.544546850998458,
+      "max": 31.63265306122449
+    },
+    "cpu3": {
+      "count": 14,
+      "mean": 15.860534176230814,
+      "p50": 16.216494845360828,
+      "p95": 24.846938775510207,
+      "max": 25.510204081632647
+    },
+    "cpu4": {
+      "count": 14,
+      "mean": 11.645472127982728,
+      "p50": 11.09523323466367,
+      "p95": 16.590309200603315,
+      "max": 18.26923076923077
+    },
+    "cpu5": {
+      "count": 14,
+      "mean": 12.990823613782824,
+      "p50": 12.506250625062505,
+      "p95": 20.536292186777622,
+      "max": 23.300970873786408
+    },
+    "cpu6": {
+      "count": 14,
+      "mean": 15.589947188230692,
+      "p50": 15.655637254901961,
+      "p95": 20.57036833424959,
+      "max": 20.588235294117652
+    },
+    "cpu7": {
+      "count": 14,
+      "mean": 13.871585421675439,
+      "p50": 14.851485148514854,
+      "p95": 18.41717171717172,
+      "max": 19.191919191919194
+    }
+  },
+  "frequency_khz": {
+    "policy6": {
+      "count": 14,
+      "mean": 1623428.5714285714,
+      "p50": 1800000.0,
+      "p95": 2352000.0,
+      "max": 2352000
+    },
+    "policy4": {
+      "count": 14,
+      "mean": 1388571.4285714286,
+      "p50": 1200000.0,
+      "p95": 2256000.0,
+      "max": 2256000
+    },
+    "policy0": {
+      "count": 14,
+      "mean": 1688571.4285714286,
+      "p50": 1800000.0,
+      "p95": 1800000.0,
+      "max": 1800000
+    }
+  }
+}

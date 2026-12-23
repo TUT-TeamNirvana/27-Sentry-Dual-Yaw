@@ -1,0 +1,62 @@
+[
+  {
+    "capture_node": "/dev/video40",
+    "usb_path": "/sys/devices/platform/fc880000.usb/usb1/1-1/1-1.2/1-1.2.1",
+    "interface_path": "/sys/devices/platform/fc880000.usb/usb1/1-1/1-1.2/1-1.2.1/1-1.2.1:1.0",
+    "role": "unverified",
+    "idVendor": "0bda",
+    "idProduct": "5856",
+    "serial": "YHTek",
+    "manufacturer": "Generic",
+    "product": "DECXIN Camera",
+    "speed": "480",
+    "busnum": "1",
+    "devnum": "5",
+    "bDeviceClass": "ef"
+  },
+  {
+    "capture_node": "/dev/video42",
+    "usb_path": "/sys/devices/platform/fc880000.usb/usb1/1-1/1-1.2/1-1.2.2",
+    "interface_path": "/sys/devices/platform/fc880000.usb/usb1/1-1/1-1.2/1-1.2.2/1-1.2.2:1.0",
+    "role": "unverified",
+    "idVendor": "0bda",
+    "idProduct": "5856",
+    "serial": "YHTek",
+    "manufacturer": "Generic",
+    "product": "DECXIN Camera",
+    "speed": "480",
+    "busnum": "1",
+    "devnum": "6",
+    "bDeviceClass": "ef"
+  },
+  {
+    "capture_node": "/dev/video44",
+    "usb_path": "/sys/devices/platform/fc880000.usb/usb1/1-1/1-1.2/1-1.2.3",
+    "interface_path": "/sys/devices/platform/fc880000.usb/usb1/1-1/1-1.2/1-1.2.3/1-1.2.3:1.0",
+    "role": "unverified",
+    "idVendor": "0bda",
+    "idProduct": "5856",
+    "serial": "YHTek",
+    "manufacturer": "Generic",
+    "product": "DECXIN Camera",
+    "speed": "480",
+    "busnum": "1",
+    "devnum": "7",
+    "bDeviceClass": "ef"
+  },
+  {
+    "capture_node": "/dev/video46",
+    "usb_path": "/sys/devices/platform/fc880000.usb/usb1/1-1/1-1.2/1-1.2.4",
+    "interface_path": "/sys/devices/platform/fc880000.usb/usb1/1-1/1-1.2/1-1.2.4/1-1.2.4:1.0",
+    "role": "unverified",
+    "idVendor": "0bda",
+    "idProduct": "5856",
+    "serial": "YHTek",
+    "manufacturer": "Generic",
+    "product": "DECXIN Camera",
+    "speed": "480",
+    "busnum": "1",
+    "devnum": "8",
+    "bDeviceClass": "ef"
+  }
+]

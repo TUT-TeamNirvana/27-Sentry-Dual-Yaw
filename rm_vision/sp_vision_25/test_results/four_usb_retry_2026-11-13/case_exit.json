@@ -1,0 +1,14 @@
+{
+  "command": [
+    "python3",
+    "test_results/four_usb_retry_2026-11-13/run_measured.py",
+    "test_results/four_usb_retry_2026-11-13/mpp_run",
+    "--",
+    "timeout",
+    "155s",
+    "build/camera-libuvc-linux/four_usb_check",
+    "test_results/four_usb_retry_2026-11-13/camera.yaml",
+    "test_results/four_usb_retry_2026-11-13/mpp_run"
+  ],
+  "exit_code": 0
+}

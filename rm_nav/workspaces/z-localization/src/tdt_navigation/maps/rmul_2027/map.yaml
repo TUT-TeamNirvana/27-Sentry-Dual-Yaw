@@ -1,0 +1,9 @@
+image: map.pgm
+frame: map
+resolution: 0.025
+origin:
+- -0.4
+- -0.4
+- 0.0
+already_inflated: false
+image_sha256: 18ba67033b47e1bae8a81da6f7fa252b04bec9a07862fe513e7fcbaf89f244e5

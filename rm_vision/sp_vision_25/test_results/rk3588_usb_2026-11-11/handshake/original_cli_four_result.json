@@ -1,0 +1,11 @@
+{
+  "command": [
+    "build/camera-linux-test/io/usbcamera/usb_capture_cli",
+    "test_results/rk3588_usb_2026-11-11/handshake/original_cli_test.yaml",
+    "video0",
+    "video2",
+    "video4",
+    "video6"
+  ],
+  "exit_code": 1
+}

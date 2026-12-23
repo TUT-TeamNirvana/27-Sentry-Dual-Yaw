@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.10)
+project(camera_rate_probe)
+find_package(ament_cmake REQUIRED)
+find_package(rclcpp REQUIRED)
+find_package(sensor_msgs REQUIRED)
+add_executable(camera_rate_probe probe.cpp)
+ament_target_dependencies(camera_rate_probe rclcpp sensor_msgs)

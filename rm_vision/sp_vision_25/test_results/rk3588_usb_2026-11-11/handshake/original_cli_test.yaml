@@ -1,0 +1,46 @@
+# Test-only copy. Direction roles have not been physically verified.
+usb_cameras:
+  video0:
+    device: /dev/v4l/by-path/platform-fc880000.usb-usb-0:1.2.1:1.0-video-index0
+    role: port1_unverified
+    backend: software
+    width: 1600
+    height: 1300
+    fps: 10
+    exposure: -1
+    gamma: -1
+    gain: -1
+    frame_max_age: 0.2
+  video2:
+    device: /dev/v4l/by-path/platform-fc880000.usb-usb-0:1.2.2:1.0-video-index0
+    role: port2_unverified
+    backend: software
+    width: 1600
+    height: 1300
+    fps: 10
+    exposure: -1
+    gamma: -1
+    gain: -1
+    frame_max_age: 0.2
+  video4:
+    device: /dev/v4l/by-path/platform-fc880000.usb-usb-0:1.2.3:1.0-video-index0
+    role: port3_unverified
+    backend: software
+    width: 1600
+    height: 1300
+    fps: 10
+    exposure: -1
+    gamma: -1
+    gain: -1
+    frame_max_age: 0.2
+  video6:
+    device: /dev/v4l/by-path/platform-fc880000.usb-usb-0:1.2.4:1.0-video-index0
+    role: port4_unverified
+    backend: software
+    width: 1600
+    height: 1300
+    fps: 10
+    exposure: -1
+    gamma: -1
+    gain: -1
+    frame_max_age: 0.2

@@ -1,0 +1,14 @@
+{
+  "software_CPU_percent": 127.15598981979832,
+  "MPP_CPU_percent": 23.0316871757233,
+  "CPU_reduction_percent": 81.88706076028105,
+  "software_p95_decode_us": 36032.45,
+  "MPP_p95_decode_us": 5728.05,
+  "software_p95_consumer_age_us": 36238.25,
+  "MPP_p95_consumer_age_us": 6069.0,
+  "consumer_age_reduction_percent": 83.25250253530456,
+  "frame_rate_change_percent": 0,
+  "capture_complete_to_BGR_only": true,
+  "not_sensor_to_control_latency": true,
+  "each_port_frames_per_formal_run": 1200
+}

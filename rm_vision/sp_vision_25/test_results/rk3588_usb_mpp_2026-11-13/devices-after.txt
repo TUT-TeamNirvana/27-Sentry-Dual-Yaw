@@ -1,0 +1,4 @@
+lrwxrwxrwx 1 root root 13 Nov 11 22:58 /dev/v4l/by-path/platform-fc880000.usb-usb-0:1.2.1:1.0-video-index0 -> ../../video40
+lrwxrwxrwx 1 root root 13 Nov 11 22:58 /dev/v4l/by-path/platform-fc880000.usb-usb-0:1.2.2:1.0-video-index0 -> ../../video42
+lrwxrwxrwx 1 root root 13 Nov 11 22:58 /dev/v4l/by-path/platform-fc880000.usb-usb-0:1.2.3:1.0-video-index0 -> ../../video44
+lrwxrwxrwx 1 root root 13 Nov 11 22:58 /dev/v4l/by-path/platform-fc880000.usb-usb-0:1.2.4:1.0-video-index0 -> ../../video46

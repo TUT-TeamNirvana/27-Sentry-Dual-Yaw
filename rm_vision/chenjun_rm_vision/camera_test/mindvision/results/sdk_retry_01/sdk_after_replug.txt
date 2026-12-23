@@ -1,0 +1,13 @@
+device_count=1
+product=MV-SUA133GC serial=041062620116 sdk_driver=1.0.0.0 port=USB3.0
+width_max=1280 height_max=1024
+current_resolution=1280x1024 preset=0
+preset=0 size=1280x1024
+preset=1 size=320x240
+current_speed_index=2 speed_modes=3
+speed_index=0 description=Low
+speed_index=1 description=Normal
+speed_index=2 description=High
+trigger_mode=0
+exposure_us=99996.9
+sdk_good=1879 timeouts=1 errors=0 dimensions=1280x1024 total=1880 capture=1879 lost=1 sdk_receive_fps=195.442

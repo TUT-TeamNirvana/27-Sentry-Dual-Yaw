@@ -1,0 +1,14 @@
+log4cplus:ERROR could not open file /etc/Galaxy/cfg/log4cplus.properties
+log4cplus:ERROR No appenders could be found for logger (GVTL).
+log4cplus:ERROR Please initialize the log4cplus system properly.
+log4cplus:ERROR could not open file /etc/Galaxy/cfg/log4cplus.properties
+device_count=1
+width_max=1920
+height_max=1200
+width=1920
+height=1200
+payload_bytes=2304000
+pixel_format=17301513
+fps_min=0.1 fps_max=10000
+exposure_min_us=20 exposure_max_us=1e+06
+current_allowed_acquisition_fps=130.2

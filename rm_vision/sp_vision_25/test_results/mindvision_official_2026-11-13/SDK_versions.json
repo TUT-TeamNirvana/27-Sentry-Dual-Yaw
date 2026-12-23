@@ -1,0 +1,14 @@
+{
+  "old": {
+    "path": "/home/pi/Project/RoboMaster/rm_vision/sp_vision_25/io/mindvision/lib/arm64/libMVSDK.so",
+    "version_status": 0,
+    "version": "2.1.0.37",
+    "sha256": "23a4a84fb9bcedd515c32b89c4c9dac7fb98230a09b3c6c14da99927a4d462be"
+  },
+  "official": {
+    "path": "/home/pi/Project/RoboMaster/rm_vision/sp_vision_25/build/mindvision-official-sdk/lib/arm64/libMVSDK.so",
+    "version_status": 0,
+    "version": "2.1.0.49",
+    "sha256": "bd5ac933fa3772d0cab855584f105740ef70960d96f3b82d0a3d12411d7e392f"
+  }
+}

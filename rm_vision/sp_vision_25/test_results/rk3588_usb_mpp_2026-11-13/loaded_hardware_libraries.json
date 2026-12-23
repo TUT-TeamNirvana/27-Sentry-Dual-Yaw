@@ -1,0 +1,10 @@
+[
+  {
+    "path": "/usr/lib/aarch64-linux-gnu/librga.so.2.1.0",
+    "sha256": "3b7c3f58535cedce5cc5c2a63ae5e49d152d896af161d5412f936f8b96ed93d6"
+  },
+  {
+    "path": "/usr/lib/aarch64-linux-gnu/librockchip_mpp.so.0",
+    "sha256": "b4dc03caf752ec4ac72012d9a179183b7b8c6754041d840a035e273ee2ad062c"
+  }
+]

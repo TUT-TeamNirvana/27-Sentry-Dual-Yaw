@@ -1,0 +1,3 @@
+# RoboMaster sp_vision_25 Gimbal STM32 USB CDC-ACM Virtual COM Port
+# Matched by USB VID/PID/serial so /dev/gimbal stays bound across USB ports.
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="5740", ATTRS{serial}=="335831563439", ENV{ID_USB_INTERFACE_NUM}=="00", GROUP="dialout", MODE="0660", TAG+="uaccess", SYMLINK+="gimbal"

@@ -1,0 +1,37 @@
+{
+  "get": {
+    "count": 20,
+    "status_counts": {
+      "0": 19,
+      "-12": 1
+    },
+    "mean_duration_ms": 6.6668548,
+    "max_duration_ms": 100.248968
+  },
+  "process": {
+    "count": 19,
+    "status_counts": {
+      "0": 19
+    },
+    "mean_duration_ms": 10.063540578947368,
+    "max_duration_ms": 39.237254
+  },
+  "release": {
+    "count": 19,
+    "status_counts": {
+      "0": 19
+    },
+    "mean_duration_ms": 0.009041631578947369,
+    "max_duration_ms": 0.081084
+  },
+  "scope": "Instrumented original io::Camera/MindVision path; interrupted on first reported fault, not a completed FPS benchmark.",
+  "source_hashes": {
+    "io/camera.cpp": "016f55179b09db0363ab0ab573a00212618c53475949db25899e080b6006b13f",
+    "io/mindvision/mindvision.cpp": "3e55443eeb5ab77bc550d933a8818fac7f2c06b7ee791f7ea4353aad31bfcd3c",
+    "tools/thread_safe_queue.hpp": "34002cdf16d5ac3968e68ce0c83532b6b76be9834562584fc490a4cda5f6f55d",
+    "io/mindvision/lib/arm64/libMVSDK.so": "23a4a84fb9bcedd515c32b89c4c9dac7fb98230a09b3c6c14da99927a4d462be"
+  },
+  "config_sha256": "b367bc03958c1460c3c9cc52c999d6a5d1efd3320de8364dc9af6d5fd5cdd0cb",
+  "no_new_kernel_messages_official": true,
+  "no_new_kernel_messages_instrumented": true
+}

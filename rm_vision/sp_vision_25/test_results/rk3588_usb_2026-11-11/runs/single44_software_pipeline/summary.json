@@ -1,0 +1,90 @@
+{
+  "run": "single44_software_pipeline",
+  "parameters": {
+    "backend": "software",
+    "duration_s": 15.0,
+    "fps": 10.0,
+    "width": 1600,
+    "height": 1300,
+    "devices": [
+      "/dev/video44"
+    ]
+  },
+  "warmup_s_excluded": 10,
+  "formal_duration_s": 5.0,
+  "all_requested_cameras_received": true,
+  "cameras": {
+    "cam0": {
+      "frames": 50,
+      "capture_fps": 10.0,
+      "jpeg_bytes": 4565844,
+      "MB_s": 0.9131688,
+      "Mbit_s": 7.3053504,
+      "frame_bytes_mean": 91316.88,
+      "frame_bytes_max": 91572,
+      "sequence_gap_events": 0,
+      "sequence_missing_indices": 0,
+      "decode_fps": 10.0,
+      "consumer_fps": 10.0,
+      "decode_us": {
+        "count": 50,
+        "mean": 28715.04,
+        "p50": 28525.5,
+        "p95": 32290.85,
+        "max": 38649.0
+      },
+      "mpp_us": null,
+      "rga_us": null,
+      "consumer_age_us": {
+        "count": 50,
+        "mean": 117224.46,
+        "p50": 116975.0,
+        "p95": 120844.3,
+        "max": 127143.0
+      },
+      "v4l2_flags": [
+        "73729"
+      ],
+      "timestamp_sources": [
+        "v4l2_monotonic"
+      ],
+      "byte_share": 1.0
+    }
+  },
+  "total_MB_s": 0.9131688,
+  "resources": {
+    "process_cpu_percent": null,
+    "rss_kib": null,
+    "temperature_max_millic": null
+  },
+  "timing": {
+    "start_monotonic_ns": 1139874532422,
+    "stop_requested_ns": 1154875036763,
+    "exit_ns": 1155029549445,
+    "shutdown_us": 154513
+  },
+  "counters": [
+    {
+      "camera": "cam0",
+      "device": "/dev/video44",
+      "captured": "149",
+      "decoded": "148",
+      "consumed": "146",
+      "pending_overwrites": "0",
+      "output_overwrites": "0",
+      "stale_before": "0",
+      "stale_after": "1",
+      "stale_consumer": "0",
+      "pool_empty": "0",
+      "invalid": "0",
+      "error_buffers": "0",
+      "empty_buffers": "0",
+      "error": ""
+    }
+  ],
+  "exit": {
+    "exit_code": 0,
+    "elapsed_s": 16.138791245999982,
+    "end_wall": "2026-11-11T22:09:38.032620+08:00"
+  }
+}

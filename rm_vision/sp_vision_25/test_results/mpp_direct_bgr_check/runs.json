@@ -1,0 +1,59 @@
+[
+  {
+    "name": "bgr888",
+    "command": [
+      "timeout",
+      "12s",
+      "strace",
+      "-f",
+      "-yy",
+      "-e",
+      "trace=openat,ioctl",
+      "-o",
+      "test_results/mpp_direct_bgr_check/bgr888.trace",
+      "build/camera-libuvc-linux/mpp_format_probe",
+      "test_results/rk3588_usb_mpp_2026-11-13/runs/mpp_B/port1.jpg",
+      "65543",
+      "test_results/mpp_direct_bgr_check/bgr888"
+    ],
+    "exit_code": 1
+  },
+  {
+    "name": "rgb888",
+    "command": [
+      "timeout",
+      "12s",
+      "strace",
+      "-f",
+      "-yy",
+      "-e",
+      "trace=openat,ioctl",
+      "-o",
+      "test_results/mpp_direct_bgr_check/rgb888.trace",
+      "build/camera-libuvc-linux/mpp_format_probe",
+      "test_results/rk3588_usb_mpp_2026-11-13/runs/mpp_B/port1.jpg",
+      "65542",
+      "test_results/mpp_direct_bgr_check/rgb888"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "bgra8888",
+    "command": [
+      "timeout",
+      "12s",
+      "strace",
+      "-f",
+      "-yy",
+      "-e",
+      "trace=openat,ioctl",
+      "-o",
+      "test_results/mpp_direct_bgr_check/bgra8888.trace",
+      "build/camera-libuvc-linux/mpp_format_probe",
+      "test_results/rk3588_usb_mpp_2026-11-13/runs/mpp_B/port1.jpg",
+      "65548",
+      "test_results/mpp_direct_bgr_check/bgra8888"
+    ],
+    "exit_code": 1
+  }
+]

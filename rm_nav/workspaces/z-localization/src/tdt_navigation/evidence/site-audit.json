@@ -1,0 +1,27 @@
+{
+  "ready_for_integration_review": false,
+  "unresolved": [
+    "calibration.rpy_gimbal_from_imu_deg",
+    "calibration.imu_to_axis_imu_m",
+    "calibration.obstacle_max_height_m",
+    "calibration.uncertainty_margin_m",
+    "calibration.self_filter_radius_m",
+    "calibration.ground_z_map_m",
+    "calibration.obstacle_min_height_m",
+    "startup.axis_position_map_m",
+    "startup.gimbal_yaw_map_deg",
+    "startup.initial_gimbal_angle_source",
+    "timing.host_lidar_time_verified",
+    "timing.mcu_clock_mapping",
+    "error_budget_m.localization",
+    "error_budget_m.startup_anchor",
+    "error_budget_m.external_measurement",
+    "bridge.protocol_approved",
+    "bridge.firmware_navigation_contract",
+    "vision_budget.baseline_report",
+    "vision_budget.accepted_limits",
+    "map.metadata_file",
+    "map.anchors"
+  ],
+  "scope": "configuration audit only; no hardware/firmware approval"
+}

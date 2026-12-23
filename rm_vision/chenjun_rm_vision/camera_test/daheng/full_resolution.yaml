@@ -1,0 +1,33 @@
+galaxy_camera_ros2:
+  ros__parameters:
+    camera_name: galaxy_camera_ros2
+    camera_frame_id: camera_optical_frame
+    Camera:
+      serial_number: NE0190040015
+      cam_info_url: ''
+      frame_rate: 10000.0
+      pixel_format: bayer_rg8
+      image_width: 1920
+      image_height: 1200
+      Trigger:
+        enable: false
+        line: 3
+        activation: rising
+        delay: 0.0
+      Exposure:
+        auto_mode: 'off'
+        value: 2000.0
+        min: 100.0
+        max: 4500.0
+      Gain:
+        auto_mode: 'off'
+        value: 0.0
+        min: 0.0
+        max: 16.0
+      Gamma:
+        enable: true
+        value: 1.0
+        selector: 1
+      Contrast:
+        enable: false
+        value: 5

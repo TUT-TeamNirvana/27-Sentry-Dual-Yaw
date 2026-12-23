@@ -1,0 +1,52 @@
+{
+  "rga": {
+    "command": [
+      "timeout",
+      "15s",
+      "strace",
+      "-f",
+      "-yy",
+      "-e",
+      "trace=openat,ioctl",
+      "-o",
+      "test_results/mpp_rgb_vs_rga/trace_rga/hardware.trace",
+      "taskset",
+      "-c",
+      "4-7",
+      "build/camera-libuvc-linux/rgb_vs_rga_bench",
+      "rga",
+      "test_results/mpp_rgb_vs_rga/trace_rga",
+      "test_results/rk3588_usb_mpp_2026-11-13/runs/mpp_B",
+      "1",
+      "2"
+    ],
+    "exit_code": 0,
+    "MPP_ioctls": 280,
+    "RGA_ioctls": 154
+  },
+  "rgb": {
+    "command": [
+      "timeout",
+      "15s",
+      "strace",
+      "-f",
+      "-yy",
+      "-e",
+      "trace=openat,ioctl",
+      "-o",
+      "test_results/mpp_rgb_vs_rga/trace_rgb/hardware.trace",
+      "taskset",
+      "-c",
+      "4-7",
+      "build/camera-libuvc-linux/rgb_vs_rga_bench",
+      "rgb",
+      "test_results/mpp_rgb_vs_rga/trace_rgb",
+      "test_results/rk3588_usb_mpp_2026-11-13/runs/mpp_B",
+      "1",
+      "2"
+    ],
+    "exit_code": 0,
+    "MPP_ioctls": 280,
+    "RGA_ioctls": 0
+  }
+}

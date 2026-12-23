@@ -1,0 +1,20 @@
+# 实验室低速闭环运行配置：接通 NV1_RX_TTL 本机数据报转发给 sp_vision_rk3588。
+site_file: lab_site.yaml
+tuning_file: lab_navigation.yaml
+output: nv1
+navigation_socket: "rm.sentry.nv1.lab"
+correction_thresholds: {translation_m: 0.03, rotation_deg: 0.5}
+command_validity_s: 0.1
+plan_max_age_s: 2.0
+planning_latency_s: 0.1
+topics:
+  prediction: /frontend/odometry
+  frame: /frontend/frame
+  session: /frontend/session
+  state: /backend_node/localization_state
+  transforms: /tf
+  goal: /navigation/goal
+  command_preview: /navigation/command_preview
+  path: /navigation/path
+  status: /navigation/status
+  cancel: /navigation/cancel

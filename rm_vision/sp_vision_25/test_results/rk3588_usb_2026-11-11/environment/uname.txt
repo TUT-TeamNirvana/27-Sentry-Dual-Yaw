@@ -1,0 +1,1 @@
+Linux NanoPi-M6V2 6.1.141 #48 SMP Sat Jul 18 17:19:11 CST 2026 aarch64 aarch64 aarch64 GNU/Linux

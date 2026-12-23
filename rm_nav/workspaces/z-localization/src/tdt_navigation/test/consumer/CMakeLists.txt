@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.16)
+project(tdt_navigation_consumer LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+find_package(tdt_navigation REQUIRED)
+add_executable(consumer main.cpp)
+target_link_libraries(consumer tdt_navigation::tdt_navigation_core tdt_navigation::tdt_nav_algorithms)

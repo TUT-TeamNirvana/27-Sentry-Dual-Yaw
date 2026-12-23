@@ -1,0 +1,76 @@
+{
+  "scope": "synthetic software closed loop; no hardware or absolute localization accuracy claim",
+  "checks": {
+    "ready_without_goal": {
+      "passed": true,
+      "seconds": 0.33229376599956595
+    },
+    "real_tdt_planner_moves": {
+      "passed": true,
+      "seconds": 0.1179321899999195
+    },
+    "spinning_gimbal_model_arrives": {
+      "passed": true,
+      "seconds": 3.3409010380000836
+    },
+    "arrival_holds": {
+      "passed": true,
+      "seconds": 0.29893923300005554
+    },
+    "new_goal_moves": {
+      "passed": true,
+      "seconds": 0.10127286199985974
+    },
+    "cloud_state_dropout_zero": {
+      "passed": true,
+      "seconds": 0.11935145700044814
+    },
+    "new_instance_fences_old_commands": {
+      "passed": true,
+      "seconds": 0.021407137000096554
+    },
+    "new_instance_replans": {
+      "passed": true,
+      "seconds": 0.018463599999449798
+    },
+    "backend_lost_zero": {
+      "passed": true,
+      "seconds": 0.0790195899999162
+    },
+    "trusted_recovery": {
+      "passed": true,
+      "seconds": 0.14199410899982468
+    },
+    "map_jump_changes_revision": {
+      "passed": true,
+      "seconds": 0.0778610759998628
+    },
+    "cancel_response": {
+      "passed": true,
+      "seconds": 0.003523084999869752
+    },
+    "cancel_zero_ready": {
+      "passed": true,
+      "seconds": 0.017585089999556658
+    },
+    "occupied_goal_blocks": {
+      "passed": true,
+      "seconds": 0.01813663800021459
+    },
+    "nan_goal_revokes": {
+      "passed": true,
+      "seconds": 0.01987995099989348
+    }
+  },
+  "domain": 89,
+  "model_goal_error_m": 0.01437911598356854,
+  "passed": true,
+  "final_model_xy": [
+    1.2506157641890374,
+    5.280845713940754
+  ],
+  "final_model_velocity": [
+    0.0,
+    0.0
+  ]
+}

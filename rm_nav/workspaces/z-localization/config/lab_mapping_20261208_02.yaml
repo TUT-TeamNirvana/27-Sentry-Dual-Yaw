@@ -1,0 +1,3 @@
+extends: nanopi_mapping.yaml
+trajectory:
+  save_directory: pcd/lab_20261208_02
